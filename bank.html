@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>題庫中心</title>
+<style>:root{--ink:#2b3a55;--paper:#fff6e5;--card:#fffdf7;--line:#e9d9b8;--yel:#ffd25a;--pink:#ff7a8a;--grn:#6bcb77;--blu:#cfe3ff;--mut:#5f6b84}
+*{box-sizing:border-box}[hidden],.hidden{display:none!important}
+body{margin:0;min-height:100vh;background:var(--paper) radial-gradient(#f3e3c3 1.5px,transparent 1.5px) 0 0/26px 26px;color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-weight:700;line-height:1.55}
+button,.hbtn,label.big{font:inherit;font-weight:900;color:var(--ink);cursor:pointer;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:active,.hbtn:active,label.big:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+:focus-visible{outline:4px solid #4d96ff;outline-offset:3px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink)}
+footer{text-align:center;color:#8a7a5a;font-size:14px;padding:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top{max-width:1240px;margin:0 auto;padding:18px 24px 4px;display:flex;align-items:center;gap:22px}.hbtn{height:50px;padding:0 18px;font-size:17px;flex:none}
+.ttl{display:flex;align-items:center;gap:14px}.ttl h1{margin:0;font-size:32px;line-height:1.2}.ttl p{margin:0;color:var(--mut);font-size:16px}
+.wrap{max-width:1240px;margin:0 auto;padding:14px 24px;display:grid;grid-template-columns:350px minmax(0,1fr);gap:22px;align-items:start}@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.card h2{margin:0 0 12px;font-size:23px}section.card{padding:20px 22px}
+.big{width:100%;height:58px;font-size:20px}.y{background:var(--yel)}.g{background:var(--grn);color:#fff}.b{background:var(--blu)}.sm{height:42px;padding:0 12px;font-size:15.5px;border-radius:13px}.p{background:var(--pink);color:#fff}
+.bk{border:3px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:12px;background:#fff}.bk.on{border-color:var(--ink);background:#fff3cf}
+.bk .n{font-size:18px;font-weight:900;word-break:break-all;line-height:1.35}.bk .i{color:var(--mut);font-size:14.5px}.bk .r{display:flex;gap:8px;margin-top:8px}.bk .r .sm:first-child{flex:1}.tagon{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;font-size:13px;padding:1px 9px;margin-bottom:4px}
+.hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.hd h2{margin:0;flex:1;min-width:200px;word-break:break-all}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.q{border-top:3px dashed var(--line);padding:14px 2px;display:grid;grid-template-columns:62px minmax(0,1fr) 176px;gap:12px;align-items:start}.q .t{color:#c07a00;font-size:16px;padding-top:2px}.q .qq{font-size:18px;font-weight:900}.q .op{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:16px;margin-top:5px;color:var(--mut)}.q .op b{color:#1c7a3a}.q .ex{font-size:15px;color:var(--mut);margin-top:5px}.q .ac{display:flex;gap:8px;justify-content:flex-end}@media(max-width:640px){.q{grid-template-columns:1fr}.q .op{grid-template-columns:1fr}}
+.empty{text-align:center;padding:40px 10px;font-size:18px;color:var(--mut)}
+input,select,textarea{font:inherit;font-size:17px;font-weight:800;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;min-height:50px;padding:8px 12px;width:100%;margin:0 0 10px}textarea{resize:vertical;line-height:1.5}
+.dlg{position:fixed;inset:0;background:rgba(43,58,85,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:4vh 16px}.box{width:min(700px,100%);padding:24px 26px;position:relative}.x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;font-size:18px;padding:0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.tabs button{height:46px;padding:0 14px;font-size:16px;flex:1 1 auto}.tabs button.on,.tabs button[class*="bg-amber-500"]{background:var(--yel)}
+.row{display:flex;gap:10px;align-items:center}.row input{margin:0}.row{margin-bottom:10px}.row .big{height:50px;font-size:17px;flex:none}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;border-top:3px dashed var(--line);padding-top:14px}
+details summary{cursor:pointer;font-weight:900}details>*:nth-child(2){margin-top:10px}.ok{color:#1c7a3a}.bad{color:#c0303a}.msg{color:#c0303a;font-size:15.5px;white-space:pre-line;margin-bottom:8px}
+.od{display:flex;gap:10px;align-items:center;margin-bottom:8px}.od button{width:96px;height:48px;flex:none;font-size:15px}.od button.on{background:var(--grn);color:#fff}.od input{margin:0}
+.spin{width:58px;height:58px;border-radius:50%;border:7px solid var(--line);border-top-color:var(--pink);margin:10px auto 16px;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink)!important;color:#fff!important;border-radius:16px;padding:12px 24px;font-size:18px;z-index:90}
+#print{display:none}@media print{body{background:#fff}body>*:not(#print){display:none!important}#print{display:block!important;font-size:12.5pt;color:#000}#print h1{font-size:18pt;margin:0 0 4pt}#print li{margin:0 0 11pt;break-inside:avoid}#print .o{display:grid;grid-template-columns:1fr 1fr;gap:2pt 16pt;margin-top:3pt;font-weight:400}#print .ans{break-before:page}}
+</style></head><body>
+<div class="top"><a class="hbtn" href="./index.html">◀ 遊戲首頁</a><div class="ttl"><svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true"><rect x="4" y="4" width="72" height="72" rx="18" fill="#ffe2c4" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 22q13-5 26 3 13-8 26-3v38q-13-5-26 3-13-8-26-3z" fill="#fff" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 25v38" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M21 33h11M21 41h11M48 33h11M48 41h7" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 50l8-9 4 4-8 9-6 1z" fill="#ff7a8a" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>題庫中心</h1><p>準備一次，拔河、領土戰、魔王戰、城堡戰都能用</p></div></div></div>
+<main class="wrap">
+  <section class="card" id="shelfCard"><h2>我的題庫</h2><div id="shelf"></div><button type="button" class="big y" id="newBtn">＋ 做一份新題庫</button></section>
+  <section class="card" id="editCard"></section>
+</main>
+<div id="newDlg" class="dlg" hidden><div class="box card">
+  <button type="button" class="x" onclick="dlg(0)" aria-label="關閉">✕</button><h2>做一份新題庫</h2>
+  <div class="tabs" id="tabs"><button type="button" data-t="pdf">📄 上傳課本</button><button type="button" data-t="topic">✨ 選主題</button><button type="button" data-t="paste">📋 貼上我的題目</button><button type="button" data-t="blank">✏️ 自己一題一題出</button></div>
+  <div data-p="pdf"><p>一次可以選好幾份 PDF 或文字檔，AI 讀完會出 ★、★★、★★★ 三種難度，還會自己檢查一遍答案。</p><label class="big b" style="cursor:pointer">📄 選擇檔案<input type="file" id="pdfInputModal" accept=".pdf,.txt" multiple hidden onchange="handleFileUpload(event)"></label></div>
+  <div data-p="topic"><p>打出想複習的主題，越具體越好。例如「四年級數學：分數的加減」「水循環」。</p><div class="row"><input id="myTopic" maxlength="40" placeholder="輸入主題" style="flex:1"><button type="button" class="big y" style="width:130px" onclick="goTopic()">出題</button></div>
+    <select id="topicSelectModal" onchange="generateQuestionsByTopic(this.value)"><option value="" disabled selected>或選一個現成的主題</option><option>自然科學小常識</option><option>成語典故與成語活用</option><option>台灣歷史與地理人文</option><option>日常生活常識與安全</option><option>國小基礎英文單字與文法</option><option>趣味數學邏輯推理</option></select></div>
+  <div data-p="paste"><p>從 Excel 或 Word 表格複製過來直接貼上。每一列一題，欄位順序：<b>題目、選項 1、選項 2、選項 3、選項 4、答案（1～4）、解析、難度（1～3）</b>，最後兩欄可以不填。</p><input id="pasteName" maxlength="30" placeholder="題庫名稱，例如：自然第三單元"><textarea id="pasteTxt" rows="7" placeholder="水在幾度會結冰？&#9;0℃&#9;10℃&#9;50℃&#9;100℃&#9;1&#9;水在 0℃ 開始結冰&#9;1"></textarea><div id="pasteMsg" class="msg"></div><button type="button" class="big y" onclick="goPaste()">做成題庫</button></div>
+  <div data-p="blank"><p>先取個名字，再一題一題加進去。</p><div class="row"><input id="blankName" maxlength="30" placeholder="題庫名稱" style="flex:1"><button type="button" class="big y" style="width:130px" onclick="goBlank()">開始出題</button></div></div>
+  <div id="aiSet"><div class="g2"><label>學生年級<select id="gradeSelect" onchange="saveQuizSettings()"><option value="1">一年級</option><option value="2">二年級</option><option value="3">三年級</option><option value="4">四年級</option><option value="5">五年級</option><option value="6">六年級</option></select></label><label>延伸程度<select id="extendSelect" onchange="saveQuizSettings()"><option value="0">只考課本</option><option value="3">微延伸</option><option value="5">多延伸</option><option value="7">課外為主</option><option value="9">全課外（只看主題）</option></select></label></div>
+    <details id="keyBox"><summary>🔑 AI 金鑰：<span id="keySt"></span></summary><div class="tabs"><button type="button" id="btn_gemini" onclick="switchProvider('gemini')">Gemini</button><button type="button" id="btn_openai" onclick="switchProvider('openai')">GPT</button><button type="button" id="btn_xai" onclick="switchProvider('xai')">Grok</button></div><label id="keyLabel" for="apiKeyInputModal"></label><div class="row"><input type="password" id="apiKeyInputModal" onchange="saveApiKeyFromModal();keyState()" style="flex:1"><button type="button" class="sm" style="width:110px" onclick="testConnection()">測試連線</button></div><p id="connStatus" class="hidden"></p><p>金鑰只存在這台電腦的瀏覽器裡。</p></details></div>
+</div></div>
+<div id="loadDlg" class="dlg" hidden><div class="box card" style="text-align:center"><div class="spin"></div><h2 id="loadingTitle"></h2><p id="loadingDesc"></p></div></div>
+<div id="qDlg" class="dlg" hidden><div class="box card"><button type="button" class="x" onclick="$('qDlg').hidden=true" aria-label="關閉">✕</button><h2 id="qdT"></h2><textarea id="qdQ" rows="3" maxlength="200" placeholder="題目"></textarea><div id="qdO"></div><textarea id="qdE" rows="2" maxlength="200" placeholder="解析：答對或答錯後給學生看的說明"></textarea><div class="tabs" id="qdTier"><button type="button" data-v="1">★ 基礎</button><button type="button" data-v="2">★★ 理解</button><button type="button" data-v="3">★★★ 挑戰</button></div><div id="qdMsg" class="msg"></div><button type="button" class="big g" onclick="qSave()">存起來</button></div></div>
+<div id="toast" class="hidden"></div>
+<div id="hiddenBits" hidden><input id="timeInput" value="15"><span id="timeSummary"></span><div id="timePanel"></div><i id="timeChevron"></i><i id="eyeIcon"></i></div>
+<footer>秉亨老師 × Claude 協同製作</footer>
+<div id="print"></div>
+
+<script>
+        // PDF 讀取工具比較大：要讀教冊時才下載，平常打開比較快
+        window.nlPdf = () => window.pdfjsLib ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'; s.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; ok(); }; s.onerror = () => no(new Error('PDF 讀取工具下載失敗，請檢查網路。')); document.head.appendChild(s); });
+    </script>
+<script>
+    // =====================================================================
+    //  共用題庫（四款 AI 遊戲共用，存在這台電腦的瀏覽器裡）
+    //  ‧任何一款出好題庫，其他遊戲打開就直接用，不用再花一次 AI
+    //  ‧背景補題也會存回共用題庫
+    //  ‧今天在別的遊戲出過的題目，盡量不再出現
+    //  ‧檢討時按「🚩 題目有錯」，這題以後四款都不會再出
+    // =====================================================================
+    const NLB = (() => {
+        const KEY = 'nl_shared_bank_v1', BAD = 'nl_bad_qs_v1', ASKED = 'nl_asked_v2';
+        const norm = s => String(s || '').replace(/[\s，。、？！?!.,：:；;「」『』（）()\-—_"'“”]/g, '').toLowerCase();
+        const grams = s => { const t = norm(s), g = new Set(); for (let i = 0; i < t.length - 1; i++) g.add(t.slice(i, i + 2)); return g; };
+        const sim = (a, b) => { const A = grams(a), B = grams(b); if (!A.size || !B.size) return 0; let n = 0; A.forEach(x => { if (B.has(x)) n++; }); return n / Math.min(A.size, B.size); };
+        const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+        const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+        const bad = () => new Set(read(BAD, []));
+        // 出過的紀錄（跨天保留）：{ 題目: [出過幾次, 最後一次的時間] }
+        const asked = () => read(ASKED, {});
+        // AI 偶爾混進簡體字：常見、不會有歧義的字直接轉成繁體
+        const S2T = '这這们們个個为為说說时時会會来來对對学學国國动動发發过過还還进進种種样樣现現经經头頭机機关關长長问問题題实實应應电電气氣体體认認东東车車书書热熱从從网網爱愛历歷区區边邊级級条條买買卖賣读讀写寫听聽页頁号號万萬门門马馬鸟鳥鱼魚龙龍众眾帮幫亲親见見觉覺视視颜顏红紅绿綠蓝藍黄黃运運远遠还還总總两兩办辦变變场場园園图圖岁歲转轉选選错錯谁誰叶葉虫蟲风風云雲阳陽阴陰温溫测測计計类類称稱礼禮节節乐樂华華饭飯鸡雞猪豬虾蝦钟鐘钱錢银銀铁鐵层層岛島湾灣' ;
+        const S2TM = (() => { const m = {}; for (let i = 0; i < S2T.length; i += 2) m[S2T[i]] = S2T[i + 1]; return m; })();
+        const toTrad = s => String(s ?? '').replace(/./g, c => S2TM[c] || c);
+        const clean = q => Object.assign({}, q, { q: toTrad(q.q).trim(), options: (q.options || []).map(o => toTrad(o).trim()), explanation: toTrad(q.explanation || '').trim(), point: q.point ? toTrad(q.point).trim() : q.point });
+        // 題目「換句話說」也算重複：同一個知識點只留一題
+        const ans = q => norm(q.options && q.options[q.answer]);
+        const sameAns = (a, b) => { const x = ans(a), y = ans(b); return x && y && (x === y || (x.includes(y) || y.includes(x)) && Math.min(x.length, y.length) / Math.max(x.length, y.length) >= .5); };
+        const samePoint = (a, b) => a.point && b.point && (norm(a.point) === norm(b.point) || sim(a.point, b.point) > 0.7);
+        const same = (a, b) => norm(a.q) === norm(b.q) || (sameAns(a, b) && sim(a.q, b.q) > 0.3) || (sim(a.q, b.q) > 0.65 && sim(a.options.join(''), b.options.join('')) > 0.45) || (samePoint(a, b) && (sameAns(a, b) || sim(a.q, b.q) > 0.35));
+        const shared = () => { const s = read(KEY, null); return s ? [1, 2, 3].flatMap(t => s.all[t] || []) : []; };
+        // 出題的切入角度：每批隨機抽幾個，讓題目長得不一樣
+        // 背數字的題目：題目問「幾倍、幾公分、哪一年……」，題目本身卻沒有給任何數據，選項又幾乎都是數字
+        const ROTE_ASK = /幾倍|幾公分|幾公尺|幾公里|幾公克|幾公斤|幾毫升|幾公升|幾度|幾秒|幾分鐘|幾小時|幾年|哪一年|西元|多少公分|多少公尺|多少公克|多少公斤|多少度|多少倍|多長|多重|多高|多遠/;
+        const NUM_OPT = /^(約|大約)?\s*[0-9０-９.一二三四五六七八九十百千萬兩半]+\s*(倍|公分|公尺|公里|公克|公斤|毫升|公升|度|°C|秒|分鐘|小時|年|天|個|次|%|％|元|隻|顆)?(左右|以上)?$/;
+        const rote = q => { const s = String(q && q.q || ''); if (!ROTE_ASK.test(s) || /[0-9０-９]/.test(s)) return false; return (q.options || []).filter(o => NUM_OPT.test(String(o).trim())).length >= 3; };
+        const ANGLES = ['生活中的例子', '比較兩件事的不同', '原因和結果', '判斷對錯的情境', '順序或步驟', '分類', '用學過的道理預測結果', '找出說法哪裡錯了', '看現象推原因', '實驗或觀察怎麼做', '常見的誤解', '圖表或資料判讀', '安全或保護', '用途和功能', '特徵和辨認'];
+        return {
+            sim, clean,
+            count() { return shared().length; },
+            // 出題提示：把出過的「知識點」整理給 AI，叫它換別的點（比整句題目省字，可以列更多）
+            avoid(prev) {
+                const lines = [], seen = new Set();
+                const add = s => { const k = norm(s); if (!k || seen.has(k)) return; seen.add(k); lines.push('- ' + String(s).slice(0, 36)); };
+                shared().forEach(q => add(q.point || q.q));
+                (prev || []).forEach(add);
+                return lines.slice(-160).join('\n');
+            },
+            angles() {
+                const a = [...ANGLES].sort(() => Math.random() - .5).slice(0, 5);
+                return `\n- 這一批請盡量用這些切入角度出題（每題換一種）：${a.join('、')}。\n- 每一題考「不同的知識點」，同一個名詞或概念最多出現在一題的正確答案裡；在每題加一個 "point" 欄位，用 15 字以內寫出這題考的知識點。`;
+            },
+            // 把新題目裡重複的（跟自己、跟題庫裡已有的）拿掉，順便修正簡體字
+            dedupe(qs, bankAll) {
+                const have = bankAll ? [1, 2, 3].flatMap(t => bankAll[t] || []) : [];
+                have.push(...shared());
+                const B = bad(), out = [];
+                qs.map(clean).forEach(q => { if (B.has(norm(q.q)) || rote(q)) return; if (have.some(h => same(h, q)) || out.some(h => same(h, q))) return; out.push(q); });
+                return out;
+            },
+            save(src, bankAll) {
+                if (!src) return;
+                const all = { 1: [], 2: [], 3: [] };
+                [1, 2, 3].forEach(t => { all[t] = (bankAll[t] || []).map(q => ({ q: q.q, options: q.options, answer: q.answer, explanation: q.explanation, source: q.source, point: q.point })); });
+                const keepSrc = src.own ? { type: 'topic', topic: src.topic, own: 1 } : src.type === 'pdf' ? { type: 'pdf', name: src.name, text: src.text } : { type: 'topic', topic: src.topic };
+                const settings = typeof getQuizSettings === 'function' ? getQuizSettings() : {};
+                // 題庫書架：以前出過的題庫都留著（最多 12 份），隨時可以換回來
+                try { const lab = keepSrc.name || keepSrc.topic, sh = read('nl_shelf_v1', []).filter(x => x.label !== lab); sh.unshift({ label: lab, grade: src.own ? src.grade : settings.grade, at: Date.now(), src: Object.assign({}, keepSrc, keepSrc.text ? { text: keepSrc.text.slice(0, 20000) } : {}), all }); while (sh.length > 12 || (!write('nl_shelf_v1', sh) && sh.length > 1)) sh.pop(); } catch (e) {}
+                if (!write(KEY, { src: keepSrc, all, grade: settings.grade, extend: settings.extend, at: Date.now() })) {
+                    keepSrc.text = (keepSrc.text || '').slice(0, 20000); write(KEY, { src: keepSrc, all, grade: settings.grade, extend: settings.extend, at: Date.now() });
+                }
+            },
+            load() {
+                const s = read(KEY, null); if (!s || !s.src || !s.all) return null;
+                const B = bad(); [1, 2, 3].forEach(t => { s.all[t] = (s.all[t] || []).filter(q => !B.has(norm(q.q)) && !rote(q)).map(clean); });
+                const n = [1, 2, 3].reduce((a, t) => a + s.all[t].length, 0);
+                if (n < 4) return null;
+                s.label = s.src.type === 'pdf' ? s.src.name : s.src.topic; s.n = n;
+                return s;
+            },
+            // 抽題用：出過越多次、越近期出過的排越前面；從沒出過的放在尾巴（pop() 先拿）
+            fresh(arr) {
+                const A = asked(), B = bad();
+                const sc = q => { const r = A[norm(q.q)]; return r ? r[0] * 1e13 + r[1] : 0; };
+                return arr.filter(q => !B.has(norm(q.q))).map((q, i) => [q, sc(q), i]).sort((x, y) => (y[1] - x[1]) || (x[2] - y[2])).map(x => x[0]);
+            },
+            // 還沒出過的題目有幾題（少於一定數量就在背景補新題）
+            seen(q) { return !!(q && asked()[norm(q.q)]); },
+            // 依難度順序挑題：先找「沒出過」的（可以借相鄰難度），全部都出過才照原本順序拿
+            pick(bank, order) { for (const t of order) { const b = bank[t]; if (b.length && !this.seen(b[b.length - 1])) return t; } for (const t of order) if (bank[t].length) return t; return 0; },
+            unseen(bankAll) { const A = asked(); return [1, 2, 3].reduce((n, t) => n + ((bankAll && bankAll[t]) || []).filter(q => !A[norm(q.q)]).length, 0); },
+            mark(q) {
+                if (!q) return; const A = asked(), k = norm(q.q), r = A[k] || [0, 0]; A[k] = [r[0] + 1, Date.now()];
+                const keys = Object.keys(A); if (keys.length > 3000) keys.sort((a, b) => A[a][1] - A[b][1]).slice(0, keys.length - 3000).forEach(x => delete A[x]);
+                write(ASKED, A);
+            },
+            flagBtn(q) { return q && q.q ? `<button type="button" class="nlb-flag" data-q="${encodeURIComponent(q.q)}" onclick="NLB.flag(this)">🚩 題目有錯</button>` : ''; },
+            flag(btn) {
+                const text = decodeURIComponent(btn.dataset.q), k = norm(text), list = read(BAD, []);
+                if (list.includes(k)) return;
+                if (!confirm('確定這題有錯嗎？標記後所有遊戲都不會再出這題。\n\n' + text)) return;
+                list.push(k); write(BAD, list.slice(-500));
+                const s = read(KEY, null);
+                if (s) { [1, 2, 3].forEach(t => { s.all[t] = (s.all[t] || []).filter(q => norm(q.q) !== k); }); write(KEY, s); }
+                try { [1, 2, 3].forEach(t => { if (typeof bank !== 'undefined') bank[t] = bank[t].filter(q => norm(q.q) !== k); if (typeof bankAll !== 'undefined') bankAll[t] = bankAll[t].filter(q => norm(q.q) !== k); }); } catch (e) {}
+                btn.textContent = '✔ 已標記，不會再出'; btn.disabled = true; btn.classList.add('done');
+            },
+            isBad(q) { return q && bad().has(norm(q.q)); }
+        };
+        })();
+    (() => { const st = document.createElement('style'); st.textContent = '.nlb-flag{margin-left:8px;font-size:12px;font-weight:900;padding:2px 8px;border-radius:8px;border:1px solid #f87171;color:#fca5a5;background:rgba(127,29,29,.35);cursor:pointer}.nlb-flag:hover{background:rgba(185,28,28,.6)}.nlb-flag.done{border-color:#64748b;color:#94a3b8;background:transparent;cursor:default}'; document.head.appendChild(st); })();
+    </script>
+<script>// ===== AI 來源設定 =====
+        const PROVIDERS = {
+            gemini: {
+                name: 'Gemini',
+                // 第一個是 Google 官方「自動指向最新 Flash」的別名，舊模型下架也不用改程式
+                models: ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest'],
+                placeholder: '請貼上您的 Gemini API Key（AIza 開頭）...',
+                keyHint: 'AIza 開頭'
+            },
+            openai: {
+                name: 'GPT',
+                // 便宜又快的 mini 等級，失敗時自動往下換
+                models: ['gpt-5.4-mini', 'gpt-4.1-mini', 'gpt-5-mini'],
+                placeholder: '請貼上您的 OpenAI API Key（sk- 開頭）...',
+                keyHint: 'sk- 開頭',
+                base: 'https://api.openai.com/v1',
+                jsonMode: true
+            },
+            xai: {
+                name: 'Grok',
+                // 快速、便宜的非推理版優先；名稱都失效時會自動查詢帳號可用的模型
+                models: ['grok-4-1-fast-non-reasoning', 'grok-4-fast-non-reasoning', 'grok-4.7'],
+                placeholder: '請貼上您的 xAI API Key（xai- 開頭）...',
+                keyHint: 'xai- 開頭',
+                base: 'https://api.x.ai/v1',
+                jsonMode: false   // 靠提示詞要求 JSON，避免參數不相容
+            }
+        };
+
+        let provider = localStorage.getItem('ai_provider') || 'gemini';
+        if (!PROVIDERS[provider]) provider = 'gemini';
+        let apiKey = localStorage.getItem(`${provider}_api_key`) || '';
+        let workingModel = localStorage.getItem(`${provider}_working_model`) || '';
+
+        function switchProvider(p) {
+            saveApiKeyFromModal();
+            provider = p;
+            localStorage.setItem('ai_provider', p);
+            apiKey = localStorage.getItem(`${p}_api_key`) || '';
+            workingModel = localStorage.getItem(`${p}_working_model`) || '';
+            renderProviderUI();
+        }
+
+        function renderProviderUI() {
+            const on = 'bg-amber-500 border-amber-400 text-slate-900';
+            const off = 'bg-slate-800 border-slate-600 text-slate-300 hover:bg-slate-700';
+            Object.keys(PROVIDERS).forEach(p => {
+                document.getElementById(`btn_${p}`).className = `py-2 rounded-lg text-xs font-bold transition border ${provider === p ? on : off}`;
+            });
+            document.getElementById('keyLabel').innerText = `${PROVIDERS[provider].name} API Key 設定：`;
+            const input = document.getElementById('apiKeyInputModal');
+            input.placeholder = PROVIDERS[provider].placeholder;
+            input.value = apiKey;
+            document.getElementById('connStatus').classList.add('hidden');
+        }
+
+        function saveApiKeyFromModal() {
+            // 去掉空白、換行、誤貼的引號
+            const inputVal = document.getElementById('apiKeyInputModal').value.replace(/[\s"'「」]/g, '');
+            document.getElementById('apiKeyInputModal').value = inputVal;
+            if (inputVal !== apiKey) {
+                workingModel = '';
+                localStorage.removeItem(`${provider}_working_model`);
+            }
+            apiKey = inputVal;
+            localStorage.setItem(`${provider}_api_key`, apiKey);
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('apiKeyInputModal');
+            const icon = document.getElementById('eyeIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function setConnStatus(text, ok) {
+            const el = document.getElementById('connStatus');
+            el.classList.remove('hidden', 'text-green-400', 'text-red-400', 'text-slate-300');
+            el.classList.add(ok === true ? 'text-green-400' : ok === false ? 'text-red-400' : 'text-slate-300');
+            el.innerText = text;
+        }
+
+        async function testConnection() {
+            saveApiKeyFromModal();
+            setConnStatus('連線測試中...', null);
+            try {
+                await callGeminiRaw('請只回覆 JSON：{"ok":true}', 1);
+                setConnStatus(`✅ 連線成功（使用模型：${workingModel}）`, true);
+            } catch (err) {
+                setConnStatus('❌ ' + err.message, false);
+            }
+        }
+
+        function withTimeout(promise, ms, label) {
+            return Promise.race([
+                promise,
+                new Promise((_, reject) => setTimeout(() => reject(new Error(`${label}讀取逾時`)), ms))
+            ]);
+        }
+
+        // 太長時切成約 1000 字的小段，從頭到尾平均挑，確保每一章都會被看到
+        function sampleEvenly(pageTexts, limit) {
+            const text = pageTexts.map(t => t.replace(/[ \t　]+/g, ' ').trim()).filter(Boolean).join('\n');
+            if (text.length <= limit) return text;
+            const SZ = 1000, blocks = [];
+            for (let i = 0; i < text.length; i += SZ) blocks.push(text.slice(i, i + SZ));
+            const keep = Math.max(1, Math.floor(limit / SZ));
+            const out = [];
+            for (let k = 0; k < keep; k++) out.push(blocks[Math.floor(k * blocks.length / keep)]);
+            return out.join('\n…\n');
+        }
+
+        // 一次讀多份教材（PDF / txt），每份平均分配字數，合併成一份教材給 AI
+        const MAX_BOOK_FILES = 8;
+        async function readBookFiles(fileList) {
+            const all = Array.from(fileList || []);
+            const ok = all.filter(f => /\.(pdf|txt)$/i.test(f.name));
+            const files = ok.slice(0, MAX_BOOK_FILES);
+            if (!files.length) throw new Error('請選擇 PDF 或 .txt 檔。');
+            const PDFJS_BASE = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
+            const parts = [], bad = [];
+            for (let f = 0; f < files.length; f++) {
+                const file = files[f];
+                const tag = files.length > 1 ? `第 ${f + 1}/${files.length} 份「${file.name}」` : '教冊內文';
+                const pages = [];
+                try {
+                    if (/\.pdf$/i.test(file.name)) {
+                        await nlPdf();
+                        const pdf = await withTimeout(pdfjsLib.getDocument({
+                            data: await file.arrayBuffer(), cMapUrl: PDFJS_BASE + 'cmaps/', cMapPacked: true,
+                            standardFontDataUrl: PDFJS_BASE + 'standard_fonts/'
+                        }).promise, 30000, '開啟 PDF');
+                        let skipped = 0;
+                        for (let i = 1; i <= pdf.numPages; i++) {
+                            showLoading(`正在讀取${tag} (${i}/${pdf.numPages} 頁)...`, skipped ? `已略過 ${skipped} 頁讀不出來的頁面` : '這可能需要幾秒鐘');
+                            try {
+                                const page = await withTimeout(pdf.getPage(i), 8000, `第 ${i} 頁`);
+                                const content = await withTimeout(page.getTextContent(), 8000, `第 ${i} 頁`);
+                                pages.push(content.items.map(item => item.str).join(' '));
+                                page.cleanup();
+                            } catch (e) { skipped++; }
+                        }
+                        pdf.destroy && pdf.destroy();
+                    } else {
+                        showLoading(`正在讀取${tag}...`, '');
+                        pages.push(await file.text());
+                    }
+                } catch (e) { console.warn('讀檔失敗', file.name, e); }
+                const len = pages.join('').replace(/\s/g, '').length;
+                if (len < 50) bad.push(file.name); else parts.push({ name: file.name, pages, len, order: f });
+            }
+            if (!parts.length) throw new Error('讀不到文字（可能是掃描成圖片的 PDF），請改用有文字層的 PDF 或 .txt。');
+            // 一份 30000 字，每多一份 +10000，最多 60000；短的檔案用不完的字數讓給長的
+            let remain = Math.min(60000, 30000 + 10000 * (parts.length - 1));
+            [...parts].sort((a, b) => a.len - b.len).forEach((p, i, arr) => {
+                p.text = sampleEvenly(p.pages, Math.floor(remain / (arr.length - i)));
+                remain -= p.text.length;
+            });
+            const text = parts.length > 1
+                ? parts.map(p => `【教材：${p.name}】\n${p.text}`).join('\n\n')
+                : parts[0].text;
+            const name = parts.length > 1 ? `${parts[0].name} 等 ${parts.length} 份` : parts[0].name;
+            const notes = [];
+            if (bad.length) notes.push(`略過讀不到文字的檔案：${bad.join('、')}`);
+            if (all.length > ok.length) notes.push(`只能讀 PDF 或 .txt，已略過：${all.filter(f => !ok.includes(f)).map(f => f.name).join('、')}`);
+            if (ok.length > files.length) notes.push(`一次最多 ${MAX_BOOK_FILES} 份，第 ${MAX_BOOK_FILES + 1} 份之後沒有讀`);
+            return { name, text, count: parts.length, notes };
+        }
+
+        // 單一模型呼叫：回傳 {ok, status, text, msg, reason}
+        const noReasoningParam = new Set(), noThinkParam = new Set();   // 不支援 reasoning_effort 的模型
+        async function requestModel(model, promptText, deep) {
+            let url, options;
+            if (provider === 'gemini') {
+                url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+                options = {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: promptText }] }],
+                        generationConfig: Object.assign({ responseMimeType: "application/json" }, noThinkParam.has(model) ? {} : { thinkingConfig: { thinkingBudget: deep ? 1024 : 512 } })
+                    })
+                };
+            } else {
+                // OpenAI 與 Grok 都是相同的 chat/completions 格式
+                const P = PROVIDERS[provider];
+                url = `${P.base}/chat/completions`;
+                const body = {
+                    model,
+                    messages: [
+                        { role: 'system', content: '你是台灣國小教師的出題助手。只輸出 JSON，不要任何其他文字或 markdown。依使用者指定的格式輸出；若指定的是陣列，請包成 {"questions": 陣列}。' },
+                        { role: 'user', content: promptText }
+                    ]
+                };
+                if (P.jsonMode) body.response_format = { type: 'json_object' };
+                // GPT-5 系列是「推理模型」，預設會想很久，出一整批題目常常超過時間 → 改成低推理量，快很多
+                if (provider === 'openai' && /^(gpt-5|o\d)/i.test(model) && !noReasoningParam.has(model)) body.reasoning_effort = deep ? 'medium' : 'low';
+                options = {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+                    body: JSON.stringify(body)
+                };
+            }
+
+            // 最多等 60 秒，避免畫面永遠卡在「出題中」
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), provider === 'gemini' ? 60000 : 120000);
+            options.signal = controller.signal;
+
+            let response;
+            try {
+                response = await fetch(url, options);
+            } catch (e) {
+                clearTimeout(timer);
+                if (e.name === 'AbortError') {
+                    return { ok: false, status: 408, msg: `${model} 太久沒回應` };
+                }
+                return { ok: false, status: 0, msg: `網路連不到 ${PROVIDERS[provider].name}（可能被學校網路/防火牆擋住，或目前離線）` };
+            }
+            clearTimeout(timer);
+            const data = await response.json().catch(() => ({}));
+            if (response.ok) {
+                const text = provider === 'gemini'
+                    ? (data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '')
+                    : (data.choices?.[0]?.message?.content || '');
+                return { ok: true, status: 200, text };
+            }
+            return {
+                ok: false,
+                status: response.status,
+                msg: data.error?.message || `HTTP ${response.status}`,
+                reason: JSON.stringify(data.error || {})
+            };
+        }
+
+        // 查詢這把 Key 能用的文字模型，快速／便宜的排前面
+        async function discoverModels(P) {
+            try {
+                const r = await fetch(`${P.base}/models`, { headers: { 'Authorization': `Bearer ${apiKey}` } });
+                if (!r.ok) return [];
+                const data = await r.json();
+                const ids = (data.data || data.models || []).map(m => m.id || m).filter(id => typeof id === 'string');
+                const textModels = ids.filter(id =>
+                    /^(gpt|grok)/i.test(id) &&
+                    !/image|vision|audio|realtime|tts|transcribe|embed|search|imagine|video|code/i.test(id));
+                const score = id => (/fast|mini/i.test(id) ? 0 : 1) + (/reasoning/i.test(id) && !/non-reasoning/i.test(id) ? 1 : 0);
+                return textModels.sort((a, b) => score(a) - score(b) || b.localeCompare(a));
+            } catch (e) {
+                return [];
+            }
+        }
+
+        // 呼叫 API：自動找能用的模型，錯誤訊息翻成看得懂的中文
+        async function callGeminiRaw(promptText, retries = 3, quiet = false, deep = false) {
+            const showLoadingIfOpen = quiet ? () => {} : window.showLoadingIfOpen;
+            const P = PROVIDERS[provider];
+            if (!apiKey) throw new Error(`請先在上方框框中輸入或貼上 ${P.name} API Key！`);
+
+            const queue = workingModel
+                ? [workingModel, ...P.models.filter(m => m !== workingModel)]
+                : [...P.models];
+            const tried = new Set();
+            let discovered = false;
+
+            let lastMsg = '';
+            while (true) {
+                let model = queue.shift();
+                // 預設名稱都失效：向 API 查詢這把 Key 可用的模型清單再試
+                if (!model && P.base && !discovered) {
+                    discovered = true;
+                    showLoadingIfOpen(`正在查詢 ${P.name} 可用的模型...`, '預設的模型名稱可能已經更新');
+                    queue.push(...(await discoverModels(P)).filter(m => !tried.has(m)).slice(0, 3));
+                    model = queue.shift();
+                }
+                if (!model) break;
+                if (tried.has(model)) continue;
+                tried.add(model);
+
+                for (let i = 0; i < retries; i++) {
+                    const res = await requestModel(model, promptText, deep);
+
+                    if (res.ok) {
+                        workingModel = model;
+                        localStorage.setItem(`${provider}_working_model`, model);
+                        if (!res.text) throw new Error("AI 沒有回傳內容（可能被安全過濾擋下），請換個主題或教材再試。");
+                        return res.text;
+                    }
+
+                    lastMsg = res.msg;
+                    const detail = (res.reason || '') + res.msg;
+
+                    // 這個模型不接受 reasoning_effort：記下來，拿掉參數立刻重試
+                    if (res.status === 400 && /reasoning_effort|reasoning\.effort|Unsupported parameter|unsupported_parameter|Unsupported value/i.test(detail) && !noReasoningParam.has(model)) {
+                        noReasoningParam.add(model); i--; continue;
+                    }
+                    if (res.status === 400 && /thinking/i.test(detail) && !noThinkParam.has(model)) { noThinkParam.add(model); i--; continue; }
+                    // 其他 400（格式不合）：重試也一樣，直接換下一個模型
+                    if (res.status === 400 && !/API_KEY_INVALID|API key not valid|Incorrect API key|invalid api key/i.test(detail)) break;
+
+                    // Key 問題：不必重試、不必換模型
+                    if ((res.status === 400 && /API_KEY_INVALID|API key not valid|Incorrect API key|invalid api key/i.test(detail)) || res.status === 401) {
+                        throw new Error(`API Key 無效：請重新複製完整的 ${P.name} Key（${P.keyHint}）。`);
+                    }
+                    // Grok 帳戶沒有額度
+                    if (/credits|spending limit/i.test(detail)) {
+                        throw new Error(`${P.name} 帳戶沒有可用額度：請到 console.x.ai 確認儲值或額度後再試。`);
+                    }
+                    if (res.status === 403) {
+                        throw new Error("這把 API Key 沒有權限（可能被停用、限制了網域，或專案未開通）。原始訊息：" + res.msg);
+                    }
+                    if (res.status === 0) throw new Error(res.msg);
+
+                    // GPT 帳戶沒錢：重試也沒用
+                    if (res.status === 429 && /insufficient_quota|billing/i.test(detail)) {
+                        throw new Error("OpenAI 帳戶餘額不足：請到 platform.openai.com 的 Billing 儲值後再試。");
+                    }
+
+                    // 模型不存在 / 已下架 / 帳號等級還用不到：換下一個模型
+                    if (res.status === 404 || /model_not_found|model not found|invalid model|does not exist|do not have access/i.test(detail)) break;
+
+                    // 超時：不重試同一個模型，直接換下一個
+                    if (res.status === 408) {
+                        showLoadingIfOpen("這個模型太慢了，換一個試試...", `改用下一個模型`);
+                        break;
+                    }
+
+                    // 額度用完：等一下再試，最後一次就換模型
+                    if (res.status === 429) {
+                        if (i < retries - 1) {
+                            showLoadingIfOpen("免費額度暫時用完，等待中...", `自動重試 (${i + 1}/${retries - 1})`);
+                            await new Promise(r => setTimeout(r, 5000 * (i + 1)));
+                            continue;
+                        }
+                        break;
+                    }
+
+                    // 500/503 伺服器忙碌：重試
+                    if (i < retries - 1) {
+                        showLoadingIfOpen("伺服器忙碌中...", `自動重試 (${i + 1}/${retries - 1})`);
+                        await new Promise(r => setTimeout(r, 2000 * (i + 1)));
+                        continue;
+                    }
+                    break;
+                }
+            }
+            throw new Error("所有模型都連線失敗。最後的錯誤訊息：" + lastMsg);
+        }
+
+        // 容錯解析：去掉 ```json 包裝、支援 {questions:[...]} 外層
+        function parseJsonLoose(text) {
+            let t = text.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+            try { return JSON.parse(t); } catch (e) {}
+            const start = t.indexOf('['), end = t.lastIndexOf(']');
+            if (start !== -1 && end > start) {
+                try { return JSON.parse(t.slice(start, end + 1)); } catch (e) {}
+            }
+            // 回應太長被截斷：只留下完整的題目
+            if (start !== -1) {
+                let body = t.slice(start);
+                for (let k = body.lastIndexOf('}'); k > 0; k = body.lastIndexOf('}', k - 1)) {
+                    try { const arr = JSON.parse(body.slice(0, k + 1) + ']'); if (Array.isArray(arr) && arr.length) return arr; } catch (e) {}
+                }
+            }
+            throw new Error("AI 回傳的格式無法解析，請再按一次試試。");
+        }
+
+        function normalizeQuestions(parsed) {
+            let arr = Array.isArray(parsed) ? parsed : (parsed.questions || parsed.items || Object.values(parsed).find(Array.isArray));
+            if (!Array.isArray(arr)) throw new Error("AI 回傳的不是題目清單，請再試一次。");
+            arr = arr.filter(q =>
+                q && typeof q.q === 'string' &&
+                Array.isArray(q.options) && q.options.length === 4 &&
+                Number.isInteger(Number(q.answer)) && Number(q.answer) >= 0 && Number(q.answer) <= 3
+            ).map(q => ({ ...q, answer: Number(q.answer) }));
+            if (arr.length === 0) throw new Error("生成的題目格式都不完整，請再試一次。");
+            return arr;
+        }
+
+
+        // =====================================================================
+        //  共用小工具
+        // =====================================================================
+        const $ = id => document.getElementById(id);
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function shuffle(a) {
+            for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+            return a;
+        }
+        
+        function showLoadingIfOpen(title, desc) {
+            if (!$('loadDlg').hidden) showLoading(title, desc);
+        }
+
+        // ===== 音效（WebAudio 合成，不需外部檔案）=====
+        let muted = localStorage.getItem('terr_muted') === '1';
+        let audioCtx = null;
+        function tone(freqs, dur = 0.12, type = 'sine', gap = 0.09, vol = 0.18) {
+            if (muted) return;
+            try {
+                audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                freqs.forEach((f, i) => {
+                    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                    o.type = type; o.frequency.value = f;
+                    const t0 = audioCtx.currentTime + i * gap;
+                    g.gain.setValueAtTime(vol, t0);
+                    g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+                    o.connect(g); g.connect(audioCtx.destination);
+                    o.start(t0); o.stop(t0 + dur + 0.02);
+                });
+            } catch (e) {}
+        }
+        const SFX = {
+            correct: () => tone([660, 880, 1320], 0.16, 'triangle'),
+            wrong: () => tone([220, 160], 0.25, 'sawtooth', 0.15, 0.12),
+            steal: () => tone([880, 1100, 880, 1100], 0.08, 'square', 0.08, 0.08),
+            chest: () => tone([523, 659, 784, 1046, 1318], 0.14, 'triangle', 0.07),
+            tick: () => tone([1000], 0.04, 'square', 0, 0.05),
+            select: () => tone([520], 0.06, 'triangle', 0, 0.1),
+            win: () => tone([523, 659, 784, 1046, 784, 1046, 1318], 0.18, 'triangle', 0.12)
+        };
+        function toggleMute() {
+            muted = !muted;
+            localStorage.setItem('terr_muted', muted ? '1' : '0');
+            renderMute();
+        }
+        function renderMute() {
+            if ($('muteIcon')) $('muteIcon').className = muted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+        }
+
+        function toast(text, color = '#fbbf24') {
+            const el = $('toast');
+            el.innerText = text;
+            el.style.background = '#0f172a';
+            el.style.color = color;
+            el.style.borderColor = color;
+            el.classList.remove('hidden', 'toast');
+            void el.offsetWidth;
+            el.classList.add('toast');
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        // =====================================================================
+        //  出題設定（年級、延伸、時間）— 與拔河遊戲共用儲存
+        // =====================================================================
+        const GRADE_NAMES = ['', '一', '二', '三', '四', '五', '六'];
+        // 各年級出題程度（題目長度、用字、思考步驟、數學範圍）
+        const GRADE_GUIDE = {
+            1: '一年級：題目 20 字以內、句子簡單口語，只用常見字，不用成語和艱深詞；選項盡量 1～6 個字；只考看得到、摸得到的具體事物，不考抽象概念；有數字時在 100 以內、只用加減。',
+            2: '二年級：題目 25 字以內，用常見字和生活用語；選項簡短；以具體的生活情境為主；有數字時在 1000 以內，只用加減和九九乘法。',
+            3: '三年級：題目 30 字以內；可以考簡單的比較、分類和原因，但只要想一步；有數字時在 10000 以內，可用簡單乘除和簡單分數。',
+            4: '四年級：題目 40 字以內；可以考因果關係和一步推理；有數字時可用大數、簡單分數和一位小數；專有名詞以課本出現過的為主。',
+            5: '五年級：題目 50 字以內；可以考兩步推理、比較資料、判斷原因；有數字時可用分數、小數四則運算和簡單比率。',
+            6: '六年級：題目 60 字以內；可以考抽象概念、多步推理和生活應用；有數字時可用比與比值、速率、百分率等六年級概念。'
+        };
+        let QUESTION_TIME = 15;
+        function clampTime(v) {
+            if (v === '' || v === null || v === undefined) return 15;
+            v = Math.round(Number(v));
+            if (!Number.isFinite(v)) return 15;
+            return Math.min(120, Math.max(5, v));
+        }
+        function getQuizSettings() {
+            return {
+                grade: Number(localStorage.getItem('quiz_grade') || 4),
+                extend: Number(localStorage.getItem('quiz_extend') ?? 3),
+                time: clampTime(localStorage.getItem('quiz_time') ?? 15)
+            };
+        }
+        function saveQuizSettings() {
+            localStorage.setItem('quiz_grade', $('gradeSelect').value);
+            localStorage.setItem('quiz_extend', $('extendSelect').value);
+            const t = clampTime($('timeInput').value);
+            $('timeInput').value = t;
+            localStorage.setItem('quiz_time', t);
+            QUESTION_TIME = t;
+            $('timeSummary').innerText = `${t} 秒`;
+        }
+        function toggleTimePanel(force) {
+            const open = force !== undefined ? force : $('timePanel').classList.contains('hidden');
+            $('timePanel').classList.toggle('hidden', !open);
+            $('timeChevron').classList.toggle('rotate-180', open);
+        }
+        function stepTime(d) {
+            $('timeInput').value = clampTime(Number($('timeInput').value) + d);
+            saveQuizSettings();
+        }
+        function renderQuizSettings() {
+            const s = getQuizSettings();
+            $('gradeSelect').value = String(s.grade);
+            $('extendSelect').value = String(s.extend);
+            $('timeInput').value = s.time;
+            QUESTION_TIME = s.time;
+            $('timeSummary').innerText = `${s.time} 秒`;
+        }
+        function timeFor(value) { return QUESTION_TIME + (value === 3 ? 5 : 0); }
+
+        // =====================================================================
+        //  分組設定
+        // =====================================================================
+        const TEAM_STYLES = [
+            { color: '#ef4444', dark: '#7f1d1d', emoji: '🦁', label: '第一組' },
+            { color: '#3b82f6', dark: '#1e3a8a', emoji: '🐳', label: '第二組' },
+            { color: '#22c55e', dark: '#14532d', emoji: '🐸', label: '第三組' },
+            { color: '#f59e0b', dark: '#78350f', emoji: '🐯', label: '第四組' },
+            { color: '#a855f7', dark: '#4c1d95', emoji: '🦄', label: '第五組' },
+            { color: '#ec4899', dark: '#831843', emoji: '🐙', label: '第六組' },
+            { color: '#06b6d4', dark: '#164e63', emoji: '🐧', label: '第七組' },
+            { color: '#65a30d', dark: '#365314', emoji: '🐨', label: '第八組' }
+        ];
+        let groupCount = Math.min(8, Math.max(2, Number(localStorage.getItem('terr_groups') || 4)));
+        let groupNames = (() => {
+            try { const a = JSON.parse(localStorage.getItem('terr_names') || '[]'); if (Array.isArray(a)) return a; } catch (e) {}
+            return [];
+        })();
+        // 比賽長度以「全班總題數」計算，每組回合數依組數自動換算，2 組和 6 組玩起來一樣久
+        let gameLength = Number(localStorage.getItem('terr_length') ?? 20);
+        function roundsFor(n) { return gameLength ? Math.max(2, Math.round(gameLength / n)) : 0; }
+
+        function teamName(i) { return (groupNames[i] && groupNames[i].trim()) || TEAM_STYLES[i].label; }
+        function teamTag(i, size = '') {
+            const s = TEAM_STYLES[i];
+            return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-black ${size}" style="background:${s.color};color:#fff">${s.emoji} ${escapeHtml(teamName(i))}</span>`;
+        }
+
+        function renderGroupSettings() {
+            $('groupCountBtns').innerHTML = [2, 3, 4, 5, 6, 7, 8].map(n =>
+                `<button onclick="setGroupCount(${n})" class="w-9 h-9 rounded-lg font-black text-sm border ${n === groupCount ? 'bg-sky-500 border-sky-300 text-slate-900' : 'bg-slate-800 border-slate-600 text-slate-300'}">${n}</button>`
+            ).join('');
+            $('groupNames').innerHTML = Array.from({ length: groupCount }, (_, i) => {
+                const s = TEAM_STYLES[i];
+                return `<label class="flex items-center gap-1.5 bg-slate-800 rounded-lg px-2 py-1.5 border-l-4" style="border-color:${s.color}">
+                    <span class="text-lg">${s.emoji}</span>
+                    <input data-i="${i}" value="${escapeHtml(groupNames[i] || '')}" placeholder="${s.label}" maxlength="8" onchange="saveGroupSettings()"
+                        class="w-full bg-transparent text-sm font-bold focus:outline-none placeholder-slate-500">
+                </label>`;
+            }).join('');
+            $('roundSelect').value = String(gameLength);
+            renderTimeEstimate();
+        }
+        // 每題含答題、搶答、講解約 40 秒
+        function renderTimeEstimate() {
+            const free = layoutFor(groupCount).size ** 2 - groupCount;
+            const r = roundsFor(groupCount);
+            const turns = r ? r * groupCount : free;
+            const min = Math.max(1, Math.round(turns * 40 / 60));
+            $('timeEstimate').innerText = r
+                ? `${groupCount} 組 × 每組 ${r} 回合 = ${turns} 題，預估 ${min} 分鐘左右`
+                : `約 ${turns} 題，預估 ${min} 分鐘左右`;
+        }
+        function setGroupCount(n) {
+            saveGroupSettings();
+            groupCount = n;
+            localStorage.setItem('terr_groups', n);
+            renderGroupSettings();
+        }
+        function saveGroupSettings() {
+            document.querySelectorAll('#groupNames input').forEach(inp => { groupNames[Number(inp.dataset.i)] = inp.value.trim(); });
+            localStorage.setItem('terr_names', JSON.stringify(groupNames));
+            gameLength = Number($('roundSelect').value);
+            localStorage.setItem('terr_length', gameLength);
+            renderTimeEstimate();
+        }
+
+        // =====================================================================
+        //  題庫：AI 依課本出三種難度
+        // =====================================================================
+        const TIERS = {
+            1: { n: 14, min: 8, name: '★ 基礎', desc: '課本的核心概念和重要觀念，認真上過課、懂了道理的學生一看就會；不考課文裡的數字、倍數、測量結果這類要死背的細節。' },
+            2: { n: 12, min: 6, name: '★★ 理解', desc: '需要理解概念才答得出來，例如比較、分類、因果關係、為什麼會這樣。' },
+            3: { n: 10, min: 4, name: '★★★ 挑戰', desc: '把概念應用到生活情境、需要兩步推理，或判斷實驗設計，難度明顯較高但仍在該年級能力範圍內。' }
+        };
+        let bank = { 1: [], 2: [], 3: [] };      // 尚未使用的題目
+        let bankAll = { 1: [], 2: [], 3: [] };   // 這份題庫的全部題目（再玩一局用）
+        let lastSource = null;
+        let previousQs = [];
+        let isDemoBank = false;
+
+        const JSON_FORMAT = `請嚴格以 JSON 格式輸出陣列，answer 為正確選項的索引（0~3），正確答案的位置請平均分散；source 標示題目來源："課本" 或 "延伸"：
+[
+  { "q": "題目敘述", "options": ["選項0", "選項1", "選項2", "選項3"], "answer": 0, "explanation": "一句話解析", "source": "課本" }
+]`;
+
+        function tierExtendRule(tier, extend, gradeName) {
+            const rule = `延伸題必須和課本主題直接相關，只往外多走一小步（生活應用、常見例子、簡單原因），${gradeName}年級學生想一想答得出來；只能用教科書等級、公認正確的事實，不確定或會變動的內容（最新紀錄、精確統計數字）一律不要出；延伸題的 explanation 要說明和課本哪個概念有關。`;
+            const far = `課外題可以走得比較遠：和這個單元相關的有趣知識、有名的例子、生活與社會上的應用、相關的自然或歷史現象都可以，但仍然要在同一個主題裡、${gradeName}年級學生聽得懂；只能用教科書或百科等級、公認正確的事實，不確定或會變動的內容（最新紀錄、精確統計數字、時事）一律不要出；explanation 要用一句話說明這個知識和單元主題的關係。`;
+            if (extend === 9) return `\n- 全部都出「課外題」（source 一律填 "延伸"）：教材只用來確定這個單元的主題和範圍，題目考的內容必須是課本「沒有寫到」的相關知識，不要直接考課本裡的句子或答案。${far}`;
+            if (extend === 7) return tier === 1 ? `\n- 其中約三分之一是課外題（source 填 "延伸"），其餘根據課本。${far}` : tier === 2 ? `\n- 其中約一半是課外題（source 填 "延伸"），其餘根據課本。${far}` : `\n- 其中大部分是課外題（source 填 "延伸"）。${far}`;
+            if (!extend || tier === 1) return `\n- 全部只能根據上述內容出題，source 一律填 "課本"。`;
+            if (extend === 3) return tier === 3 ? `\n- 其中約一半可以是「微加深加廣」的延伸題（source 填 "延伸"），其餘根據課本。${rule}` : `\n- 全部根據課本內容，source 填 "課本"。`;
+            return tier === 3 ? `\n- 其中大部分可以是延伸題（source 填 "延伸"）。${rule}` : `\n- 其中約三分之一可以是延伸題（source 填 "延伸"），其餘根據課本。${rule}`;
+        }
+
+        function buildTierPrompt(src, tier, n) {
+            const { grade, extend } = getQuizSettings();
+            const gradeName = GRADE_NAMES[grade];
+            const audience = `台灣國小${gradeName}年級學生`;
+            const T = TIERS[tier];
+            const quality = `\n\n【品質要求】
+- 用繁體中文、台灣用語，用字符合${gradeName}年級程度，題目敘述簡短，適合投影在大螢幕上全班一起看。
+- 年級程度：${GRADE_GUIDE[grade]}
+- 不要考${gradeName}年級還沒學過的概念或專有名詞（教材內文有寫到的除外）；題目和選項不要用比${gradeName}年級更難的字詞。
+- 每題只有一個正確答案，三個錯誤選項要看起來合理但明確是錯的，不可以有兩個都算對的選項。
+- 避免「以上皆是」「以上皆非」與否定句考法。
+- 【考思考，不考死背】每一題都要能用學過的概念「想出來」，不能只靠背課文細節。
+  · 不要考課文、實驗、圖表裡的特定數字（幾倍長、幾公分、幾公克、幾度、第幾年、統計數字）、圖說裡的人名地名、課本裡某個例子的細節。
+  · 如果題目真的需要數字（計算、比較、判讀），把需要的數據直接寫在題目裡，讓學生算出來或推出來。
+  · 把「記數字」改成「懂道理」：✗「實驗中小車滑行了幾公分？」→ ✓「斜坡越高，小車通常會滑得越遠還是越近？」；✗「某動物的尾巴是身體的幾倍長？」→ ✓「這種動物的長尾巴，最可能幫助牠做什麼？」
+- 10 題以上時，題目要涵蓋不同概念，不要重複考同一個知識點。${NLB.angles()}`;
+            const avoid = (previousQs.length || NLB.count())
+                ? `\n\n以下知識點（或題目）已經出過了，請改考「其他知識點」，不要只是換句話說再考一次：\n${NLB.avoid(previousQs)}`
+                : '';
+            const tierText = `\n\n【難度：${T.name}】${T.desc}`;
+            if (src.type === 'pdf') {
+                if (extend === 9) return `以下是課本某個單元的內文。請先從中整理出這個單元的主題、目錄和重要概念（不用輸出），再依照這些主題，為${audience}出 ${n} 道四選一的「課外延伸」選擇題。\n\n【課本單元內文（只用來確定主題範圍）】\n${src.text}${tierText}\n【出題範圍】${tierExtendRule(tier, extend, gradeName)}${quality}${avoid}\n\n${JSON_FORMAT}`;
+                return `請根據以下教材內文，為${audience}出 ${n} 道四選一選擇題。\n\n【教材內文】\n${src.text}${tierText}\n【出題範圍】${tierExtendRule(tier, extend, gradeName)}${quality}${avoid}\n\n${JSON_FORMAT}`;
+            }
+            return `請針對主題「${src.topic}」，為${audience}設計 ${n} 道四選一單選題，可以生活化、有趣一點。source 一律填 "課本"。${extend >= 7 ? '可以多出一些課本以外、和這個主題相關的有趣知識（仍要公認正確）。' : ''}${tierText}${quality}${avoid}\n\n${JSON_FORMAT}`;
+        }
+
+        async function verifyQuestions(questions, quiet) {
+            const { grade } = getQuizSettings();
+            const G = GRADE_NAMES[grade];
+            // 審兩次：第二次把選項順序打亂，避免審題的 AI 只是附和原本的答案位置；兩次都認同才留下
+            const ask = async (perm) => {
+                const list = questions.map((q, i) => ({ id: i, q: q.q, options: perm[i].map(k => q.options[k]) }));
+                const prompt = `你是嚴謹的國小${G}年級審題老師。請獨立作答下列四選一題目（依公認正確、教科書等級的知識判斷，不要猜出題者的意思），並逐題檢查品質。
+對每一題回報（請先想清楚再回答）：
+- why：用一句話寫出你的解題理由（30 字內）
+- best：你認為唯一正確的選項索引（0~3）
+- ok：true 代表事實正確、只有一個正確答案、沒有爭議；只要有任何疑慮（事實可能錯誤、兩個以上選項都說得通、題意不清、數字或單位有誤、超出${G}年級程度、用字太難）就填 false
+- rote：true 代表這題只能靠「背課本的特定細節」才答得出來（例如課文或實驗裡的數字、倍數、測量結果、年份、圖說裡的名稱），用${G}年級學過的概念和題目給的資訊想不出來；能用道理推出來、或題目已經給了需要的數據的，填 false
+- fix：只有在題目或選項有「錯字、簡體字、標點錯誤、語句不通順」這類小問題時才給，格式 {"q":"修正後的題目","options":["…","…","…","…"]}，選項順序不能改、意思不能改；沒有問題就不要給這個欄位
+- 年級程度參考：${GRADE_GUIDE[grade]}
+
+題目：
+${JSON.stringify(list)}
+
+請嚴格以 JSON 格式輸出：{"results":[{"id":0,"why":"……","best":1,"ok":true,"rote":false}]}`;
+                const parsed = parseJsonLoose(await callGeminiRaw(prompt, 3, quiet, true));
+                const results = (Array.isArray(parsed) ? parsed : (parsed.results || Object.values(parsed).find(Array.isArray) || []))
+                    .filter(r => r && r.id !== undefined && r.best !== undefined);
+                if (results.length < questions.length / 2) throw new Error('審題結果格式不符');
+                return new Map(results.map(r => [Number(r.id), r]));
+            };
+            const id4 = questions.map(() => [0, 1, 2, 3]);
+            const mix = questions.map(() => [0, 1, 2, 3].sort(() => Math.random() - .5));
+            const [a, b] = await Promise.all([ask(id4), ask(mix).catch(e => { console.warn('第二次審題失敗，只用第一次的結果', e); return null; })]);
+            const kept = [];
+            questions.forEach((q, i) => {
+                const r = a.get(i); if (!r || r.ok !== true || r.rote === true || Number(r.best) !== q.answer) return;
+                if (b) { const r2 = b.get(i); if (!r2 || r2.ok !== true || r2.rote === true || mix[i][Number(r2.best)] !== q.answer) return; }
+                let out = q;
+                // 小修正（錯字、簡體字）：意思不能變，選項要一樣是 4 個
+                const f = r.fix;
+                if (f && typeof f.q === 'string' && f.q.trim() && NLB.sim(f.q, q.q) > 0.6) {
+                    const opts = Array.isArray(f.options) && f.options.length === 4 && f.options.every((o, k) => typeof o === 'string' && o.trim() && NLB.sim(o, q.options[k]) > 0.4) ? f.options : q.options;
+                    out = NLB.clean(Object.assign({}, q, { q: f.q, options: opts }));
+                }
+                kept.push(out);
+            });
+            return { kept, removed: questions.length - kept.length };
+        }
+
+        // 出一個難度：出題 → 審題（審題失敗就保留原題）
+        async function makeTier(src, tier, n, report, quiet) {
+            const raw = NLB.dedupe(normalizeQuestions(parseJsonLoose(await callGeminiRaw(buildTierPrompt(src, tier, n), 3, quiet))), typeof bankAll !== 'undefined' ? bankAll : null);
+            if (!raw.length) return { qs: [], removed: 0, checked: true };
+            previousQs.push(...raw.map(q => q.q));
+            report(tier, '審題中');
+            try {
+                const { kept, removed } = await verifyQuestions(raw, quiet);
+                return { qs: kept, removed, checked: true };
+            } catch (e) {
+                console.warn('審題失敗，保留原題', e);
+                return { qs: raw, removed: 0, checked: false };
+            }
+        }
+
+        async function generateBank(src, isRegen) {
+            const label = src.type === 'pdf' ? `教冊「${src.name}」` : `主題「${src.topic}」`;
+            const status = { 1: '出題中', 2: '出題中', 3: '出題中' };
+            const t0 = Date.now();
+            const paint = () => showLoading(
+                isRegen ? `AI 正在用${label}重新出題庫...` : `AI 正在根據${label}出題庫...`,
+                `★ ${status[1]}　★★ ${status[2]}　★★★ ${status[3]}　（已等待 ${Math.round((Date.now() - t0) / 1000)} 秒）`
+            );
+            const report = (tier, s) => { status[tier] = s; paint(); };
+            paint();
+            const ticker = setInterval(paint, 1000);
+
+            try {
+                const result = { 1: [], 2: [], 3: [] };
+                let removedTotal = 0, unchecked = false;
+
+                // 三種難度同時出題，速度比較快
+                let lastErr = null;
+                const firsts = await Promise.all([1, 2, 3].map(t =>
+                    new Promise(r => setTimeout(r, (t - 1) * 900))
+                        .then(() => makeTier(src, t, TIERS[t].n, report))
+                        .then(r => { report(t, `完成 ${r.qs.length} 題`); return r; })
+                        .catch(e => { lastErr = e; report(t, '這次失敗，等一下補題'); return { qs: [], removed: 0, checked: true }; })
+                ));
+                if (lastErr && /API Key|額度|權限|網路連不到/.test(lastErr.message)) throw lastErr;
+                firsts.forEach((r, i) => { result[i + 1].push(...r.qs); removedTotal += r.removed; if (!r.checked) unchecked = true; });
+
+                // 某個難度剔除太多就補出一輪
+                const lacking = [1, 2, 3].filter(t => result[t].length < TIERS[t].min);
+                if (lacking.length) {
+                    lacking.forEach(t => report(t, '補題中'));
+                    const extra = await Promise.all(lacking.map(t => makeTier(src, t, TIERS[t].n, report).catch(e => { lastErr = e; return { qs: [], removed: 0 }; })));
+                    extra.forEach((r, i) => { const t = lacking[i]; result[t].push(...r.qs); removedTotal += r.removed; report(t, `完成 ${result[t].length} 題`); });
+                }
+
+                clearInterval(ticker);
+                const total = result[1].length + result[2].length + result[3].length;
+                if (total < 8) throw new Error(lastErr && total === 0 ? lastErr.message : '通過答案檢查的題目太少，請再出一次題。');
+
+                lastSource = src;
+                isDemoBank = false;
+                setBank(result);
+                const ext = [1, 2, 3].reduce((n, t) => n + result[t].filter(q => q.source === '延伸').length, 0);
+                showReady(
+                    `${label}題庫完成！`,
+                    `★ ${result[1].length} 題　★★ ${result[2].length} 題　★★★ ${result[3].length} 題${ext ? `（含 ${ext} 題延伸）` : ''}<br>` +
+                    (unchecked ? '<span class="text-amber-300">部分題目這次沒有完成答案檢查，建議先自己看過。</span>'
+                               : (removedTotal ? `已剔除 ${removedTotal} 題有疑慮的題目` : '全部通過答案檢查'))
+                );
+            } catch (err) {
+                clearInterval(ticker);
+                alert('出題失敗：' + err.message);
+                showSetup();
+            }
+        }
+
+        function setBank(result) {
+            if (lastSource && !isDemoBank) NLB.save(lastSource, result);
+            bankAll = { 1: [...result[1]], 2: [...result[2]], 3: [...result[3]] };
+            refillBank();
+            renderBankStatus();
+        }
+        function refillBank() {
+            bank = { 1: NLB.fresh(shuffle([...bankAll[1]])), 2: NLB.fresh(shuffle([...bankAll[2]])), 3: NLB.fresh(shuffle([...bankAll[3]])) };
+        }
+        function bankSize() { return bankAll[1].length + bankAll[2].length + bankAll[3].length; }
+
+        // 原題重玩：把上一局出過的題目依難度排好，抽題時優先使用
+        let replayPool = null;
+        function setReplay(log) {
+            if (!log.length) { replayPool = null; return; }
+            replayPool = { 1: [], 2: [], 3: [] };
+            log.forEach(e => {
+                const t = e.tier || e.value || 1;
+                replayPool[t].push({ q: e.q, options: e.options, answer: e.answer, explanation: e.explanation, source: e.source });
+            });
+        }
+        function unusedCount() { return bank[1].length + bank[2].length + bank[3].length; }
+
+        // 依難度抽題；出過的題目不會再出現。該難度用完就向相鄰難度借
+        // 選項順序打亂（正解跟著換位置），避免 AI 或內建題庫的答案老是同一個號碼
+        function shuffleOpts(q) {
+            if (!q || !Array.isArray(q.options) || q.options.length !== 4) return q;
+            const idx = shuffle([0, 1, 2, 3]);
+            return { ...q, options: idx.map(i => q.options[i]), answer: idx.indexOf(q.answer) };
+        }
+        function drawQuestion(value) {
+            const order = value === 1 ? [1, 2, 3] : value === 2 ? [2, 1, 3] : [3, 2, 1];
+            if (replayPool) {
+                for (const t of order) if (replayPool[t].length) return shuffleOpts({ ...replayPool[t].shift(), tier: t });
+                replayPool = null;
+                toast('上一局的題目都出過了，接下來換新題目', '#38bdf8');
+            }
+            let picked = null;
+            { const t = NLB.pick(bank, order); if (t) { picked = { ...bank[t].pop(), tier: t }; NLB.mark(picked); } }
+            if (!picked) {
+                // 真的全部用完（內建題目，或 AI 補題失敗）才重複使用
+                refillBank();
+                toast('新題目還沒補好，這題先重複使用舊題', '#38bdf8');
+                { const t = NLB.pick(bank, order); if (t) { picked = { ...bank[t].pop(), tier: t }; NLB.mark(picked); } }
+            }
+            topUpBank();
+            return picked ? shuffleOpts(picked) : picked;
+        }
+
+        // 背景補題：剩下不到 12 題時，AI 依同一份教材再出一批新題（避開出過的題目），不打斷遊戲
+        let toppingUp = false;
+        async function topUpBank() {
+            if (toppingUp || !lastSource || lastSource.own || isDemoBank || unusedCount() >= 12 || Date.now() - (window.__nlTopT || 0) < (window.__nlTopGap || 45000)) return;
+            toppingUp = true; window.__nlTopT = Date.now();
+            const tiers = [1, 2, 3].sort((a, b) => bank[a].length - bank[b].length).slice(0, 2);
+            try {
+                const results = await Promise.all(tiers.map(t => makeTier(lastSource, t, 8, () => {}, true).catch(() => ({ qs: [] }))));
+                let added = 0;
+                results.forEach((r, i) => {
+                    const t = tiers[i];
+                    bank[t].unshift(...r.qs);
+                    bankAll[t].push(...r.qs);
+                    added += r.qs.length;
+                });
+                // 補不太到新題（這個單元的知識點快出完了）：拉長下次補題的間隔，避免一直花 AI 額度
+                window.__nlTopGap = added < 3 ? Math.min(600000, (window.__nlTopGap || 45000) * 2) : 45000;
+                NLB.save(lastSource, bankAll);
+                if (added && game && !game.over) toast(`📚 AI 補了 ${added} 題新題目`, '#34d399');
+            } finally {
+                toppingUp = false;
+            }
+        }
+
+        function regenerateBank() {
+            saveApiKeyFromModal();
+            if (!lastSource) { alert('目前是內建題目，請先上傳教材或選一個主題。'); showSetup(); return; }
+            generateBank(lastSource, true);
+        }
+
+        // ===== 讀取教冊 =====
+        async function handleFileUpload(event) {
+            saveApiKeyFromModal(); saveGroupSettings();
+            const fileList = event.target.files;
+            if (!fileList || !fileList.length) return;
+            showLoading('正在解析教冊檔案...', '準備開始提取內文文字');
+            let book;
+            try {
+                book = await readBookFiles(fileList);
+            } catch (err) {
+                alert('讀取檔案失敗：' + err.message);
+                event.target.value = '';
+                showSetup();
+                return;
+            }
+            event.target.value = '';
+            if (book.notes.length) alert(book.notes.join('\n'));
+            showLoading('教冊讀取完成！', `共 ${book.count} 份、約 ${book.text.replace(/\s/g, '').length} 字，準備交給 AI 出題`);
+            previousQs = [];
+            await generateBank({ type: 'pdf', name: book.name, text: book.text }, false);
+        }
+
+        async function generateQuestionsByTopic(topic) {
+            saveApiKeyFromModal(); saveGroupSettings();
+            if (!topic) return;
+            if (!lastSource || lastSource.type !== 'topic' || lastSource.topic !== topic) previousQs = [];
+            await generateBank({ type: 'topic', topic }, false);
+        }
+
+        
+let game = null, CUR = null, tierF = 0, editing = null;
+const TN = ['', '★', '★★', '★★★'], GNM = ['', '一', '二', '三', '四', '五', '六'], shelfGet = () => { try { return JSON.parse(localStorage.getItem('nl_shelf_v1')) || []; } catch (e) { return []; } }, shelfSet = v => localStorage.setItem('nl_shelf_v1', JSON.stringify(v));
+const labOf = s => s ? (s.src.name || s.src.topic) : '', cnt = a => [1, 2, 3].map(t => (a[t] || []).length), dlg = v => { $('newDlg').hidden = !v; if (v) { tab('pdf'); keyState(); } };
+const DEMO_BANK = { 1: [{"q": "水在一般情況下，溫度降到幾度會開始結冰？", "options": ["0℃", "10℃", "50℃", "100℃"], "answer": 0, "explanation": "水在 0℃ 開始結冰。", "point": "水的凝固"}, {"q": "太陽每天大約從哪個方向升起？", "options": ["東方", "西方", "南方", "北方"], "answer": 0, "explanation": "地球由西向東自轉，所以看起來太陽從東方升起。", "point": "太陽的方位"}, {"q": "人體用來呼吸、交換氣體的器官是？", "options": ["胃", "肺", "心臟", "腎臟"], "answer": 1, "explanation": "肺負責吸入氧氣、排出二氧化碳。", "point": "呼吸器官"}, {"q": "台灣最高的山是哪一座？", "options": ["玉山", "雪山", "阿里山", "合歡山"], "answer": 0, "explanation": "玉山是台灣最高峰。", "point": "台灣地理"}, {"q": "下列哪一種鳥「不會」飛？", "options": ["老鷹", "麻雀", "企鵝", "燕子"], "answer": 2, "explanation": "企鵝的翅膀像槳，用來游泳，不能飛。", "point": "動物特徵"}, {"q": "過馬路時，哪一個做法最安全？", "options": ["走斑馬線，看清楚左右再走", "邊走邊看手機", "從停著的車子中間衝出去", "跟同學賽跑過去"], "answer": 0, "explanation": "走斑馬線、停看聽，駕駛才看得到你。", "point": "交通安全"}, {"q": "「半信半疑」的意思最接近？", "options": ["有點相信，又有點懷疑", "完全相信", "完全不相信", "只聽了一半"], "answer": 0, "explanation": "一半相信、一半懷疑，就是還不太確定。", "point": "成語"}, {"q": "下列哪一個英文單字是「圖書館」？", "options": ["library", "kitchen", "hospital", "bakery"], "answer": 0, "explanation": "library 是圖書館，kitchen 是廚房。", "point": "英文單字"}, {"q": "飯前便後要洗手，最主要是為了？", "options": ["洗掉手上的細菌和髒東西", "讓手變白", "讓手變香", "節省時間"], "answer": 0, "explanation": "細菌會從手跑進嘴巴，洗手可以預防生病。", "point": "衛生習慣"}, {"q": "3 包餅乾，每包 8 片，一共有幾片？", "options": ["24 片", "11 片", "21 片", "32 片"], "answer": 0, "explanation": "3 × 8 = 24。", "point": "乘法應用"}, {"q": "下列哪一種垃圾可以回收？", "options": ["乾淨的寶特瓶", "用過的衛生紙", "吃剩的飯菜", "髒掉的紙尿褲"], "answer": 0, "explanation": "洗乾淨的寶特瓶可以回收再利用。", "point": "資源回收"}, {"q": "蝴蝶小時候是什麼樣子？", "options": ["毛毛蟲", "小蝴蝶", "蝌蚪", "小鳥"], "answer": 0, "explanation": "蝴蝶的一生：卵、幼蟲（毛毛蟲）、蛹、成蟲。", "point": "昆蟲的一生"}, {"q": "打雷閃電時，哪一個地方比較安全？", "options": ["堅固的室內", "大樹下", "空曠的操場", "游泳池裡"], "answer": 0, "explanation": "雷容易打到高的東西和空曠處的人，躲進室內最安全。", "point": "防災"}, {"q": "一個正方形有幾個直角？", "options": ["4 個", "3 個", "2 個", "1 個"], "answer": 0, "explanation": "正方形四個角都是直角。", "point": "圖形"}, {"q": "「I am hungry.」的意思是？", "options": ["我肚子餓了", "我很生氣", "我很高興", "我很累"], "answer": 0, "explanation": "hungry 是肚子餓；angry 才是生氣。", "point": "英文句子"}, {"q": "下列哪一個是「可再生」的能源？", "options": ["太陽能", "煤炭", "石油", "天然氣"], "answer": 0, "explanation": "太陽能用不完；煤、石油、天然氣用完就很難再有。", "point": "能源"}], 2: [{"q": "為什麼濕衣服晾在太陽下比較快乾？", "options": ["溫度高，水蒸發得比較快", "衣服會變輕", "風會停止", "水會變成冰"], "answer": 0, "explanation": "溫度越高，水蒸發得越快。", "point": "蒸發"}, {"q": "冰飲料的杯子外面出現小水珠，水珠是從哪裡來的？", "options": ["杯子裡的水滲出來", "空氣中的水蒸氣遇冷凝結", "冰塊直接跑出來", "杯子自己產生的"], "answer": 1, "explanation": "空氣中的水蒸氣碰到冰冷的杯壁，凝結成小水珠。", "point": "凝結"}, {"q": "下列哪一種材料最適合拿來做電線裡面的線？", "options": ["塑膠", "木頭", "銅", "橡皮"], "answer": 2, "explanation": "銅容易導電；外面包的塑膠不導電，用來保護人。", "point": "導電"}, {"q": "晚上看到月亮很亮，是因為？", "options": ["月亮自己會燃燒", "月亮反射太陽的光", "月亮反射地球的燈光", "月亮上有很多燈"], "answer": 1, "explanation": "月亮不會自己發光，是反射太陽光。", "point": "月亮的光"}, {"q": "仙人掌的葉子變成細細的針，最主要的好處是？", "options": ["減少水分散失", "讓它長得更快", "吸引蝴蝶", "讓它浮在水上"], "answer": 0, "explanation": "沙漠很乾，葉子變成針可以減少水分蒸發，也能保護自己。", "point": "植物的適應"}, {"q": "小明 7 點 40 分出門，走了 25 分鐘到學校，到校時是幾點幾分？", "options": ["8 點 5 分", "7 點 65 分", "8 點 15 分", "7 點 55 分"], "answer": 0, "explanation": "40 + 25 = 65 分，65 分＝1 小時 5 分，所以是 8 點 5 分。", "point": "時間計算"}, {"q": "「他做事總是虎頭蛇尾」，意思是他？", "options": ["一開始很認真，後來就隨便", "做事很勇敢", "很喜歡動物", "從頭到尾都認真"], "answer": 0, "explanation": "開頭像老虎一樣大，結尾像蛇尾巴一樣細，比喻有始無終。", "point": "成語"}, {"q": "同樣一杯糖，放進熱水和冷水，哪一杯通常溶得比較快？", "options": ["熱水", "冷水", "一樣快", "都不會溶解"], "answer": 0, "explanation": "水溫越高，糖通常溶解得越快。", "point": "溶解"}, {"q": "網路上有陌生人要你的電話和地址，怎麼做最好？", "options": ["不給，並告訴爸媽或老師", "給他，因為他很有禮貌", "只給電話就好", "反過來要他的"], "answer": 0, "explanation": "個人資料不要給陌生人，遇到了要告訴大人。", "point": "網路安全"}, {"q": "把長方形的長變成 2 倍、寬不變，面積會變成幾倍？", "options": ["2 倍", "4 倍", "不變", "3 倍"], "answer": 0, "explanation": "面積＝長 × 寬，只有長變 2 倍，面積就變 2 倍。", "point": "面積"}, {"q": "「She ___ to school every day.」空格應該填？", "options": ["goes", "go", "going", "gone"], "answer": 0, "explanation": "主詞 she 是第三人稱單數，現在式動詞要加 es。", "point": "英文文法"}, {"q": "為什麼冬天常看到有些植物的葉子掉光？", "options": ["減少水分蒸發，度過寒冷", "被動物全部吃掉", "葉子要去別的地方", "因為植物死掉了"], "answer": 0, "explanation": "落葉可以減少水分和養分的消耗，春天會再長出新葉。", "point": "植物過冬"}, {"q": "台灣夏天常有颱風，颱風來之前做什麼最好？", "options": ["把陽台的花盆收進來", "去海邊看大浪", "打開所有窗戶", "到河邊露營"], "answer": 0, "explanation": "強風會把花盆吹落砸傷人，要先收好。", "point": "防颱準備"}, {"q": "一張披薩平分成 8 片，吃了 2 片，吃掉的是整張的？", "options": ["四分之一", "二分之一", "八分之一", "三分之一"], "answer": 0, "explanation": "2/8 可以約成 1/4。", "point": "分數"}, {"q": "鐵門上常常要刷油漆，最主要是為了？", "options": ["不讓鐵碰到水和空氣，防止生鏽", "讓門變重", "讓門變涼", "讓鐵可以導電"], "answer": 0, "explanation": "鐵碰到水和氧氣容易生鏽，油漆能把它們隔開。", "point": "生鏽"}, {"q": "有人在走廊奔跑撞到你，你跌倒流血了，第一步應該？", "options": ["告訴老師並到健康中心處理", "追上去推回來", "當作沒事繼續玩", "用髒手摸傷口"], "answer": 0, "explanation": "先處理傷口、讓老師知道，最安全。", "point": "受傷處理"}], 3: [{"q": "同樣大小的木塊和鐵塊放進水裡，木塊浮、鐵塊沉，主要是因為？", "options": ["同樣大小時，木塊比較輕", "木塊的顏色比較淺", "鐵塊的形狀比較方", "水比較喜歡木頭"], "answer": 0, "explanation": "同樣體積下，木頭比水輕所以浮，鐵比水重所以沉。", "point": "浮與沉"}, {"q": "地震時躲在堅固的桌子底下，最主要是為了？", "options": ["保護頭部，避免被掉落物砸傷", "桌子下面比較涼", "比較容易被找到", "桌子可以讓地震停止"], "answer": 0, "explanation": "地震時掉落物很危險，要先保護頭頸部。", "point": "地震避難"}, {"q": "把一盆植物放在完全沒有光的櫃子裡兩個星期，最可能？", "options": ["長得更綠更壯", "葉子變黃、變得虛弱", "開出很多花", "完全沒有改變"], "answer": 1, "explanation": "植物需要光才能製造養分，長期沒光會變黃、虛弱。", "point": "光合作用"}, {"q": "冬天摸鐵欄杆比摸木頭椅子覺得更冰，主要原因是？", "options": ["鐵欄杆的溫度一定比較低", "鐵比木頭更快把手上的熱傳走", "木頭會自己發熱", "鐵欄杆上都有結冰"], "answer": 1, "explanation": "兩個溫度可能一樣，但金屬傳熱快，手的熱很快被帶走。", "point": "熱的傳導"}, {"q": "雨後的彩虹，是陽光經過什麼而分出不同顏色？", "options": ["空氣中的小水滴", "雲的影子", "吹過的風", "樹葉"], "answer": 0, "explanation": "陽光穿過小水滴時會轉彎（折射），分成不同顏色。", "point": "彩虹"}, {"q": "想知道「種子發芽需不需要水」，哪一種實驗最公平？", "options": ["兩杯相同種子，一杯加水、一杯不加，其他都一樣", "兩杯不同種子，都加水", "一杯放室內、一杯放室外，都不加水", "只種一杯，每天多加一點水"], "answer": 0, "explanation": "公平的實驗一次只改變一個條件，這裡只改變「有沒有水」。", "point": "實驗設計"}, {"q": "一件 400 元的衣服先打 8 折，再折 20 元，要付多少元？", "options": ["300 元", "320 元", "380 元", "304 元"], "answer": 0, "explanation": "400 × 0.8 = 320，再減 20 = 300。", "point": "折扣"}, {"q": "如果把水溝裡的青蛙全部抓走，最可能發生什麼事？", "options": ["蚊蟲變多", "蚊蟲變少", "水變乾淨", "什麼都不會改變"], "answer": 0, "explanation": "青蛙會吃蚊蟲，青蛙不見了，蚊蟲就少了天敵。", "point": "食物鏈"}, {"q": "看到一則「吃香蕉可以治百病」的網路文章，怎麼做最聰明？", "options": ["查查政府或醫院的網站怎麼說", "馬上轉傳給全家", "每天只吃香蕉", "因為有很多人按讚，所以相信"], "answer": 0, "explanation": "按讚多不代表是真的，要找可靠的來源查證。", "point": "假訊息查證"}, {"q": "甲比乙高，丙比乙矮，丁比甲高。誰最矮？", "options": ["丙", "甲", "乙", "丁"], "answer": 0, "explanation": "從高到矮：丁、甲、乙、丙，丙最矮。", "point": "邏輯推理"}, {"q": "「塞翁失馬，焉知非福」最適合拿來安慰哪一種人？", "options": ["比賽輸了，卻因此發現自己的弱點", "撿到錢想占為己有", "每天準時上學", "正在開心慶祝的人"], "answer": 0, "explanation": "這句話是說壞事有時候會帶來好結果。", "point": "成語運用"}, {"q": "房間裡有 3 盞燈，想省電又看得清楚寫功課，怎麼做最好？", "options": ["只開書桌的燈和一盞大燈", "三盞全開，再開窗簾", "全部關掉", "整天都開著，人出門也不關"], "answer": 0, "explanation": "需要的地方開燈，兼顧眼睛健康和省電。", "point": "節能"}, {"q": "影子在中午最短，主要是因為中午的太陽？", "options": ["位置最高", "離地球最近", "最熱", "最大"], "answer": 0, "explanation": "太陽越高，影子越短；早上和傍晚太陽低，影子長。", "point": "影子與太陽"}, {"q": "一個水龍頭每分鐘漏 5 滴水，一小時漏幾滴？", "options": ["300 滴", "60 滴", "65 滴", "500 滴"], "answer": 0, "explanation": "一小時 60 分鐘，5 × 60 = 300。", "point": "單位換算"}, {"q": "數列 2、5、11、23，下一個數最可能是？", "options": ["47", "46", "35", "34"], "answer": 0, "explanation": "規律是「前一個數 × 2 再加 1」：23 × 2 + 1 = 47。", "point": "找規律"}, {"q": "密碼怎麼設最安全？", "options": ["用不容易猜到的字母加數字，而且不告訴別人", "用自己的生日", "用 123456", "寫在便條紙貼在螢幕上"], "answer": 0, "explanation": "生日和連續數字最容易被猜到。", "point": "密碼安全"}] };
+function curRead() { try { const s = JSON.parse(localStorage.getItem('nl_shared_bank_v1')); return s && s.src && s.all ? s : null; } catch (e) { return null; } }
+function saveCur() { NLB.save(CUR.src, CUR.all); CUR = curRead(); renderAll(); }
+function renderAll() { renderShelf(); renderEdit(); }
+function renderShelf() {
+  let L = shelfGet(); if (CUR && !L.some(x => x.label === labOf(CUR))) { L.unshift({ label: labOf(CUR), grade: CUR.grade, at: CUR.at, src: CUR.src, all: CUR.all }); shelfSet(L.slice(0, 12)); }
+  $('shelf').innerHTML = L.length ? L.map((x, i) => { const on = CUR && x.label === labOf(CUR), c = cnt(x.all), d = new Date(x.at || 0); return `<div class="bk ${on ? 'on' : ''}">${on ? '<span class="tagon">今天用這份</span>' : ''}<div class="n">${escapeHtml(x.label)}</div><div class="i">${x.grade ? GNM[x.grade] + '年級　' : ''}${c[0] + c[1] + c[2]} 題　${d.getMonth() + 1}/${d.getDate()}</div><div class="r"><button type="button" class="sm ${on ? '' : 'y'}" ${on ? 'disabled style="opacity:.45"' : ''} onclick="useShelf(${i})">${on ? '使用中' : '今天用這份'}</button><button type="button" class="sm" onclick="delShelf(${i})">刪除</button></div></div>`; }).join('') : '<p style="color:var(--mut)">還沒有題庫。做一份新的，或先用內建的 48 題試玩。</p><button type="button" class="big b" style="margin-bottom:14px" onclick="useDemo()">放入內建 48 題</button>';
+}
+function useShelf(i) { const x = shelfGet()[i]; NLB.save(x.src, x.all); CUR = curRead(); tierF = 0; renderAll(); toast(`換成「${x.label}」了`); }
+function delShelf(i) { const L = shelfGet(), x = L[i]; if (!confirm(`要刪除「${x.label}」嗎？刪掉就找不回來了。`)) return; L.splice(i, 1); shelfSet(L); if (CUR && labOf(CUR) === x.label) { localStorage.removeItem('nl_shared_bank_v1'); CUR = null; } renderAll(); }
+function useDemo() { NLB.save({ type: 'topic', topic: '內建綜合題', own: 1 }, DEMO_BANK); CUR = curRead(); renderAll(); }
+function renderEdit() {
+  const E = $('editCard'); if (!CUR) { E.innerHTML = '<div class="empty">選一份題庫，就能在這裡看題目、改題目、印成學習單。</div>'; return; }
+  const c = cnt(CUR.all), L = [1, 2, 3].flatMap(t => (CUR.all[t] || []).map((q, i) => ({ q, t, i }))).filter(x => !tierF || x.t === tierF);
+  E.innerHTML = `<div class="hd"><h2>${escapeHtml(labOf(CUR))}</h2><a class="hbtn g" href="./index.html" style="color:#fff">選遊戲開始玩 ▶</a></div><div class="tabs">${[[0, '全部', c[0] + c[1] + c[2]], [1, '★', c[0]], [2, '★★', c[1]], [3, '★★★', c[2]]].map(([v, n, k]) => `<button type="button" class="${tierF === v ? 'on' : ''}" onclick="tierF=${v};renderEdit()">${n}　${k} 題</button>`).join('')}</div>
+    <div class="tools"><button type="button" class="sm y" onclick="qOpen()">＋ 加一題</button><button type="button" class="sm" onclick="doPrint()">🖨️ 印成學習單</button><button type="button" class="sm" onclick="doExport()">⬇ 存成檔案</button><label class="hbtn sm" style="height:42px">⬆ 讀入檔案<input type="file" accept=".json" hidden onchange="doImport(event)"></label></div>
+    ${L.length ? L.map(({ q, t, i }) => `<div class="q"><div class="t">${TN[t]}</div><div><div class="qq">${escapeHtml(q.q)}</div><div class="op">${q.options.map((o, k) => k === q.answer ? `<b>✔ ${escapeHtml(o)}</b>` : `<span>${k + 1}. ${escapeHtml(o)}</span>`).join('')}</div>${q.explanation ? `<div class="ex">解析：${escapeHtml(q.explanation)}</div>` : ''}</div><div class="ac"><button type="button" class="sm" onclick="qOpen(${t},${i})">修改</button><button type="button" class="sm" onclick="qDel(${t},${i})">刪除</button></div></div>`).join('') : '<div class="empty">這裡還沒有題目，按「＋ 加一題」開始。</div>'}`;
+}
+function qOpen(t, i) {
+  const q = t ? CUR.all[t][i] : { q: '', options: ['', '', '', ''], answer: 0, explanation: '' }; editing = { t, i, ans: q.answer, tier: t || tierF || 1 };
+  $('qdT').textContent = t ? '修改題目' : '加一題'; $('qdQ').value = q.q; $('qdE').value = q.explanation || ''; $('qdMsg').textContent = '';
+  $('qdO').innerHTML = q.options.map((o, k) => `<div class="od"><button type="button" data-a="${k}">正確答案</button><input data-o="${k}" maxlength="60" placeholder="選項 ${k + 1}"></div>`).join(''); q.options.forEach((o, k) => { document.querySelector(`[data-o="${k}"]`).value = o; });
+  const paint = () => { document.querySelectorAll('[data-a]').forEach(b => { b.classList.toggle('on', +b.dataset.a === editing.ans); b.textContent = +b.dataset.a === editing.ans ? '✔ 正解' : '設為正解'; }); document.querySelectorAll('#qdTier button').forEach(b => b.classList.toggle('on', +b.dataset.v === editing.tier)); };
+  document.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => { editing.ans = +b.dataset.a; paint(); }; }); document.querySelectorAll('#qdTier button').forEach(b => { b.onclick = () => { editing.tier = +b.dataset.v; paint(); }; }); paint(); $('qDlg').hidden = false; $('qdQ').focus();
+}
+function qSave() {
+  const q = $('qdQ').value.trim(), o = [0, 1, 2, 3].map(k => document.querySelector(`[data-o="${k}"]`).value.trim()); if (!q || o.some(x => !x)) { $('qdMsg').textContent = '題目和四個選項都要填。'; return; } if (new Set(o).size < 4) { $('qdMsg').textContent = '有兩個選項一樣，請改一下。'; return; }
+  const { t, i } = editing, old = t ? CUR.all[t][i] : {}, n = Object.assign({}, old, { q, options: o, answer: editing.ans, explanation: $('qdE').value.trim(), source: old.source || '課本' }); if (t) CUR.all[t].splice(i, 1); const L = CUR.all[editing.tier] = CUR.all[editing.tier] || []; t === editing.tier ? L.splice(i, 0, n) : L.push(n); $('qDlg').hidden = true; saveCur(); toast('存好了');
+}
+function qDel(t, i) { const q = CUR.all[t][i]; if (!confirm('要刪掉這一題嗎？\n\n' + q.q)) return; CUR.all[t].splice(i, 1); saveCur(); }
+// ---------- 新題庫 ----------
+function tab(t) { document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); document.querySelectorAll('[data-p]').forEach(p => { p.hidden = p.dataset.p !== t; }); $('aiSet').hidden = t === 'blank' || t === 'paste'; }
+document.querySelectorAll('#tabs button').forEach(b => { b.onclick = () => tab(b.dataset.t); }); $('newBtn').onclick = () => dlg(1);
+function keyState() { const k = $('keySt'); k.textContent = apiKey ? `已設定（${PROVIDERS[provider].name}）` : '還沒設定，請先貼上'; k.className = apiKey ? 'ok' : 'bad'; if (!apiKey) $('keyBox').open = true; }
+function goTopic() { const t = $('myTopic').value.trim(); if (!t) return $('myTopic').focus(); generateQuestionsByTopic(t); }
+function parsePaste(txt) {
+  const out = { 1: [], 2: [], 3: [] }, bad = []; txt.split(/\r?\n/).forEach((l, i) => {
+    if (!l.trim()) return; const f = (l.includes('\t') ? l.split('\t') : l.includes('|') ? l.split('|') : l.split(/[,，]/)).map(s => s.trim().replace(/^"|"$/g, '')); if (i === 0 && /^(題目|題幹|問題)$/.test(f[0])) return;
+    const o = f.slice(1, 5); if (f.length < 6 || !f[0] || o.length < 4 || o.some(x => !x)) return bad.push(`第 ${i + 1} 列：欄位不夠，要有題目、四個選項和答案。`);
+    const a = String(f[5]).replace(/[（）()]/g, '').trim().toUpperCase(), m = { 1: 0, 2: 1, 3: 2, 4: 3, A: 0, B: 1, C: 2, D: 3, '①': 0, '②': 1, '③': 2, '④': 3, '１': 0, '２': 1, '３': 2, '４': 3 }; let k = m[a]; if (k == null) k = o.findIndex(x => x.toUpperCase() === a); if (k < 0) return bad.push(`第 ${i + 1} 列：看不懂答案「${f[5]}」，請填 1～4。`);
+    const t = Math.min(3, Math.max(1, parseInt(f[7], 10) || (/★/.test(f[7] || '') ? f[7].match(/★/g).length : 1))); out[t].push({ q: f[0], options: o, answer: k, explanation: f[6] || '', source: '課本' });
+  }); return { out, bad, n: cnt(out).reduce((a, b) => a + b, 0) };
+}
+function makeOwn(name, all) { NLB.save({ type: 'topic', topic: name, own: 1, grade: getQuizSettings().grade }, all); CUR = curRead(); tierF = 0; dlg(0); renderAll(); }
+function goPaste() { const n = $('pasteName').value.trim(), r = parsePaste($('pasteTxt').value); if (!n) { $('pasteMsg').textContent = '請先幫題庫取個名字。'; return $('pasteName').focus(); } if (r.bad.length || !r.n) { $('pasteMsg').textContent = r.bad.slice(0, 5).join('\n') || '還沒有貼上題目。'; return; } if (r.n < 4) { $('pasteMsg').textContent = `至少要 4 題才能玩，現在有 ${r.n} 題。`; return; } makeOwn(n, r.out); toast(`做好了，一共 ${r.n} 題`); }
+function goBlank() { const n = $('blankName').value.trim(); if (!n) return $('blankName').focus(); makeOwn(n, { 1: [], 2: [], 3: [] }); qOpen(); }
+// ---------- 檔案、列印 ----------
+function doExport() { const a = document.createElement('a'), s = Object.assign({}, CUR, { app: 'nimlearn-bank' }); a.href = URL.createObjectURL(new Blob([JSON.stringify(s)], { type: 'application/json' })); a.download = `題庫_${labOf(CUR).replace(/[\\/:*?"<>|]/g, '')}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+async function doImport(e) { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const s = JSON.parse(await f.text()); if (!s.all || !s.src) throw 0; [1, 2, 3].forEach(t => { s.all[t] = (s.all[t] || []).filter(q => q && typeof q.q === 'string' && Array.isArray(q.options) && q.options.length === 4 && q.answer >= 0 && q.answer < 4); }); NLB.save(s.src, s.all); CUR = curRead(); renderAll(); toast('讀進來了'); } catch (x) { alert('這個檔案不是題庫檔，請選從這裡存出去的檔案。'); } }
+function doPrint() { const L = [1, 2, 3].flatMap(t => CUR.all[t] || []); $('print').innerHTML = `<h1>${escapeHtml(labOf(CUR))}</h1><p>＿＿年＿＿班　座號＿＿　姓名＿＿＿＿＿＿＿</p><ol>${L.map(q => `<li>（　　）${escapeHtml(q.q)}<div class="o">${q.options.map((o, k) => `<span>${'①②③④'[k]} ${escapeHtml(o)}</span>`).join('')}</div></li>`).join('')}</ol><div class="ans"><h1>解答</h1><ol>${L.map(q => `<li style="margin-bottom:4pt">${'①②③④'[q.answer]} ${escapeHtml(q.options[q.answer])}${q.explanation ? `（${escapeHtml(q.explanation)}）` : ''}</li>`).join('')}</ol></div>`; window.print(); }
+// ---------- 接上出題程式 ----------
+function showLoading(t, d) { $('newDlg').hidden = true; $('loadDlg').hidden = false; $('loadingTitle').textContent = t; $('loadingDesc').textContent = d || ''; }
+function showReady(t) { $('loadDlg').hidden = true; CUR = curRead(); tierF = 0; renderAll(); toast(t); }
+function showSetup() { $('loadDlg').hidden = true; dlg(1); }
+function renderBankStatus() {}
+function renderGroupSettings() {} function saveGroupSettings() {}
+renderProviderUI(); renderQuizSettings(); CUR = curRead(); renderAll(); if (/new/.test(location.hash)) dlg(1);
+</script></body></html>

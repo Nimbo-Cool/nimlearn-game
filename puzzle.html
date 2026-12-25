@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>數獨迷宮出題程式</title>
+<title>數獨迷宮</title>
 <script id="engine">
 /* 天工負責的純邏輯區塊；不依賴 DOM、網路或外部套件。 */
 window.Engine = (() => {
@@ -691,6 +691,16 @@ body[data-mode=screen] #exportView,body[data-mode=export] #screenView{display:no
 #banner.show{animation:pop 3s ease forwards}
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}12%{transform:translate(-50%,-50%) scale(1.1);opacity:1}20%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){#confetti i,.c.hint{animation:none}#banner.show{animation:none;opacity:1;transform:translate(-50%,-50%)}}
+/* 題目出好以後，設定收成一條，盤面就能放大 */
+.nlhome{width:auto;padding:.3em .9em;text-decoration:none;font-size:17px}
+#foldbar{display:none;align-items:center;gap:14px;font-weight:800;font-size:18px;flex:1}#foldbar .btn{margin-left:auto;width:9.5em}
+body.fold[data-mode=screen]{--over:245px}body.fold[data-mode=screen] #settings{padding:8px 16px}body.fold[data-mode=screen] #settings>*:not(#foldbar){display:none!important}body.fold[data-mode=screen] #foldbar{display:flex}
+body.fs.fold{--over:205px}
+.qs3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.qs3 button{font:inherit;font-weight:900;font-size:21px;color:var(--ink);border:3px solid var(--ink);border-radius:18px;background:#fff0c4;box-shadow:0 5px 0 var(--ink);padding:14px 6px;cursor:pointer;line-height:1.35}.qs3 button:nth-child(2){background:#cfe3ff}.qs3 button:nth-child(3){background:#ffd9de}.qs3 small{display:block;font-size:15px;font-weight:700}.qs3 button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.c.why{background:#fff3b8!important}.c.why.sel{background:#ffe27a!important}.c.src{background:#ffd0d8!important}
+#next.go{background:var(--mint);color:#fff;animation:nx .8s ease-in-out infinite}@keyframes nx{50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){#next.go{animation:none}}
+@media(max-height:840px) and (min-width:901px){.side{gap:9px}.num{height:48px;font-size:28px}.num.clr{height:42px;font-size:20px}.numpad{gap:8px}.actions{gap:8px}.actions .btn{padding:.25em 0}#msg,#mmsg{font-size:17px;padding:7px 12px;min-height:5.2em}}
 /* 匯出模式 */
 #expBar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
 .note{flex-basis:100%;font-size:16px;margin:0}
@@ -771,9 +781,10 @@ body[data-view=q] #aPages,body[data-view=a] #qPages{display:none}
 </defs></svg>
 <div id="app">
   <header class="top">
+    <a class="btn nlhome" href="./index.html">◀ 遊戲首頁</a>
     <div class="brand">
       <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="9" fill="#ffd25a" stroke="#2b3a55" stroke-width="3"/><path d="M17 3v42M31 3v42M3 17h42M3 31h42" stroke="#2b3a55" stroke-width="2" opacity=".55"/><path d="M10 38V10h28v28H20V20h8v8" fill="none" stroke="#ff7a8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h1>數獨迷宮出題程式</h1>
+      <h1>數獨迷宮</h1>
     </div>
     <div class="tabs" id="typeTabs" role="group" aria-label="題型">
       <button type="button" data-type="sudoku" class="on"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>數獨</button>
@@ -786,6 +797,7 @@ body[data-view=q] #aPages,body[data-view=a] #qPages{display:none}
   </header>
 
   <section id="settings" class="panel" aria-label="出題設定">
+    <div id="foldbar"><span id="foldTxt"></span><button type="button" class="btn" id="btnUnfold">換題目</button></div>
     <div class="f">難度
       <div class="tabs" id="levelTabs" role="group" aria-label="難度">
         <button type="button" data-level="easy" class="on">低級</button>
@@ -823,14 +835,9 @@ body[data-view=q] #aPages,body[data-view=a] #qPages{display:none}
         <rect x="94" y="10" width="50" height="76" rx="8" fill="#fff" stroke="#2b3a55" stroke-width="3"/>
         <path d="M102 78V18h34v60h-22V32h10v28" fill="none" stroke="#ff7a8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <h2>還沒有題目喔</h2>
-      <p>三個步驟，馬上開始：</p>
-      <ol class="gsteps">
-        <li><b>1</b>選題型：數獨或迷宮</li>
-        <li><b>2</b>選難度和題數</li>
-        <li><b>3</b>按下「出題」</li>
-      </ol>
-      <button type="button" class="btn primary big" id="btnGuideNew"><svg class="ic" aria-hidden="true"><use href="#i-dice"/></svg>出題</button>
+      <h2>選一個難度，馬上玩</h2>
+      <div class="qs3" id="qs3"><button type="button" data-q="easy,4,6">簡單<small class="sudoku-only">4×4 小盤面</small><small class="maze-only">小迷宮</small></button><button type="button" data-q="medium,6,8">中等<small class="sudoku-only">6×6 盤面</small><small class="maze-only">岔路變多</small></button><button type="button" data-q="medium,9,12">挑戰<small class="sudoku-only">9×9 盤面</small><small class="maze-only">錯路又長又深</small></button></div>
+      <p>想自己決定題數和大小，用上面的設定再按「出題」。</p><button type="button" id="btnGuideNew" hidden></button>
       <p>已經有存好的題組檔？按上面的「讀入題組檔」就能原樣還原。</p>
     </div>
     <div class="navbar">
@@ -939,7 +946,7 @@ function installSet(set) {
   ST.play[type] = type === 'sudoku'
     ? set.puzzles.map(p => ({ grid: p.givens.slice(), wrong: [], revealed: false, done: false, hint: -1, notes: new Array(p.givens.length).fill(0) }))
     : set.mazes.map(() => ({ path: [], revealed: false, done: false }));
-  reflectSettings(true);
+  reflectSettings(true); foldNow();
 }
 function describe(set) {
   const n = (set.puzzles || set.mazes).length, name = LEVEL_NAME[set.level];
@@ -977,6 +984,9 @@ function makeSet(useSeed) {
 }
 $('btnNew').onclick = () => makeSet(false);
 $('btnGuideNew').onclick = () => makeSet(false);
+$('qs3').onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; let [lv, n, mz] = b.dataset.q.split(','); if (ST.type === 'maze' && n === '9') lv = 'hard'; showLevel(lv); if (ST.type === 'sudoku') $('ssize').value = n; $('count').value = 10; makeSet(false); };
+$('btnUnfold').onclick = () => document.body.classList.remove('fold');
+function foldNow() { const s = ST.sets[ST.type]; document.body.classList.toggle('fold', !!s); if (s) $('foldTxt').textContent = `${s.type === 'sudoku' ? `${s.size || 9}×${s.size || 9} 數獨` : '迷宮'}　${LEVEL_NAME[s.level]}　共 ${(s.puzzles || s.mazes).length} 題`; }
 $('btnSeed').onclick = () => makeSet(true);
 $('seed').addEventListener('keydown', e => { if (e.key === 'Enter') makeSet(true); });
 // 題組代碼輸入時自動轉大寫（輸入法組字中不動；讀取時另外再轉一次）
@@ -1034,7 +1044,7 @@ $('typeTabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || ST.busy || b.dataset.type === ST.type) return;
   ST.type = b.dataset.type; ST.sel = -1; document.body.dataset.type = ST.type; setActive($('typeTabs'), 'type', ST.type);
   $('seed').value = ST.seeds[ST.type];
-  if (ST.sets[ST.type]) reflectSettings(); else { showLevel(ST.lv[ST.type]); setStatus('還沒有出題。選好難度和題數，按「出題」開始。'); }
+  foldNow(); if (ST.sets[ST.type]) reflectSettings(); else { showLevel(ST.lv[ST.type]); setStatus('還沒有出題。選好難度和題數，按「出題」開始。'); }
   renderAll();
 });
 $('modeTabs').addEventListener('click', e => {
@@ -1075,7 +1085,7 @@ function go(d) {
 $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
 function renderNav() {
   const i = ST.idx[ST.type], n = total();
-  $('qno').textContent = `第 ${i + 1}／${n} 題`; $('prev').disabled = i <= 0; $('next').disabled = i >= n - 1;
+  const dn = ST.play[ST.type].filter(x => x.done).length; $('qno').textContent = `第 ${i + 1}／${n} 題${dn ? `　完成 ${dn}` : ''}`; $('qno').style.fontSize = dn ? '21px' : ''; $('next').classList.toggle('go', !!ST.play[ST.type][i].done && i < n - 1); $('prev').disabled = i <= 0; $('next').disabled = i >= n - 1;
   saveSoon();
 }
 if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) $('btnFs').style.display = 'none';
@@ -1125,6 +1135,7 @@ function renderSudoku() {
     if (conf.has(i)) k += ' conf';
     if (wrong.has(i)) k += ' wrong';
     if (i === st.hint) k += ' hint';
+    if (st.tip && !st.revealed) { if (st.tip.src.includes(i)) k += ' src'; else if (st.tip.area.includes(i)) k += ' why'; }
     if (i === sel) k += ' sel';
     cells[i].className = k; cells[i].textContent = view[i] || '';
     const nm = st.notes ? st.notes[i] : 0;
@@ -1142,8 +1153,8 @@ function afterFill(st, p) {
   const res = Engine.sudoku.check(st.grid, p.solution);
   if (res.solved) {
     const firstDone = !st.done;
-    st.done = true; renderSudoku(); smsg('全部填對了，太厲害了！', 'ok');
-    if (firstDone) celebrate('太棒了！完成囉！');
+    st.done = true; st.tip = null; renderSudoku(); renderNav(); const s3 = !st.used && !st.peek && (st.miss || 0) <= 1 ? 3 : (st.used || 0) <= 2 && !st.peek ? 2 : 1; smsg(`全部填對了！拿到 ${s3} 顆星${s3 === 3 ? '，而且沒有請提示幫忙填！' : st.used ? `，請提示填了 ${st.used} 格。` : '。'}`, 'ok');
+    if (firstDone) celebrate(`完成！${'★'.repeat(s3)}`);
     return;
   }
   else st.done = false;
@@ -1162,7 +1173,7 @@ function fillSel(n) {
     if (st.grid[i]) { smsg('這格已經填了數字，要寫草稿請先清除這格。', 'err'); return; }
     st.notes[i] ^= 1 << (n - 1); renderSudoku(); return;
   }
-  st.grid[i] = n; st.wrong = st.wrong.filter(x => x !== i); st.hint = -1;
+  st.grid[i] = n; st.wrong = st.wrong.filter(x => x !== i); st.hint = -1; st.tip = null; if (n && n !== p.solution[i]) st.miss = (st.miss || 0) + 1;
   clearNotes(st, i, n);
   afterFill(st, p);
 }
@@ -1199,22 +1210,37 @@ $('btnCheck').onclick = () => {
   else if (res.wrong.length) smsg(`有 ${res.wrong.length} 格填錯了（橘色），還有 ${res.empty.length} 格空格。`, 'err');
   else smsg(`目前填的都對！還有 ${res.empty.length} 格空格。`, 'ok');
 };
+// 提示：先教你「看哪裡、為什麼」，想不出來再按一次才幫你填
+function teach(grid, G) {
+  const units = []; for (let k = 0; k < G.n; k++) { units.push(['橫排', [...Array(G.N).keys()].filter(i => G.ROW[i] === k)]); units.push(['直排', [...Array(G.N).keys()].filter(i => G.COL[i] === k)]); units.push(['粗線方框', [...Array(G.N).keys()].filter(i => G.BOX[i] === k)]); }
+  const can = i => { const s = new Set(); for (let j = 0; j < G.N; j++) if (grid[j] && (G.ROW[j] === G.ROW[i] || G.COL[j] === G.COL[i] || G.BOX[j] === G.BOX[i])) s.add(grid[j]); return [...Array(G.n).keys()].map(x => x + 1).filter(x => !s.has(x)); };
+  const C = grid.map((v, i) => v ? [] : can(i));
+  // 只剩一格的排最好懂
+  for (const [nm, u] of units) { const e = u.filter(i => !grid[i]); if (e.length === 1 && C[e[0]].length) { const v = C[e[0]][0]; return { i: e[0], v, area: u, src: [], t: `這個${nm}只剩一格是空的。1～${G.n} 裡面還沒出現的是哪個數字？` }; } }
+  // 這個數字在這一區只剩一格能放
+  let best = null;
+  for (const [nm, u] of units.sort((a, b) => (b[0] === '粗線方框') - (a[0] === '粗線方框'))) for (let v = 1; v <= G.n; v++) { if (u.some(i => grid[i] === v)) continue; const at = u.filter(i => C[i].includes(v)); if (at.length !== 1) continue; const blk = [...Array(G.N).keys()].filter(j => grid[j] === v && u.some(i => !grid[i] && i !== at[0] && (G.ROW[j] === G.ROW[i] || G.COL[j] === G.COL[i] || G.BOX[j] === G.BOX[i]))); const sc = u.filter(i => !grid[i]).length + blk.length; if (!best || sc < best.sc) best = { sc, i: at[0], v, area: u, src: blk, t: `想想數字 ${v} 在黃色的${nm}裡可以放哪裡？粉紅色的 ${v} 已經擋住其他空格了，只剩一格能放。` }; }
+  const nk = C.findIndex(c => c.length === 1); if (nk >= 0 && (!best || best.sc > 7)) { const rel = [...Array(G.N).keys()].filter(j => G.ROW[j] === G.ROW[nk] || G.COL[j] === G.COL[nk] || G.BOX[j] === G.BOX[nk]); return { i: nk, v: C[nk][0], area: rel, src: [], t: `看選起來的這一格：把它的橫排、直排、粗線方框裡出現過的數字都劃掉，只剩一個數字能填。` }; }
+  return best;
+}
 $('btnHint').onclick = () => {
   const p = sp(), st = ss();
   if (st.revealed) { smsg('現在是顯示答案的狀態。', 'err'); return; }
-  const h = Engine.sudoku.hint(st.grid, p.solution, ST.sel);
-  if (!h) { smsg('這題已經完成囉！'); return; }
-  st.grid[h.index] = h.value; st.wrong = st.wrong.filter(x => x !== h.index); ST.sel = h.index;
-  clearNotes(st, h.index, h.value);
-  afterFill(st, p); st.hint = h.index; renderSudoku();
+  const chk = Engine.sudoku.check(st.grid, p.solution); if (chk.solved) { smsg('這題已經完成囉！'); return; }
+  if (chk.wrong.length) { st.wrong = chk.wrong; renderSudoku(); smsg(`先看橘色的 ${chk.wrong.length} 格，這裡填錯了。改好再繼續，不然會越填越亂。`, 'err'); return; }
+  const G = geoOf(p), T = st.tip && !st.grid[st.tip.i] ? st.tip : null;
+  if (T) { st.grid[T.i] = T.v; st.used = (st.used || 0) + 1; ST.sel = T.i; st.tip = null; clearNotes(st, T.i, T.v); afterFill(st, p); st.hint = T.i; renderSudoku(); if (!st.done) smsg(`這一格是 ${T.v}。再看一次剛剛的理由，下一格試著自己找找看。`, 'ok'); return; }
+  const h = teach(st.grid, G);
+  if (h && h.v === p.solution[h.i]) { st.tip = h; ST.sel = h.i; st.hint = -1; renderSudoku(); smsg(h.t + '　想不出來，再按一次「提示」。'); return; }
+  const x = Engine.sudoku.hint(st.grid, p.solution, ST.sel); st.grid[x.index] = x.value; st.used = (st.used || 0) + 1; ST.sel = x.index; clearNotes(st, x.index, x.value); afterFill(st, p); st.hint = x.index; renderSudoku(); if (!st.done) smsg('這一步要用進階推理，先幫你填好這一格。');
 };
 $('btnRestart').onclick = () => {
   const p = sp(), st = ss();
   if ((st.grid.some((v, i) => v !== p.givens[i]) || st.notes.some(v => v)) && !confirm('要把這題填的數字和草稿全部清掉，重新開始嗎？')) return;
-  st.grid = p.givens.slice(); st.notes.fill(0); st.wrong = []; st.revealed = false; st.done = false; st.hint = -1; ST.sel = -1;
-  renderSudoku(); smsg('已經重來，加油！');
+  st.grid = p.givens.slice(); st.notes.fill(0); st.wrong = []; st.revealed = false; st.done = false; st.hint = -1; st.tip = null; st.used = st.miss = st.peek = 0; ST.sel = -1;
+  renderSudoku(); renderNav(); smsg('已經重來，加油！');
 };
-$('btnReveal').onclick = () => { const st = ss(); st.revealed = !st.revealed; st.hint = -1; renderSudoku(); smsg(st.revealed ? '綠色是答案。再按一次可以繼續作答。' : DEFMSG); };
+$('btnReveal').onclick = () => { const st = ss(); st.revealed = !st.revealed; if (st.revealed) st.peek = 1; st.tip = null; st.hint = -1; renderSudoku(); smsg(st.revealed ? '綠色是答案。再按一次可以繼續作答。' : DEFMSG); };
 
 /* ---------- 迷宮（SVG，投影與列印共用） ---------- */
 function pathMarkup(m, S, o, path, color, width, head) {
@@ -1288,7 +1314,7 @@ function applyCell(cell) {
   }
   st.path = next;
   const done = Engine.maze.isDone(m, next);
-  if (done && !st.done) { st.done = true; drawMaze(); mmsg('走到終點了，太厲害了！', 'ok'); celebrate('過關囉！'); return; }
+  if (done && !st.done) { st.done = true; drawMaze(); renderNav(); mmsg('走到終點了，太厲害了！', 'ok'); celebrate('過關囉！'); return; }
   if (!done) st.done = false;
   drawMaze(); mmsg(done ? '走到終點了！' : `已經走了 ${next.length} 格。`);
 }
@@ -1549,5 +1575,6 @@ if (!restore()) setStatus('還沒有出題。選好難度和題數，按「出�
 renderAll();
 })();
 </script>
+<script>if (!/^https?:$/.test(location.protocol)) document.querySelectorAll('.nlhome').forEach(a => { a.style.display = 'none'; });</script>
 </body>
 </html>
