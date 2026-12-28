@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>邏輯遊戲區</title>
 <style>
-:root{--ink:#2b3a55;--bg:#fff6e5;--card:#fffdf7;--line:#e9d9b8;--pink:#ff7a8a;--yel:#ffd25a;--green:#6bcb77;--blue:#4d96ff;--sky:#d9efff}
+:root{--ink:#1a1020;--bg:#fff6e5;--card:#fffdf7;--line:#e9d9b8;--pink:#ff7a8a;--yel:#ffd25a;--green:#6bcb77;--blue:#4d96ff;--sky:#d9efff}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg) radial-gradient(#f3e3c3 1.5px,transparent 1.5px) 0 0/26px 26px;color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-weight:700;user-select:none;-webkit-user-select:none;overflow:hidden}
@@ -117,6 +117,35 @@ body{background:linear-gradient(#d9f1ff 0%,#fff6e5 46%,#fff1d6 100%)}
 .bubble{transition:background .2s}.bubble.pop2{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 .nlhome{height:52px;padding:0 16px;font-size:18px;font-weight:900;color:var(--ink);text-decoration:none;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--ink);display:inline-flex;align-items:center;flex:none}
 .nlhome:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+</style>
+<style>
+:root{--ink:#2b1d14;--card:#f4e4c1;--line:#cbb48e;--yel:#e8b04a;--green:#7cc456;--pink:#e0675a}
+button,.gcard,.pcard,.lvb,.board,.tip,.pop,.bcell,.addp input,.bar,.pop .newf,.gcard .pg,.chip{border-radius:0!important}
+button,.gcard,.pcard,.lvb{border-width:4px!important;background-color:#fff8e6;box-shadow:inset -4px -4px 0 #00000028,inset 4px 4px 0 #ffffff90,0 4px 0 #00000040!important}
+.btn.y{background:#e8b04a}.btn.p{background:#e0675a}.btn.g{background:#7cc456;color:var(--ink)}.lvb.new{background:#e8b04a}.lvb.lock{background:#dcc193}
+.board,.pop,.tip{background:#f4e4c1!important;border-width:4px!important;box-shadow:inset -4px -4px 0 #dcc193,inset 4px 4px 0 #fff8e6,0 6px 0 #00000040!important}
+.pcard .del{border-radius:0!important}
+body{background:#7ec8f2 center bottom/cover no-repeat fixed!important;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif!important;image-rendering:pixelated}
+#sky .hill{display:none}#sky .cl img{image-rendering:pixelated;opacity:.95}
+svg image,img{image-rendering:pixelated}
+.top{background:#2a1f33;border-bottom:4px solid #0d0912;box-shadow:inset 0 -4px 0 #1b1424,inset 0 3px 0 #43364f;padding:8px 18px!important}.top h1{color:#ffe3a3;text-shadow:2px 2px 0 #0d0912}.top h1 small,#play .hud,#play .lvtag{color:#ffe3a3!important}
+.slots,.slot,.slot .k,.bubble,.clue,.askb,.tcar,.topts button,.mcard,.pbar,.pbar i{border-radius:0!important}.slots,.bubble,.clue,.askb{border-width:4px!important;background:#fff8e6!important;border-color:var(--ink)!important}.askb{background:#ffe9b0!important}.slot.f{background:#ffd66b}.slot.cur{background:#a8e4ff}.slot.err{background:#ff9a8a}.bubble.yes,.qs button.yes{background:#b8ef90!important}.bubble.no,.qs button.no{background:#ffb0a4!important}
+.pick h2,.lvinfo,.foot,#bkInfo{color:#fff!important;text-shadow:2px 2px 0 #1a1020,-1px -1px 0 #1a1020,2px -1px 0 #1a1020,-1px 2px 0 #1a1020}.loading{color:#fff!important;text-shadow:2px 2px 0 #1a1020}
+.gcard::after{display:none}.gcard{background:#f4e4c1!important;box-shadow:inset -5px -5px 0 #dcc193,inset 5px 5px 0 #fff8e6,0 5px 0 #0006!important}.gcard .ds{color:#5a4634!important}.gcard .pg{background:#fff8e6!important;border:3px solid var(--line)}
+.gcard .art{background-size:cover;border:4px solid var(--ink);background:#7ec8f2;padding:4px}
+.mcard .back{background-color:#5b3f8a!important;background-image:repeating-linear-gradient(45deg,#7a55b0 0 10px,#5b3f8a 10px 20px)!important}.mcard{background:#fff8e6!important}.mcard.win{background:#ffe14a!important}
+.train{border-bottom:0!important;padding-bottom:18px!important;background:repeating-linear-gradient(90deg,#6a4020 0 14px,transparent 14px 30px) 0 100%/100% 14px no-repeat,linear-gradient(#5a6470,#5a6470) 0 calc(100% - 11px)/100% 5px no-repeat}
+.tcar{border-width:4px!important;background:#f4e4c1!important;box-shadow:inset -4px -4px 0 #dcc193,inset 4px 4px 0 #fff8e6}.tcar.hole{background:#ffe9b0!important}.tcar.ok{background:#b8ef90!important;box-shadow:none}.tcar i{border-radius:0!important;background:#9aa6b2!important;box-shadow:inset 3px 3px 0 #d8dde6}
+.bcell{border-width:4px!important;background:#f4e4c1!important}.bcell.lock{background:#b9a888!important}.bar{background:#0d0912!important}.pop h2{color:#c43e2a}.mask{background:rgba(13,9,18,.7)!important}
+#confetti i{border-radius:0!important}
+.games .gcard{flex-direction:row!important;align-items:center!important;height:clamp(150px,36vh,280px)!important;gap:16px!important;padding:12px 18px!important}
+.games .gcard .art{flex:0 0 auto!important;width:clamp(104px,23vh,170px)!important;height:clamp(104px,23vh,170px)!important;animation:none}.games .gcard .art svg{display:block}
+.games .gcard .tx{flex:1!important;width:auto!important;min-width:0}.games .gcard .pg{white-space:nowrap;padding:3px 10px!important;gap:12px!important}
+#btnBook{width:250px!important;white-space:nowrap}#btnBook .star{width:20px;height:20px;vertical-align:-4px}
+.lvb.lock{background:#cdb88f!important;color:#7a6547!important;opacity:1!important}.lvb.ten{background:#ffe9b0}.lvb .crown{width:36px;height:24px;top:-15px;overflow:visible}
+@media(max-width:1100px){.games .gcard .art{width:clamp(80px,17vh,120px)!important;height:clamp(80px,17vh,120px)!important}.games .gcard{gap:10px!important;padding:10px 12px!important}}
+.bcell.lock div{color:#5a4634!important}
+.clues{flex-wrap:nowrap}.clue{flex:0 1 260px;min-width:0}.clue svg{width:100%;height:auto}.clues:has(>:nth-child(4)){flex-wrap:wrap}.clues:has(>:nth-child(4)) .clue{flex:0 1 210px}
 </style>
 </head>
 <body>
@@ -512,6 +541,666 @@ body{background:linear-gradient(#d9f1ff 0%,#fff6e5 46%,#fff1d6 100%)}
 })();
 
 </script>
+<script>(() => {
+const OUTLINE = '#1a1020';
+function mkCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function mk(w, h, draw) {
+  const c = mkCanvas(w, h), g = c.getContext('2d');
+  const P = {
+    g,
+    px(x, y, col) { g.fillStyle = col; g.fillRect(x, y, 1, 1); },
+    rect(x, y, w, h, col) { g.fillStyle = col; g.fillRect(x, y, w, h); },
+    ell(cx, cy, rx, ry, col) {
+      g.fillStyle = col;
+      for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
+        const dx = (x + .5 - cx) / rx, dy = (y + .5 - cy) / ry; if (dx * dx + dy * dy <= 1) g.fillRect(x, y, 1, 1);
+      }
+    },
+    map(rows, pal, ox = 0, oy = 0) { rows.forEach((r, y) => [...r].forEach((ch, x) => { if (pal[ch]) { g.fillStyle = pal[ch]; g.fillRect(ox + x, oy + y, 1, 1); } })); }
+  };
+  draw(P);
+  return c;
+}
+// 自動加深色外框，像素風的關鍵
+function outlined(src, col = OUTLINE) {
+  const w = src.width + 2, h = src.height + 2, c = mkCanvas(w, h), g = c.getContext('2d');
+  g.drawImage(src, 1, 1);
+  const d = g.getImageData(0, 0, w, h), a = d.data, o = new Uint8ClampedArray(a);
+  const r = parseInt(col.slice(1, 3), 16), gg = parseInt(col.slice(3, 5), 16), b = parseInt(col.slice(5, 7), 16);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4;
+    if (a[i + 3] > 0) continue;
+    const n = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const X = x + dx, Y = y + dy; return X >= 0 && Y >= 0 && X < w && Y < h && a[(Y * w + X) * 4 + 3] > 0; });
+    if (n) { o[i] = r; o[i + 1] = gg; o[i + 2] = b; o[i + 3] = 255; }
+  }
+  g.putImageData(new ImageData(o, w, h), 0, 0);
+  return c;
+}
+const PXPAL = {
+  k: '#1a1020', w: '#ffffff', W: '#d8dde6', e: '#9aa6b2', E: '#5a6470',
+  r: '#e04f3f', R: '#9c2a22', o: '#f08a24', O: '#b45a12', y: '#ffd23f', Y: '#c9952a',
+  g: '#6abe30', G: '#2f7a2a', b: '#5aa7e0', B: '#2f5fa8', c: '#a8e4ff', p: '#9b6ad8', P: '#5b3f8a',
+  m: '#ff7aa8', M: '#c43e6e', n: '#a0682e', N: '#6a4020', s: '#f5c99b', S: '#d9a273'
+};
+const PXDEF = {
+  flag: ['n.........', 'nwkwkwk...', 'nkwkwkw...', 'nwkwkwk...', 'nkwkwkw...', 'n.........', 'n.........', 'n.........', 'n.........', 'n.........'],
+  star: ['....y....', '...yyy...', '...yyy...', 'yyyyyyyyy', '.yyyyyyy.', '..yyyyy..', '..yyYyy..', '.yyY.Yyy.', '.yY...Yy.'],
+  target: ['..rrrrrr..', '.rwwwwwwr.', 'rwwrrrrwwr', 'rwrwwwwrwr', 'rwrwrrwrwr', 'rwrwrrwrwr', 'rwrwwwwrwr', 'rwwrrrrwwr', '.rwwwwwwr.', '..rrrrrr..'],
+  palette: ['..ssssss..', '.ssssssss.', 'ssrssbsss.', 'ssssssssss', 'sgssssyss.', 'sssss..ss.', 'ssps..sss.', '.sssssss..', '..sssss...'],
+  sparkle: ['...y......', '...y......', '..yyy.....', 'yyywyyy...', '..yyy...y.', '...y...yyy', '...y....y.', '......y...', '.....yyy..', '......y...'],
+  keyboard: ['eeeeeeeeeeee', 'ewewewewewee', 'eeeeeeeeeeee', 'eewewewewewe', 'eeeeeeeeeeee', 'eeewwwwwweee', 'eeeeeeeeeeee'],
+  check: ['gggggggggg', 'gggggggggg', 'ggggggggwg', 'gggggggwwg', 'gwgggggwgg', 'gwwgggwwgg', 'ggwwgwwggg', 'gggwwwgggg', 'ggggwggggg', 'gggggggggg'],
+  party: ['......r..y', '..y.......', '....m..b..', '.......r..', '..yy..y...', '.yooy.....', 'yoyooy..m.', 'oyoyoo....', 'ooyoy.....', 'oooo......'],
+  key: ['..yyyy....', '.yy..yy...', '.y....y...', '.yy..yy...', '..yyyy....', '...yy.....', '...yyyy...', '...yy.....', '...yyy....', '...yy.....'],
+  note: ['...PPPPPP.', '...PPPPPP.', '...P....P.', '...P....P.', '...P....P.', '.PPP..PPP.', 'PPPP.PPPP.', 'PPP..PPP..'],
+  herb: ['......g...', '.....gg.G.', '..g..g.GG.', '.gg.gGGG..', '..gggG....', '...gG..gg.', '....G.gg..', '....Ggg...', '....G.....', '....G.....'],
+  clapper: ['wwkkwwkkww', 'kkwwkkwwkk', 'EEEEEEEEEE', 'EEEEEEEEEE', 'EwwwwwwwwE', 'EEEEEEEEEE', 'EwwwwwEEEE', 'EEEEEEEEEE'],
+  box: ['SSSSSSSSSS', 'SSSSnnSSSS', 'nnnnnnnnnn', 'nnnnSSnnnn', 'nnnnSSnnnn', 'nnnnnnnnnn', 'nnnnnnnnnn', 'nnnnnnnnnn'],
+  medal: ['.rr..bb.', '..rrbb..', '...rb...', '..yyyy..', '.yyYYyy.', '.yYyyYy.', '.yyYYyy.', '..yyyy..'],
+  mouse: ['....k.....', '....k.....', '..wwkww...', '.wwwkwww..', '.wwwkwww..', '.wwwwwww..', '.wwwwwww..', '.wwwwwww..', '..wwwww...', '...www....'],
+  shield: ['BBBBBBBBBB', 'Bbbbyybbbb', 'Bbbbyybbbb', 'Byyyyyyyyb', 'Bbbbyybbbb', '.Bbbyybbb.', '.Bbbyybbb.', '..Bbyybb..', '...Bbbb...', '....BB....'],
+  gift: ['..r....r..', '...r..r...', '....rr....', 'bbbbrrbbbb', 'bbbbrrbbbb', 'rrrrrrrrrr', 'bbbbrrbbbb', 'bbbbrrbbbb', 'bbbbrrbbbb', 'bbbbrrbbbb'],
+  cat: ['o........o', 'oo......oo', 'oooooooooo', 'ookooookoo', 'oooooooooo', 'oooommoooo', 'ooookkoooo', 'oooooooooo', '.oooooooo.', '..oooooo..'],
+  bulb: ['...yyyy...', '..yyyyyy..', '.yywyyyyy.', '.ywyyyyyy.', '.yyyyyyyy.', '..yyyyyy..', '...yyyy...', '...eeee...', '...EEEE...', '....ee....'],
+  school: ['....r.....', '....rr....', '....e.....', '...rrr....', '..rrrrr...', '.rrrrrrr..', 'wwwwwwwww.', 'wbwwbwwbw.', 'wwwwnwwww.', 'wbwwnwwbw.'],
+  cloud: ['...www....', '..wwwwww..', '.wwwwwwwww', 'wwwwwwwwww', 'wWWWWWWWWw', '.wwwwwwww.'],
+  books: ['..rrrrrrr.', '..rwwwwww.', 'bbbbbbbb..', 'bwwwwwwb..', '.ggggggggg', '.gwwwwwwwg'],
+  picture: ['nnnnnnnnnn', 'nccccccccn', 'ncccyccccn', 'nccccccccn', 'ncccggcccn', 'nccggggccn', 'nggggggggn', 'nnnnnnnnnn'],
+  scroll: ['SSSSSSSS..', '.ssssssS..', '.sNNNNsS..', '.ssssssS..', '.sNNNssS..', '.ssssssS..', '.sNNNNs...', 'SSSSSSSS..'],
+  sword: ['.........w', '........ww', '.......ww.', '......ww..', '.....ww...', '..y.ww....', '..yyw.....', '...nyy....', '..n..y....', '.n........'],
+  meteor: ['o.........', '.oo.......', '..ooo.....', '...orr....', '....rryy..', '.....ryyy.', '.....yywyk', '......yyyk', '.......kk.', '..........'],
+  fire: ['....r.....', '...rr.....', '...rrr..r.', '..rrorr.rr', '.rrooorrr.', '.roooyorr.', 'rrooyyorr.', 'rooyyyyor.', '.rooyyoor.', '..rrrrrr..'],
+  magnifier: ['..eeee....', '.ecccce...', 'ecwcccce..', 'eccccccE..', 'eccccccE..', '.eccccE...', '..eEEEnn..', '......nn..', '.......nn.', '........nn'],
+  speech: ['wwwwwwwwww', 'wwwwwwwwww', 'wkwwkwwkww', 'wwwwwwwwww', 'wwwwwwwwww', '.www......', '.ww.......', 'w.........'],
+  abc: ['bbbbbbbbbb', 'bbwbbwwbbb', 'bwbwbwbwbb', 'bwwwbwwbbb', 'bwbwbwbwbb', 'bwbwbwwbbb', 'bbbbbbbbbb'],
+  leaf: ['.......gg.', '.....gggg.', '...gggGgg.', '..ggGgggg.', '.ggGgggg..', '.gGgggg...', '.Ggggg....', 'G.........'],
+  bookopen: ['wwwwkwwww', 'wkkwkwkkw', 'wwwwkwwww', 'wkkwkwkkw', 'wwwwkwwww', 'wkkwkwkkw', 'wwwwkwwww', 'BBBBBBBBB'],
+  swirl: ['..bbbbb...', '.b.....b..', 'b..bbb..b.', 'b.b...b.b.', 'b.b.b.b.b.', 'b.b..bb.b.', 'b..b....b.', '.b..bbbb..', '..b.......'],
+  swords: ['w........w', '.w......w.', '..w....w..', '...w..w...', '....ww....', '....ww....', '..yw..wy..', '..yy..yy..', '.n......n.', 'n........n'],
+  coin: ['..yyyy....', '.yyyyyy...', 'yyYYYYyy..', 'yyYyyyyy..', 'yyYyyyyy..', 'yyYYYYyy..', '.yyyyyy...', '..yyyy....'],
+  hammer: ['..EEEEE...', '..EEEEEE..', '..EEEEE...', '....n.....', '....n.....', '....n.....', '....n.....', '....n.....'],
+  wheat: ['..yy..yy..', '.yyyyyyyy.', '..yy..yy..', '.yyyyyyyy.', '..yy..yy..', '...Y..Y...', '....YY....', '....YY....', '...Y..Y...'],
+  puzzle: ['...gg.....', '..gggg....', 'gggggggg..', 'gggggggggg', 'gggggggg..', 'gggggggggg', 'gggggggg..', 'gggggggg..'],
+  trash: ['...eeee...', 'eeeeeeeeee', '.EEEEEEEE.', '.EeEeEeEE.', '.EeEeEeEE.', '.EeEeEeEE.', '.EeEeEeEE.', '..EEEEEE..'],
+  gradcap: ['....PP....', '..PPPPPP..', 'PPPPPPPPPP', '..PPPPPPy.', '...PPPP.y.', '...PPPP.y.', '.........y'],
+  gear: ['....ee....', '.e.eeee.e.', '..eeeeee..', '.eeEEEEee.', 'eeeE..Eeee', 'eeeE..Eeee', '.eeEEEEee.', '..eeeeee..', '.e.eeee.e.', '....ee....'],
+  ruler: ['y........', 'yy.......', 'yyy......', 'yyky.....', 'yykky....', 'yykkky...', 'yyyyyyy..'],
+  sponge: ['yyyyyyyyy', 'yYyyyYyyy', 'yyyyyyyYy', 'yyYyyyyyy', 'GGGGGGGGG', 'GGGGGGGGG'],
+  invader: ['..p.....p..', '...p...p...', '..ppppppp..', '.pp.ppp.pp.', 'ppppppppppp', 'p.ppppppp.p', 'p.p.....p.p', '...pp.pp...'],
+  crown: ['y...y...y.', 'yy.yyy.yy.', 'yyyyyyyyy.', 'yryyyyyry.', 'yyyybyyyy.', 'yyyyyyyyy.', 'YYYYYYYYY.'],
+  heart: ['.rr...rr..', 'rrrr.rrrr.', 'rwrrrrrrr.', 'rrrrrrrrr.', '.rrrrrrr..', '..rrrrr...', '...rrr....', '....r.....'],
+  sign: ['nnnnnnnnnn', 'nssssssssn', 'nsNNNNNssn', 'nssssssssn', 'nsNNNNsssn', 'nnnnnnnnnn', '....nn....', '....nn....', '....nn....'],
+  house: ['....rr....', '...rrrr...', '..rrrrrr..', '.rrrrrrrr.', 'rrrrrrrrrr', '.ssssssss.', '.sbbssnns.', '.sbbssnns.', '.ssssnnss.'],
+  orb: ['...pppp...', '..pmpppp..', '.pmppppPp.', '.pppppppp.', '.ppppppPp.', '..pppPPp..', '...pppp...', '..nnnnnn..', '.nnnnnnnn.'],
+  film: ['EEEEEEEEEE', 'EwEwEwEwEw', 'EEEEEEEEEE', 'EccEccEccE', 'EccEccEccE', 'EEEEEEEEEE', 'EwEwEwEwEw', 'EEEEEEEEEE'],
+  camera: ['..EEE.....', 'EEEEEEEEEE', 'EEEeeeEEyE', 'EEebbbeEEE', 'EEebcbeEEE', 'EEebbbeEEE', 'EEEeeeEEEE', 'EEEEEEEEEE'],
+  rock: ['..eeee....', '.eeWeee...', 'eeWeeeee..', 'eeeeeeEee.', 'eeeeeEEee.', '.EEEEEEE..'],
+  apple: ['....N.....', '....Ng....', '.rrrNrrr..', 'rrwrrrrrr.', 'rwrrrrrrr.', 'rrrrrrrrr.', 'rrrrrrrrr.', '.rrrrrrr..', '..rr.rr...'],
+  bucket: ['..EEEEEE..', '.E......E.', 'bbbbbbbbbb', 'bBBBBBBBBb', '.bbbbbbbb.', '.bbbbbbbb.', '..bbbbbb..', '..bbbbbb..'],
+  page: ['wwwwwW..', 'wwwwwWW.', 'wkkkkwww', 'wwwwwwww', 'wkkkkkkw', 'wwwwwwww', 'wkkkkkkw', 'wwwwwwww', 'wkkkkwww', 'wwwwwwww'],
+  chart: ['wwwwwwwwww', 'wwwwwwwrww', 'wwwwbwwrww', 'wwwwbwwrww', 'wgwwbwwrww', 'wgwwbwwrww', 'wwwwwwwwww'],
+  scissors: ['e.......e.', '.e.....e..', '..e...e...', '...e.e....', '....e.....', '...r.r....', '..r...r...', '.rr...rr..', '.rr...rr..'],
+  potion: ['...ww...', '...ww...', '..w..w..', '.w....w.', '.wrrrrw.', 'wrrrrrrw', 'wrwrrrrw', '.wwwwww.'],
+  ball: ['..wwww..', '.wwkkww.', 'wwkkkkww', 'wkwkkwkw', 'wwwwwwww', 'wkwwwwkw', '.wwkkww.', '..wwww..'],
+  eyes: ['.ww...ww.', 'wwww.wwww', 'wkkw.wkkw', 'wkkw.wkkw', 'wwww.wwww', '.ww...ww.'],
+  digits: ['bbbbbbbbbb', 'bbwbbwwbbb', 'bwwbbbbwbb', 'bbwbbbwbbb', 'bbwbbwbbbb', 'bwwwbwwwbb', 'bbbbbbbbbb'],
+  sprout: ['gg....gg', 'ggg..ggg', '.gggggg.', '...gg...', '...G....', '...G....', '..nnnn..'],
+  pencil: ['........mm', '.......yym', '......yyy.', '.....yyy..', '....yyy...', '...yyy....', '..yyy.....', '.sss......', 'sks.......', 'k.........'],
+  robot: ['....r.....', '....E.....', '.eeeeeeee.', '.ecceecce.', '.ecceecce.', '.eeeeeeee.', '.eekkkkee.', '.eeeeeeee.'],
+  arena: ['...eeeeee...', '.eeeeeeeeee.', 'ekeekeekeeke', 'eeeeeeeeeeee', 'ekeekeekeeke', 'eeeeeeeeeeee', 'EEEEEEEEEEEE'],
+  floppy: ['BBBBBBBBB', 'BBwwwwBBB', 'BBwwwwBeB', 'BBwwwwBBB', 'BBBBBBBBB', 'BeeeeeeeB', 'BeEEEEEeB', 'BeeeeeeeB'],
+  gem: ['..cccccc..', '.cwccccbc.', 'cccccccbbc', '.ccccccbb.', '..cccccb..', '...cccb...', '....cb....'],
+  lock: ['...eeee...', '..e....e..', '..e....e..', '.yyyyyyyy.', '.yyyyyyyy.', '.yyyNNyyy.', '.yyyNNyyy.', '.yyyyyyyy.', '.YYYYYYYY.'],
+  bookb: ['bbbbbbbb..', 'bbbbbbbbw.', 'bwwwwwbbw.', 'bbbbbbbbw.', 'bbbbbbbbw.', 'bbbbbbbbw.', 'bbbbbbbbw.', 'BBBBBBBBB.'],
+  repeat: ['bbbbbbbbbb', 'bbwwwwwwbb', 'bwbbbbbwwb', 'bwbbbbbbbb', 'bbbbbbbbwb', 'bwwbbbbbwb', 'bbwwwwwwbb', 'bbbbbbbbbb'],
+  boom: ['y...y...y.', '.y.yoy.y..', '..yooooy..', 'yyoorrooyy', '..yooooy..', '.y.yoy.y..', 'y...y...y.'],
+  bag: ['...nnnn...', '..n....n..', '.nnnnnnnn.', '.nnnnnnnn.', '.nNNNNNNn.', '.nNyyNNNn.', '.nNNNNNNn.', '.nnnnnnnn.'],
+  castle: ['e.e.e..e.e.e', 'eeeee..eeeee', 'eeeeeeeeeeee', 'eeeEeeeeEeee', 'eeeeennneeee', 'eeeeennneeee'],
+  trophy: ['yyyyyyyyyy', 'y.yyyyyy.y', 'y.yyyyyy.y', '.yyyyyyyy.', '...yyyy...', '....yy....', '....yy....', '..YYYYYY..', '..nnnnnn..'],
+  export: ['....b.....', '...bbb....', '..bbbbb...', '....b.....', '....b.....', 'e...b...e.', 'e.......e.', 'eeeeeeeee.'],
+  cross: ['rr......rr', 'rrr....rrr', '.rrr..rrr.', '..rrrrrr..', '...rrrr...', '...rrrr...', '..rrrrrr..', '.rrr..rrr.', 'rrr....rrr', 'rr......rr'],
+  speaker: ['....e.....', '...ee..b..', 'eeeee...b.', 'eeeee.b.b.', 'eeeee.b.b.', 'eeeee...b.', '...ee..b..', '....e.....'],
+  megaphone: ['........r.', '......rrr.', '....rrrrr.', 'eerrrrrrr.', 'eerrrrrrr.', '....rrrrr.', '....n.rrr.', '....n...r.'],
+  pine: ['....G.....', '...GGG....', '..GGGGG...', '...GGG....', '..GGGGG...', '.GGGGGGG..', 'GGGGGGGGG.', '....n.....', '....n.....'],
+  dog: ['.ssssssss.', 'nssssssssn', 'nskssssksn', 'nssssssssn', '.sssNNsss.', '.sssNNsss.', '..ssmmss..', '...ssss...'],
+  bug: ['.......gg.', '......gggg', '.gg.gg.gkg', 'gggggggggg', 'gggggggggg', '.G.G.G.G..'],
+  chair: ['n.......', 'n.......', 'n.......', 'n.......', 'nnnnnnn.', 'n.....n.', 'n.....n.'],
+  tree: ['..GGGG....', '.GgggGG...', 'GgggggGG..', 'GgggggggG.', '.GggggGG..', '..GGGG....', '....n.....', '....n.....', '...nnn....'],
+  drop: ['....b.....', '....b.....', '...bbb....', '..bbbbb...', '.bwbbbbb..', '.bwbbbbb..', '.bbbbbbb..', '..bbbbb...'],
+  bolt: ['.....yyy', '....yyy.', '...yyy..', '..yyyyyy', '.....yy.', '....yy..', '...yy...', '..y.....'],
+  warning: ['....yy....', '...yyyy...', '...ykky...', '..yykkyy..', '..yykkyy..', '.yyyyyyyy.', '.yyykkyyy.', 'yyyyyyyyyy'],
+  toolbox: ['...rrrr...', '...r..r...', 'rrrrrrrrrr', 'rRRRyyRRRr', 'rrrrrrrrrr', 'rrrrrrrrrr', 'RRRRRRRRRR'],
+  snow: ['....c.....', '.c..c..c..', '..c.c.c...', '...ccc....', 'ccccwcccc.', '...ccc....', '..c.c.c...', '.c..c..c..', '....c.....'],
+  compass: ['..eeeee...', '.ewwrwwe..', 'ewwwrwwwe.', 'ewwrrrwwe.', 'ewwwBwwwe.', 'ewwwBwwwe.', '.ewwwwwe..', '..eeeee...'],
+  broom: ['........n', '.......n.', '......n..', '.....n...', '....n....', '..yyy....', '.yyyyy...', 'yyyyy....', 'yyyy.....'],
+  bear: ['nn....nn', 'nnnnnnnn', 'nknnnnkn', 'nnnssnnn', 'nnnkknnn', '.nnnnnn.', 'nnnnnnnn', 'nnnnnnnn', '.nn..nn.'],
+  hourglass: ['nnnnnnnn', '.wyyyyw.', '..wyyw..', '...ww...', '..wyyw..', '.wyyyyw.', 'nnnnnnnn'],
+  banana: ['........N', '.......yy', '......yyy', '.....yyy.', '...yyyy..', 'yyyyyy...', '.yyyy....'],
+  cake: ['..y.y.y...', '..r.r.r...', '.mmmmmmm..', '.wwwwwww..', '.mmmmmmm..', 'nnnnnnnnn.', 'wwwwwwwww.'],
+  rocket: ['....rr....', '...wwww...', '...wbbw...', '...wwww...', '...wwww...', '..rwwwwr..', '.rr.oo.rr.', '....yy....', '....o.....'],
+  grapes: ['....GG....', '...G......', '..pp.pp...', '.ppppppp..', '.pPpppPp..', '..ppppp...', '..pPpPp...', '...ppp....', '....p.....'],
+  gamepad: ['.EEEEEEEE.', 'EEwEEEErEE', 'EwwwEErEbE', 'EEwEEEEgEE', 'EEEE..EEEE', '.EE....EE.'],
+  die: ['wwwwwwww', 'wkwwwwkw', 'wwwwwwww', 'wwwkkwww', 'wwwwwwww', 'wkwwwwkw', 'wwwwwwww'],
+  web: ['e...e...e', '.e..e..e.', '..eeeee..', 'eeeeeeeee', '..eeeee..', '.e..e..e.', 'e...e...e'],
+  sock: ['..wwww..', '..rrrr..', '..wwww..', '..rrrr..', '..wwww..', '..wwwwww', '..wwwwww', '...wwww.'],
+  mushroom: ['...rrrr...', '..rwrrwr..', '.rrrrrrrr.', 'rwrrrwrrrr', 'rrrrrrrrrr', '...wwww...', '...wwww...', '...wwww...'],
+  fish: ['...bbbb...', '.bbbbbbb.b', 'bkbbbbbbbb', 'bbbbbbbbbb', '.bbbbbbb.b', '...bbbb...'],
+  egg: ['..ww..', '.wwww.', 'wwwwww', 'wwwwww', 'wwwwww', '.wwww.'],
+  bird: ['...bbb....', '..bkbbb...', '..bbbbyy..', 'bbbbbbb...', '.bbbbbb...', '..bbbb....', '...y.y....'],
+  sunflower: ['...yyy...', '.yyyyyyy.', 'yyyNNNyyy', 'yyNNNNNyy', 'yyyNNNyyy', '.yyyyyyy.', '...yyy...', '....G....', '...GG....', '....G....'],
+  daisy: ['...yy....', '.yyyyyy..', 'yyyooyyy.', '.yyooyy..', '..yyyy...', '...G.....', '..GG.....', '...G.....'],
+  tulip: ['.m.m.m..', '.mmmmm..', '.mmmmm..', '..mmm...', '...G....', '.GGG....', '...G....', '...G....'],
+  bone: ['ww....ww', 'wwwwwwww', 'ww....ww'],
+  strawberry: ['..GGGG..', '.rrrrrr.', 'rryrryrr', 'rrrrrrrr', '.ryrryr.', '..rrrr..', '...rr...'],
+  orange: ['....G...', '..oooo..', '.oooooo.', 'oowooooo', 'oooooooo', '.oooooo.', '..oooo..'],
+  melon: ['rrrrrrrrrr', 'rkrrkrrkrr', '.rrrrrrrr.', '..gggggg..', '...GGGG...'],
+  carrot: ['......gg', '.....gg.', '....oog.', '...oooo.', '..oooo..', '.oooo...', 'ooo.....', 'o.......'],
+  snail: ['...nnn....', '..nNNNn...', '.nNnnNn...', '.nNnNNn.c.', '..nnnn..c.', 'sssssssss.', 'ssssssss..'],
+  tophat: ['..EEEEEE..', '..EEEEEE..', '..EEEEEE..', '..rrrrrr..', 'EEEEEEEEEE'],
+  car: ['..rrrrr...', '.rcccccr..', 'rrrrrrrrrr', 'rrrrrrrrry', '.kk....kk.', '.kk....kk.'],
+  beach: ['...rwrw...', '..rwrwrw..', '.rwrwrwrw.', '....n.....', '....n.....', 'ssssssssss'],
+  clipboard: ['...ee...', 'nnneennn', 'nwwwwwwn', 'nwkkkkwn', 'nwwwwwwn', 'nwkkkwwn', 'nwwwwwwn', 'nnnnnnnn'],
+  mic: ['..eeee..', '..eWWe..', '..eeee..', '..eeee..', '...ee...', '...EE...', '...EE...', '..EEEE..'],
+  shirt: ['bbb..bbb', 'bbbbbbbb', 'bbbbbbbb', '..bbbb..', '..bbbb..', '..bbbb..'],
+  snowman: ['...EEE...', '...EEE...', '..EEEEE..', '...www...', '..wkwkw..', '...wow...', '..wwwww..', '.wwwwwww.', '.wwwkwww.', '.wwwwwww.', '..wwwww..'],
+  wrench: ['.e...e..', '.eeeee..', '...e....', '...e....', '...e....', '..eee...', '..eee...'],
+  pin: ['..rrrr..', '.rrrrrr.', '..rrrr..', '...rr...', '...e....', '...e....'],
+  balloon: ['..rrrr..', '.rwrrrr.', '.rrrrrr.', '.rrrrrr.', '..rrrr..', '...rr...', '....e...', '...e....', '....e...'],
+  ladybug: ['...kk...', '.rrkkrr.', 'rkrkkrkr', 'rrrkkrrr', 'rkrkkrkr', '.rrkkrr.'],
+  bow: ['....nn..', '..nn.e..', '.n...e..', 'n....e..', 'n....e..', '.n...e..', '..nn.e..', '....nn..'],
+  wand: ['......y.y', '.......w.', '......E.y', '.....E...', '....E....', '...E.....', '..E......', '.E.......'],
+  boomerang: ['nnnnnnn.', 'nnnnnnnn', 'nn......', 'nn......', 'nn......', 'nn......', '.n......'],
+  bomb: ['......y.', '.....y..', '....E...', '..EEEE..', '.EwEEEE.', '.EEEEEE.', '.EEEEEE.', '..EEEE..'],
+  bento: ['rrrrrrrrrr', 'rwwwwrgggr', 'rwwwwrgogr', 'rwwwwrrrrr', 'rwwwwryyyr', 'rrrrrrrrrr'],
+  map: ['sssSsssSss', 'sgsSsbsSss', 'sssSsssSrs', 'ssgSsssSss', 'sssSsbbSss', 'sssSsssSss'],
+  gi: ['ww....ww', 'wwwkkwww', 'wwwwwwww', 'wwkkkkww', 'wwwwwwww', '.wwwwww.', '.www.ww.'],
+  muscle: ['..ss....', '.ssss...', '.s.sss..', '...ssss.', '..sssss.', '.ssssss.', 'ssssss..'],
+  ink: ['...kk...', '..kEEk..', '.kEEEEk.', 'kEEEEEEk', 'kEEEEEEk', '.kkkkkk.'],
+  dotb: ['..bbbb..', '.bbbbbb.', 'bbwbbbbb', 'bbbbbbbb', 'bbbbbbbb', 'bbbbbbbb', '.bbbbbb.', '..bbbb..'],
+  smile: ['..yyyyyy..', '.yyyyyyyy.', 'yyykyykyyy', 'yyykyykyyy', 'yyyyyyyyyy', 'yykyyyykyy', 'yyykkkkyyy', '.yyyyyyyy.', '..yyyyyy..'],
+  grin: ['..yyyyyy..', '.yyyyyyyy.', 'yyykyykyyy', 'yyykyykyyy', 'yyyyyyyyyy', 'yykkkkkkyy', 'yyykwwkyyy', '.yyykkyyy.', '..yyyyyy..'],
+  think: ['..yyyyyy..', '.yyyyyyyy.', 'yyykyykyyy', 'yyyyyyyyyy', 'yyyyyyyyyy', 'yyyyykkyyy', 'ssyyyyyyyy', 'sssyyyyyy.', '.ss.yyyy..'],
+  angry: ['..rrrrrr..', '.rrrrrrrr.', 'rrkrrrrkrr', 'rrrkrrkrrr', 'rrrkrrkrrr', 'rrrrrrrrrr', 'rrrkkkkrrr', '.rrrrrrrr.', '..rrrrrr..'],
+  devil: ['p........p', 'pp......pp', '.pppppppp.', 'ppkppppkpp', 'pppkppkppp', 'pppppppppp', 'ppkppppkpp', 'pppkkkkppp', '.pppppppp.'],
+  dizzy: ['..yyyyyy..', '.yyyyyyyy.', 'ykykyykyky', 'yykyyyykyy', 'ykykyykyky', 'yyyyyyyyyy', 'yyyykkyyyy', '.yyykkyyy.', '..yyyyyy..'],
+  person: ['...NNNN...', '..NssssN..', '..skssks..', '..ssmmss..', '...ssss...', '.bbbbbbbb.', 'bbbbbbbbbb', 'bb.bbbb.bb', '...bbbb...', '...B..B...'],
+  handopen: ['..s.s.s...', '..s.s.s.s.', '..sssssss.', 's.sssssss.', 'ssssssss..', '.sssssss..', '..sssss...', '..sssss...'],
+  point: ['...ss....', '...ss....', '...ss....', '...ssss..', '..sssssss', '..sssssss', '..ssssss.', '...ssss..'],
+  fist: ['.ssssss.', 'sSsSsSss', 'ssssssss', 'ssssssss', '.ssssss.', '..ssss..'],
+  thumb: ['...ss...', '...ss...', '..sss...', 'sssssss.', 'sssssss.', 'sssssss.', '.ssssss.'],
+  peace: ['.s...s..', '.s..s...', '..s.s...', '..sss...', '.ssss...', '.ssss...', '..ss....'],
+  tire: ['..EEEEEE..', '.EEEEEEEE.', 'EEEeeeeEEE', 'EEeeEEeeEE', 'EEeEEEEeEE', 'EEeEEEEeEE', 'EEeeEEeeEE', 'EEEeeeeEEE', '.EEEEEEEE.', '..EEEEEE..'],
+  folder: ['YYYY......', 'YYYYYYYYYY', 'yyyyyyyyyy', 'yyyyyyyyyy', 'yyyyyyyyyy', 'yyyyyyyyyy', 'YYYYYYYYYY'],
+  brush: ['........nn', '.......nn.', '......nn..', '.....nn...', '....ee....', '...rre....', '..rrr.....', '.rrr......', 'rr........'],
+  stop: ['rrrrrrrr', 'rwrrrrrr', 'rrrrrrrr', 'rrrrrrrr', 'rrrrrrrr', 'rrrrrrrr', 'rrrrrrrr', 'rrrrrrrr'],
+  desert: ['........yy', '........yy', '..g.......', '..g.g.....', '..ggg.....', '..g.......', 'ssssssssss', 'SSSSSSSSSS'],
+  mountain: ['....w.....', '...www....', '..wwwee...', '..eeeeee..', '.eeEeeeee.', '.eEeeeEee.', 'eeeeeeeeee'],
+  zzz: ['bbbb......', '..b.......', '.b...bbb..', 'bbbb...b..', '.....b....', '.....bbb..'],
+  whale: ['.....c.c..', '......c...', '.bbbbbbb.b', 'bbkbbbbbbb', 'bbbbbbbbbb', 'bcccccccb.', '.bbbbbbb..'],
+  fog: ['WWWWWWW...', '...WWWWWWW', 'WWWWWWW...', '...WWWWWWW'],
+  brain: ['..mmmm....', '.mmMmmmm..', 'mmmmMmmmm.', 'mMmmmmMmm.', 'mmmmMmmmm.', '.mmmmmmm..'],
+  elephant: ['..eeee....', '.eeeeeeee.', 'eekeeeeeee', 'eeeeeeeeee', 'e.eeeeeeee', 'e.ee..ee..', 'e.ee..ee..'],
+  alarm: ['r......r', '.rrrrrr.', 'rwwwwwwr', 'rwwkwwwr', 'rwwkkkwr', 'rwwwwwwr', '.rrrrrr.', 'r......r'],
+  envelope: ['wwwwwwwwww', 'wkwwwwwwkw', 'wwkwwwwkww', 'wwwkwwkwww', 'wwwwkkwwww', 'wwwwwwwwww'],
+  ffwd: ['b...b...', 'bb..bb..', 'bbb.bbb.', 'bbbbbbbb', 'bbb.bbb.', 'bb..bb..', 'b...b...'],
+  factory: ['.E........', '.E........', '.E.e..e..e', '.Eee.ee.ee', 'eeeeeeeeee', 'ebbebbebbe', 'eeeeeeeeee', 'eeeennneee'],
+  laptop: ['.EEEEEEEE.', '.EccccccE.', '.EccccccE.', '.EccccccE.', '.EEEEEEEE.', 'eeeeeeeeee', 'EEEEEEEEEE'],
+  plus: ['...gg...', '...gg...', 'gggggggg', 'gggggggg', '...gg...', '...gg...'],
+  minus: ['rrrrrrrr', 'rrrrrrrr'],
+  halfmoon: ['..yyEE..', '.yyyEEE.', 'yyyyEEEE', 'yyyyEEEE', 'yyyyEEEE', 'yyyyEEEE', '.yyyEEE.', '..yyEE..'],
+  bubbles: ['.cc......', 'c..c.....', 'c..c..cc.', '.cc..c..c', '.....c..c', '..cc..cc.', '.c..c....', '..cc.....'],
+  potplant: ['..gg.gg..', '.ggggggg.', '..ggggg..', '...gGg...', '.nnnnnnn.', '..nnnnn..', '..nnnnn..'],
+  tag: ['..yyyyyyyy', '.yyyyyyyyy', 'yykyyyyyyy', '.yyyyyyyyy', '..yyyyyyyy'],
+  excl: ['rr', 'rr', 'rr', 'rr', 'rr', '..', 'rr'],
+  cup: ['....e...', '...e....', 'rrrrrrr.', '.rwwwr..', '.rrrrr..', '.rwwwr..', '.rrrrr..', '..rrr...'],
+  basket: ['..nnnn...', '.n....n..', 'nnnnnnnnn', 'nNnNnNnNn', 'nnnnnnnnn', '.nNnNnNn.', '.nnnnnnn.'],
+  city: ['....E.....', '...EEE..E.', '...EcE.EEE', 'EE.EEE.EcE', 'EcEEcEEEEE', 'EEEEEEEEcE', 'EcEEcEEEEE'],
+  rulers: ['yyyyyyyyyy', 'yYyYyYyYyy', 'yyyyyyyyyy'],
+  bat: ['P........P', 'PP..PP..PP', 'PPPPPPPPPP', '.PPPPPPPP.', '..PP..PP..'],
+  octopus: ['...mmmm...', '..mmmmmm..', '.mmkmmkmm.', '.mmmmmmmm.', '..mmmmmm..', '.mm.mm.mm.', 'm..m..m..m'],
+  noentry: ['..rrrrrr..', '.rrrrrrrr.', 'rrrrrrrrrr', 'rwwwwwwwwr', 'rwwwwwwwwr', 'rrrrrrrrrr', '.rrrrrrrr.', '..rrrrrr..'],
+  siren: ['...rr...', '..rrrr..', '.rrwrrr.', '.rrrrrr.', 'eeeeeeee'],
+  wave: ['....bbb...', '...bwwbb..', '..bb..bb..', '.bb...bbb.', 'bbbbbbbbbb', 'BBBBBBBBBB'],
+  bball: ['..oooo..', '.ooOOoo.', 'oOooooOo', 'OOOOOOOO', 'oOooooOo', '.ooOOoo.', '..oooo..'],
+  piano: ['wkwkwwkwkw', 'wkwkwwkwkw', 'wwwwwwwwww', 'wwwwwwwwww'],
+  calendar: ['rrrrrrrrr', 'rrrrrrrrr', 'wwwwwwwww', 'wkwkwkwkw', 'wwwwwwwww', 'wkwkwkwkw', 'wwwwwwwww'],
+  partcloud: ['..yyy.....', '.yyyyy....', '.yyyyywww.', '.yywwwwwww', '..wwwwwwww', '..WWWWWWW.'],
+  anchor: ['...ee...', '..e..e..', '...ee...', 'eeeeeeee', '...ee...', 'e..ee..e', 'ee.ee.ee', '.eeeeee.'],
+  plate: ['e..wwww..e', 'e.wwWWww.e', 'e.wWWWWw.e', 'e.wwWWww.e', 'e..wwww..e'],
+  abacus: ['nnnnnnnnnn', 'nrr.bb.ggn', 'neeeeeeeen', 'n.rr.bb.gn', 'neeeeeeeen', 'nrr.bb.ggn', 'nnnnnnnnnn'],
+  inbox: ['....b.....', '....b.....', '..bbbbb...', '...bbb....', '....b.....', 'e.......e.', 'e.......e.', 'eeeeeeeee.'],
+  fairy: ['m.....m...', 'mm.yy.mm..', '.mmssmm...', '..skks....', '..ssss....', '.mmmmmm...', '..mmmm....', '..s..s....'],
+  paw: ['.n..n.', '.n..n.', 'n....n', '..nn..', '.nnnn.', '.nnnn.'],
+  rabbit: ['.w..w...', '.w..w...', '.ww.w...', '.wwww...', 'wkwwkw..', 'wwmmww..', '.wwwww..', '.ww.ww..'],
+  cactus: ['...g....', 'g..g....', 'g..g..g.', 'gggg..g.', '...gggg.', '...g....', '...g....', '..nnnn..'],
+  lettuce: ['..gggg..', '.gGgGgg.', 'gGggggGg', 'ggGggGgg', '.gggggg.', '..gggg..'],
+  broccoli: ['.gg.gg..', 'gGggGgg.', 'gggggggg', '.gGggGg.', '...gg...', '...gg...', '..gggg..'],
+  corn: ['..g.y...', '.g.yyy..', '.gyyyy..', 'g.yyyy..', 'g.yyyy..', '.gyyyg..', '..gyyg..', '...gg...'],
+  eggplant: ['....GG..', '...GG...', '..pppp..', '.pppppp.', '.ppPppp.', 'pppppp..', '.pppp...'],
+  onion: ['....g...', '...g....', '..wwww..', '.wwWwww.', 'wwWwwwww', 'wwwWwwww', '.wwwwww.', '..eeee..'],
+  pear: ['....N...', '...gg...', '..gggg..', '..gggg..', '.gggggg.', 'gggggggg', '.gggggg.'],
+  peach: ['....Gg..', '..mmmm..', '.mmmmMm.', 'mmmmmmMm', 'mwmmmmMm', '.mmmmmm.', '..mmmm..'],
+  darkmoon: ['..EEEE..', '.EEEEEE.', 'EEEEEEEE', 'EEEEEEEE', 'EEEEEEEE', '.EEEEEE.', '..EEEE..'],
+  hole: ['..kkkk..', '.kkkkkk.', 'kkkkkkkk', '.kkkkkk.'],
+  recycle: ['...gg...', '..g..g..', '.gg..gg.', 'g......g', 'gg....gg', '.gggggg.'],
+  ring: ['..cc..', '..cc..', '.yyyy.', 'y....y', 'y....y', '.yyyy.'],
+  vase: ['..nn..', '.n..n.', '..nn..', '.nnnn.', 'nnNnnn', 'nnnnnn', '.nnnn.'],
+  can: ['eeeeee', 'errrre', 'rwwwwr', 'rwrrwr', 'rwwwwr', 'errrre', 'eeeeee'],
+  bottle: ['..ee..', '..ee..', '.bbbb.', 'bbwbbb', 'bbwbbb', 'bbbbbb', 'bbbbbb', '.bbbb.'],
+  milk: ['..ww..', '.wwww.', 'wwwwww', 'wbbbbw', 'wbwwbw', 'wbbbbw', 'wwwwww'],
+  park: ['cccccccccc', 'ccyccGGccc', 'cccGGGGGcc', 'ccGGGGGGGc', 'gggggngggg', 'gggggngggg', 'bbbbbbbbbb'],
+  plane: ['....e.....', '...ee.....', 'eeeeeeeee.', 'eeeeeeeeee', '...ee.....', '..e.e.....'],
+  moon: ['..yyy...', '.yyy....', 'yyy.....', 'yyy.....', 'yyy.....', '.yyy....', '..yyy...'],
+  cow: ['w......w', 'wwwwwwww', 'wkwwwkww', 'wwwwwwww', '.wkkwww.', '.mmmmww.', '..ww.ww.'],
+  bike: ['....rr....', '...r..r...', '.EEE..EEE.', 'E..rrr...E', 'E..E.E..E.', '.EEE..EEE.'],
+  shark: ['....E.....', '...EE.....', '.eeeeeee.e', 'ekeeeeeeee', 'eWWWWWWWee', '.eeeeeee.e'],
+  butterfly: ['pp....pp', 'pmp..pmp', 'ppppkppp', '.ppkkpp.', 'pmp..pmp', 'pp....pp'],
+  soap: ['..c.c...', '.c......', 'mmmmmmm.', 'mwmmmmm.', 'mmmmmmm.', 'MMMMMMM.'],
+  cookie: ['..nnnn..', '.nNnnNn.', 'nnnnnNnn', 'nNnnnnnn', 'nnnNnnNn', '.nnnnnn.', '..nnnn..'],
+  plug: ['.e..e.', '.e..e.', 'EEEEEE', 'EEEEEE', '.EEEE.', '..EE..', '..EE..'],
+  log: ['nnnnnnnnS', 'NNNNNNNSs', 'nnnnnnnSS', 'NNNNNNNSs', 'nnnnnnnnS'],
+  rose: ['..rrrr..', '.rRrrRr.', 'rrRrrRrr', '.rrRRrr.', '..rrrr..', '...G.GG.', '..GGG...', '...G....'],
+  firetruck: ['....rrrr..', '..e.rccr..', 'eeeeeeeee.', 'rrrrrrrrrr', 'rrwrrrrrry', '.kk....kk.'],
+  blueberry: ['..bb..bb.', '.bBbbbBbb', '.bbbb.bbb', '..bb..bb.', '...bbbb..', '..bBbbbb.', '...bbbb..'],
+  capb: ['..bbbbb...', '.bbbbbbb..', 'bbbbbbbbbb', 'bbbbbbbbbb', '........bb'],
+  chick: ['..yyyy..', '.yykyyy.', '.yyyyyo.', 'yyyyyy..', '.yyyyy..', '..o.o...'],
+  wizard: ['...P....', '..PPP...', '.PPyPP..', 'PPPPPPP.', '..ssss..', '..kssk..', '.wwwwww.', 'PPPPPPPP', 'PPPPPPPP'],
+  ghost: ['..wwww..', '.wwwwww.', 'wwkwwkww', 'wwwwwwww', 'wwwkkwww', 'wwwwwwww', 'wwwwwwww', 'w.ww.ww.'],
+  dino: ['....gggg', '....gkgg', '....gggg', 'g..ggg..', 'gggggggg', '.gggggg.', '..g..g..'],
+  zombie: ['.GGGGGG.', 'GgggggGG', 'gkggggkg', 'gggggggg', 'ggkkkkgg', '.gggggg.', '.bbbbbb.', '.bb..bb.'],
+  triangle: ['...rr...', '..rrrr..', '..rrrr..', '.rrrrrr.', '.rrrrrr.', 'rrrrrrrr'],
+  rainbow: ['..rrrrrr..', '.rooooooor', 'royyyyyyor', 'roygggggyo', 'roygbbgyor', 'rbyg..gybr'],
+  train: ['..E.......', '.EEE.rrrr.', 'EEEErrcrr.', 'EEEEEEEEE.', 'rrrrrrrrrr', '.kk.kk.kk.'],
+  noodles: ['.e...e....', '..e.e.....', 'yyyyyyyyy.', 'ywywywywy.', '.rrrrrrr..', '..rrrrr...'],
+  chestnut: ['...n....', '..nnn...', '.nnnnn..', 'nnNnnnn.', 'nnnnnnn.', '.SSSSS..'],
+  phone: ['.EEEEE.', '.EcccE.', '.EcccE.', '.EcccE.', '.EcccE.', '.EEEEE.', '.EEeEE.'],
+  freesign: ['bbbbbbbbbb', 'bwwbwwbwwb', 'bwbbwbbwbb', 'bwwbwwbwwb', 'bwbbwbbwbb', 'bbbbbbbbbb'],
+  yoyo: ['....e.', '....e.', '..rre.', '.rrrrr', 'rrRRrr', '.rrrrr', '..rrr.'],
+  kite: ['....m...', '...mmm..', '..mmymm.', '.mmyyymm', '..mmymm.', '...mmm..', '....e...', '.....e..', '....e...'],
+  spoon: ['....ee', '...eee', '...eee', '..e...', '.e....', 'e.....'],
+  tea: ['.......', 'eeeeee.', 'gggggge', 'gggggge', '.gggg..', '..ee...'],
+  chopsticks: ['......rr', '.....rr.', '....rr.r', '...rr.r.', '..rr.r..', '.rr.r...', 'r..r....', '..r.....'],
+  microscope: ['..EE....', '..EE....', '...EE...', '...EEnn.', '..EEE.n.', '.....n..', '..nnnnn.', '.nnnnnnn'],
+  pig: ['m......m', 'mmmmmmmm', 'mkmmmmkm', 'mmmmmmmm', 'mmMMMMmm', 'mmMkMkmm', '.mmmmmm.'],
+  turtle: ['...GGG....', '..GgGgG...', '.GgGgGgG.s', 'GGGGGGGGss', '.s.s.s.s..'],
+  princess: ['..y.y.y.', '..yyyyy.', '..ssss..', '..kssk..', '..ssss..', '.mmmmmm.', 'mmmmmmmm', 'mmmmmmmm'],
+  wolf: ['E......E', 'EE....EE', 'EEEEEEEE', 'EwkEEkwE', 'EEEEEEEE', '.EEkkEE.', '..EEEE..'],
+  duck: ['..yyy...', '.yykyo..', '.yyyyoo.', 'yyyyy...', 'yyyyyyy.', '.yyyyy..'],
+  sauropod: ['......gg', '......gk', '.....gg.', '.ggggg..', 'ggggggg.', 'gggggg..', '.g.g.g..'],
+  planet: ['...oooo...', '..oooooo..', 'eeeeeeeeee', '..oooooo..', '...oooo...'],
+  ant: ['k....k..', '.k..k...', 'kkkkkkk.', 'kk.kk.kk', '..k..k..'],
+  magnet: ['rr..rr', 'rr..rr', 'rr..rr', 'rr..rr', 'rrrrrr', '.rrrr.'],
+  volcano: ['...rr.....', '..r.or....', '....oo....', '...EooE...', '..EEEEEE..', '.EEEEEEEE.', 'EEEEEEEEEE'],
+  bed: ['w.......', 'w.......', 'wWWnnnnn', 'wnnnnnnn', 'nnnnnnnn', 'n......n'],
+  candle: ['..o..', '..y..', '.www.', '.www.', '.www.', '.www.', 'eeeee'],
+  link: ['.ee.....', 'e..e....', 'e..eee..', '.eee..e.', '....e..e', '....eee.'],
+  xmastree: ['...y....', '...G....', '..GGG...', '..GrG...', '.GGGGG..', '.GyGGrG.', 'GGGGGGG.', '...n....'],
+  kiwi: ['..nnnn..', '.ngggg n', 'nggwwggn', 'ngwkwkgn', 'nggwwggn', '.ngggg n', '..nnnn..'],
+  pineapple: ['..G.G...', '...GG...', '..GGGG..', '.yYyYyy.', '.YyYyYy.', '.yYyYyy.', '.YyYyYy.', '..yyyy..'],
+  mango: ['...G....', '..ooooy.', '.ooooyy.', 'oooooyy.', '.oooooy.', '..oooo..'],
+  cherry: ['....GG..', '...G.G..', '..G...G.', '.G....G.', 'rr...rr.', 'rrr..rrr', '.r....r.'],
+  pray: ['...ss...', '..ssss..', '..ssss..', '..ssss..', '.ssssss.', 'ssssssss'],
+  hero: ['..NNNN..', '..ssss..', '..kssk..', '.rssssr.', 'rrbbbbrr', 'rrbbbbrr', '..bbbb..', '..b..b..'],
+  galaxy: ['k.w...k.w', '.kpppkk..', 'kppwppk..', '.kpppk.w.', 'w.kkk....', '....w..w.'],
+  earth: ['..bbbb..', '.bggbbb.', 'bgggbbgb', 'bbgbbggb', 'bbbbbggb', '.bggbbb.', '..bbbb..'],
+  square: ['EEEEEEEE', 'EwwwwwwE', 'EwwwwwwE', 'EwwwwwwE', 'EwwwwwwE', 'EEEEEEEE'],
+  parking: ['bbbbbbbb', 'bwwwwbbb', 'bwbbbwbb', 'bwwwwbbb', 'bwbbbbbb', 'bwbbbbbb', 'bbbbbbbb'],
+  hen: ['...rr...', '..wwww..', '.wwkwwo.', 'wwwwww..', 'wwwwwww.', '.wwwww..', '..o.o...'],
+  meditate: ['...ss...', '..ssss..', '...ss...', '.pppppp.', 'pppppppp', 'ssppppss', 'pppppppp'],
+  trident: ['y.y.y', 'y.y.y', 'yyyyy', '..y..', '..y..', '..y..', '..y..'],
+  chain: ['ee.ee.ee', 'e.ee.ee.', '.ee.ee.e'],
+  fourstar: ['...y...', '...y...', '..yyy..', 'yyyyyyy', '..yyy..', '...y...', '...y...'],
+  pen: ['.......E', '......EE', '.....EE.', '....EE..', '...EE...', '..bb....', '.bb.....', 'k.......'],
+  shoe: ['........', '........', '.bb.....', '.bbb....', '.bbbbb..', 'bbwbbbbb', 'kkkkkkkk', '........'],
+  printer: ['...wwwww..', '...wkkkw..', '...wwwww..', '.EEEEEEEE.', 'EeeeeeeeeE', 'EeeeeeegeE', 'EeeeeeeeeE', 'EEwwwwwwEE', '..wkkkkw..', '..wwwwww..'],
+  ac: ['..kkkkkk..', '.kPPPPPPk.', 'kPppyypPPk', 'kPppyyppPk', 'kPyyyyyyPk', 'kPpyyyypPk', 'kPpyyyypPk', 'kPyyppyyPk', '.kPPPPPPk.', '..kkkkkk..'],
+  bubm: ['...bbbb...', '.bbwwbbbb.', '.bwwbbbbb.', 'bbwbbbbbbk', 'bbbbbbbbbk', 'bbbbbbbbbk', 'bbbbbbbbbk', '.bbbbbbbk.', '.kbbbbbkk.', '...kkkk...'],
+  snake: ['....GGGG..', '...GgggkG.', '...Ggggggr', '....GGGG..', '.GGGg.....', 'Ggggg.....', 'Gg..GGGG..', 'Gggggggggk', '.GGGGGGGG.', '..........'],
+  jq: ['....yy....', '....yy....', 'yyyyyyyyyy', '.yrryybby.', '..yyyyyy..', '..yyyyyy..', '.ybbyyrry.', 'yyyyyyyyyy', '....yy....', '....yy....'],
+  xq: ['..NNNNNN..', '.NwwwwwwN.', 'NwwRRRRwwN', 'NwRwwwwRwN', 'NwRwrrwRwN', 'NwRwrrwRwN', 'NwRwwwwRwN', 'NwwRRRRwwN', '.NwwwwwwN.', '..NNNNNN..'],
+  sling: ['nn......nn', 'nN......Nn', 'nNr....rNn', '.nNr..rNn.', '..nNrrNn..', '...nNNn...', '....nN....', '....nN....', '....nN....', '....NN....'],
+  vball: ['...kkkk...', '.kkwwyykk.', '.kwwwyyyk.', 'kbwwwwyyyk', 'kbbwwwwwyk', 'kwbbwwwwwk', 'kwwbbbwwwk', '.kwwwbbbk.', '.kkwwwwkk.', '...kkkk...'],
+  brick: ['rrrrkrrrrr', 'rRRRkrRRRR', 'kkkkkkkkkk', 'rrkrrrrkrr', 'RRkrRRRkrR', 'kkkkkkkkkk', 'rrrrkrrrrr', 'rRRRkrRRRR'],
+  dragon: ['......GG..', '.....GgGk.', '.....Ggggy', 'G...GGgg..', 'GG.GGgyg..', '.GGGgyyg..', '..GGgyg...', '...GGGg...', '...G..G...'],
+  back: ['...k......', '..kbk.....', '.kbbkkkkk.', 'kbbbbbbbbk', '.kbbkkkbbk', '..kbk..kbk', '...k...kbk', '.......kbk', '...kkkkbbk', '...kbbbbk.', '...kkkkk..'],
+  play: ['bb......', 'bbbb....', 'bbbbbb..', 'bbbbbbbb', 'bbbbbbbb', 'bbbbbb..', 'bbbb....', 'bb......'],
+  arrowu: ['....bb....', '...bbbb...', '..bbbbbb..', '.bbbbbbbb.', 'bbbbbbbbbb', '...bbbb...', '...bbbb...', '...bbbb...', '...bbbb...'],
+  arrowud: ['....bb....', '...bbbb...', '..bbbbbb..', '....bb....', '....bb....', '....bb....', '..bbbbbb..', '...bbbb...', '....bb....'],
+  arrowne: ['...bbbbbb', '.....bbbb', '....bbbbb', '...bbb.bb', '..bbb..bb', '.bbb.....', 'bbb......', 'bb.......'],
+  pause: ['bbb..bbb', 'bbb..bbb', 'bbb..bbb', 'bbb..bbb', 'bbb..bbb', 'bbb..bbb', 'bbb..bbb', 'bbb..bbb'],
+  rewind: ['....b...b.', '...bb..bb.', '..bbb.bbb.', '.bbbbbbbb.', '.bbbbbbbb.', '..bbb.bbb.', '...bb..bb.', '....b...b.'],
+  tools: ['ee......nn', 'eee....nn.', '.eee..nn..', '..eeenn...', '...enn....', '...nnee...', '..nn.eee..', '.nn...eee.', 'nn.....eee', 'n.......e.'],
+  woman: ['..NNNNNN..', '.NNssssNN.', '.NskssksN.', '.NssmmssN.', '.NNssssNN.', '.mmmmmmmm.', 'mmmmmmmmmm', 'mm.mmmm.mm', '...mmmm...', '...M..M...'],
+  sneeze: ['..yyyyyy..', '.yyyyyyyy.', 'yykyyyykyy', 'yyyyyyyyyy', 'yyyyyyywww', 'yyyyyywwww', '.yyyyyywww', '..yyyyyy..'],
+  dash: ['......cc..', '..ccccccc.', '......cc..', '.....cc...', 'cccccccc..', '.....cc...', '..cccccc..', '....cc....'],
+  tornado: ['eeeeeeeeee', '.eeEEEEee.', '..eeeeee..', '..eEEEe...', '...eeee...', '...eEe....', '....ee....', '.....e....'],
+  comet: ['......yyy.', '.....yyyyy', '....oyyyyy', '...ooyyyy.', '..oo.yyy..', '.oo.......', 'oo........', 'o.........'],
+  kangaroo: ['......nn..', '.....nnkn.', '.....nnnn.', '....nnn...', '...nnnn...', '..nnnnnn..', '.nnn.nn...', 'nn...nnn..', 'n...nn.nn.'],
+  door: ['.nnnnnnn.', '.nNNNNNn.', '.nNnnnNn.', '.nNnnnNn.', '.nNnnnyn.', '.nNnnnNn.', '.nNnnnNn.', '.nNNNNNn.', 'EEEEEEEEE'],
+  tower: ['....r....', '....e....', '...eee...', '...eEe...', '..eeeee..', '..eE.Ee..', '.eeeeeee.', '.eE...Ee.', 'eeE...Eee'],
+  temple: ['....ee....', '..eeeeee..', 'eeeeeeeeee', 'EEEEEEEEEE', '.w.w..w.w.', '.w.w..w.w.', '.w.w..w.w.', '.w.w..w.w.', 'eeeeeeeeee', 'EEEEEEEEEE'],
+  tent: ['....r.....', '....rr....', '...ooo....', '..ooNoo...', '.oooNooo..', 'ooooNNooo.', 'oooNNNoooo', 'GGGGGGGGGG'],
+  flashlight: ['.y........', 'yyy.......', '.yeeeeeee.', '.eeEeeeeE.', '.eeeeeeeE.', '.yeeeeeee.', 'yyy.......', '.y........'],
+  pizza: ['yyyyyyyyyy', 'SyryyyryS.', '.SyyyryS..', '.SyryyyS..', '..SyyyS...', '..SyrS....', '...SyS....', '....S.....'],
+  masks: ['bbbbb.....', 'bwbbwb....', 'bbbbbbmmmm', 'bbwwbbmwmm', '.bbbbmmmmm', '..bbbmmwwm', '.....mmmm.', '......mm..'],
+  pingpong: ['..rrrr....', '.rrrrrr...', '.rrrrrr...', '.rrrrrr...', '..rrrr.ww.', '...nn..ww.', '...nn.....', '...nn.....'],
+  penguin: ['...kkkk...', '..kkkkkk..', '..kwkkwk..', '..kwwwwk..', '.kkwyywkk.', '.kwwwwwwk.', '.kwwwwwwk.', '..kwwwwk..', '..oo..oo..'],
+  globe: ['..bbbb....', '.bggbbb...', 'bbggbbgb..', 'bbbgbbbgb.', 'bbbbbggbb.', 'bgbbbggbb.', '.bbbbbbb..', '..bbbb....'],
+  card: ['bbbbbbbbbb', 'bbbbbbbbbb', 'kkkkkkkkkk', 'bbbbbbbbbb', 'byybbbbbbb', 'bbbbbwwwbb', 'bbbbbbbbbb'],
+  owl: ['n......n', 'nn....nn', 'nnnnnnnn', 'nwwnnwwn', 'nwknnwkn', 'nnnyynnn', 'nNnnnnNn', '.nNnnNn.', '..yy.yy.'],
+  island: ['..GG.GG...', '.GGgGgGG..', '...GnG....', '....n.....', '....n.....', '..yyyyy...', 'bbyyyyyybb', 'bbbbbbbbbb'],
+  umbrella: ['....b.....', '..bbbbb...', '.bbbbbbb..', 'bbbbbbbbb.', 'b.b.e.b.b.', '....e.....', '....e.....', '....e.e...', '.....e....'],
+  satellite: ['ee......', 'eee..b..', '.eee..b.', '..eEe.b.', '...eEe..', '..eEEEe.', '.ee..eee', 'ee....ee'],
+  mute: ['....e.....', '...ee.....', 'eeeee.r..r', 'eeeee..rr.', 'eeeee..rr.', 'eeeee.r..r', '...ee.....', '....e.....'],
+  shack: ['....nn....', '...nNNn...', '..nNnnNn..', '.nNnnnnNn.', 'nNNNNNNNNn', '.nnnnnnnn.', '.nkknnNNn.', '.nnnnnNNn.', '.nnknnNNn.'],
+  unlock: ['..eeee....', '.e....e...', '.e........', '.e........', '.yyyyyyyy.', '.yyyyyyyy.', '.yyyNNyyy.', '.yyyNNyyy.', '.yyyyyyyy.', '.YYYYYYYY.'],
+  torii: ['rrrrrrrrrr', 'RrrrrrrrrR', '..r....r..', 'rrrrrrrrrr', '..r....r..', '..r....r..', '..r....r..', '..r....r..'],
+  coat: ['..n....n..', '.nnnyynnn.', 'nnnnyynnnn', 'nnnnyynnnn', 'n.nnyynn.n', 'n.nnnnnn.n', '..nnyynn..', '..nnnnnn..'],
+  lantern: ['...kk...', '..rrrr..', '.rryyrr.', '.ryyyyr.', '.ryyyyr.', '.rryyrr.', '..rrrr..', '...yy...'],
+  drops: ['..b.......', '.bbb...b..', '.bbb..bbb.', '..b...bbb.', '.......b..', '...b......', '..bbb.....', '...b......'],
+  question: ['..rrrr..', '.rr..rr.', '.....rr.', '....rr..', '...rr...', '...rr...', '........', '...rr...'],
+  tv: ['.k....k.', '..k..k..', 'eeeeeeee', 'ebbbbbbe', 'ebcbbbbe', 'ebbbbbbe', 'eeeeeeee', '.E....E.'],
+  diamondb: ['....b....', '...bcb...', '..bcccb..', '.bccbccb.', 'bccbwbccb', '.bccbccb.', '..bcccb..', '...bcb...', '....b....'],
+  wsquare: ['WWWWWWWW', 'WwwwwwwW', 'WwwwwwwW', 'WwwwwwwW', 'WwwwwwwW', 'WwwwwwwW', 'WwwwwwwW', 'WWWWWWWW'],
+  phoneoff: ['.EEEEE.', '.EkkkE.', '.EkkkE.', '.EkkkE.', '.EkkkE.', '.EEEEE.', '.EEeEE.'],
+  copyright: ['..oooo..', '.o....o.', 'o..oo..o', 'o.o....o', 'o.o....o', 'o..oo..o', '.o....o.', '..oooo..'],
+  wavy: ['..........', '.bb...bb..', 'b..b.b..b.', '....b....b', '..........'],
+  window: ['BBBBBBBBBB', 'BBBBBBwrwr', 'Bccccccccb', 'Bccccccccb', 'Bccccccccb', 'Bccccccccb', 'Bccccccccb', 'BBBBBBBBBB'],
+  sun: ['y...y...y', '.y.....y.', '...yyy...', '..yyyyy..', 'y.yyyyy.y', '..yyyyy..', '...yyy...', '.y.....y.', 'y...y...y']
+};
+// 同一張圖換顏色
+const PXVAR = {
+  bookr: ['bookb', { b: '#e04f3f', B: '#9c2a22' }], bookg: ['bookb', { b: '#6abe30', B: '#2f7a2a' }], booky: ['bookb', { b: '#ffd23f', B: '#c9952a' }],
+  pinkflower: ['tulip', { m: '#ffb3cf' }], potiong: ['potion', { r: '#6abe30' }],
+  doty: ['dotb', { b: '#ffd23f' }], doto: ['dotb', { b: '#f08a24' }], dotr: ['dotb', { b: '#e04f3f' }], medal1: ['medal', {}], medal2: ['medal', { y: '#d8dde6', Y: '#8a96a3' }], medal3: ['medal', { y: '#e09a5a', Y: '#9a5a2a' }], dotp: ['dotb', { b: '#9b6ad8' }], dotg: ['dotb', { b: '#6abe30' }], dropr: ['drop', { b: '#e04f3f' }], teacher: ['person', { b: '#ff7aa8', B: '#c43e6e', N: '#3a2418' }], kid: ['person', { b: '#6abe30', B: '#2f7a2a' }]
+};
+// emoji → 圖（emoji 不含 FE0F）
+const PXMAP = {
+  '\uE100': 'sling', '\uE101': 'xq', '\uE102': 'ac', '\uE103': 'jq', '\uE104': 'snake', '\uE105': 'bubm', '👟': 'shoe', '🥾': 'shoe', '🏐': 'vball', '🧱': 'brick', '🐉': 'dragon', '🐲': 'dragon', '🐇': 'rabbit', '↩': 'back', '🔙': 'back',
+  '🏁': 'flag', '⭐': 'star', '🌟': 'star', '★': 'star', '🎯': 'target', '🎨': 'palette', '✨': 'sparkle', '💫': 'sparkle', '⌨': 'keyboard', '✅': 'check', '✔': 'check',
+  '🎉': 'party', '🔑': 'key', '🗝': 'key', '🎵': 'note', '🎶': 'note', '🌿': 'herb', '🍀': 'herb', '🎬': 'clapper', '📦': 'box', '🏅': 'medal', '🎖': 'medal',
+  '🖱': 'mouse', '🛡': 'shield', '🎁': 'gift', '🐱': 'cat', '😺': 'cat', '💡': 'bulb', '🏫': 'school', '☁': 'cloud', '📚': 'books', '🖼': 'picture', '📜': 'scroll',
+  '🗡': 'sword', '⚔': 'swords', '🔥': 'fire', '🔍': 'magnifier', '🔎': 'magnifier', '🧐': 'magnifier', '💬': 'speech', '🗣': 'speech', '🔠': 'abc', '🔤': 'abc', '🔡': 'abc',
+  '🍃': 'leaf', '📖': 'bookopen', '🌀': 'swirl', '🪙': 'coin', '⚒': 'hammer', '🔨': 'hammer', '🌾': 'wheat', '🧩': 'puzzle', '🗑': 'trash', '🎓': 'gradcap',
+  '⚙': 'gear', '📐': 'ruler', '🧽': 'sponge', '👾': 'invader', '👑': 'crown', '❤': 'heart', '💚': 'heart', '🪧': 'sign', '🏠': 'house', '🔮': 'orb', '🎞': 'film',
+  '📷': 'camera', '📸': 'camera', '🎥': 'camera', '🪨': 'rock', '🍎': 'apple', '🪣': 'bucket', '📄': 'page', '📝': 'page', '🧾': 'page', '📰': 'page', '🗞': 'page', '📑': 'page',
+  '📊': 'chart', '✂': 'scissors', '🧪': 'potion', '⚽': 'ball', '👀': 'eyes', '🔢': 'digits', '🌱': 'sprout', '✏': 'pencil', '✍': 'pencil', '🤖': 'robot', '🏟': 'arena',
+  '💾': 'floppy', '🖨': 'printer', '💎': 'gem', '🔒': 'lock', '🔐': 'lock', '📘': 'bookb', '📕': 'bookr', '📗': 'bookg', '📒': 'booky', '🔁': 'repeat', '🔄': 'repeat', '🔀': 'repeat',
+  '💥': 'boom', '🎒': 'bag', '🏰': 'castle', '🏆': 'trophy', '📤': 'export', '❌': 'cross', '🔊': 'speaker', '🔉': 'speaker', '📢': 'megaphone', '📣': 'megaphone',
+  '🌲': 'pine', '🐶': 'dog', '🐛': 'bug', '🪑': 'chair', '🌳': 'tree', '💧': 'drop', '⚡': 'bolt', '⚠': 'warning', '🧰': 'toolbox', '❄': 'snow', '🧭': 'compass',
+  '🧹': 'broom', '🧸': 'bear', '⏳': 'hourglass', '⌛': 'hourglass', '🍌': 'banana', '🎂': 'cake', '🚀': 'rocket', '🍇': 'grapes', '🎮': 'gamepad', '🕹': 'gamepad',
+  '🎲': 'die', '🕸': 'web', '🧦': 'sock', '🍄': 'mushroom', '🐟': 'fish', '🐠': 'fish', '🥚': 'egg', '🐦': 'bird', '🌻': 'sunflower', '🌼': 'daisy', '🌷': 'tulip',
+  '🌸': 'pinkflower', '🦴': 'bone', '🍓': 'strawberry', '🍊': 'orange', '🍉': 'melon', '🥕': 'carrot', '🐌': 'snail', '🎩': 'tophat', '🚗': 'car', '🏖': 'beach',
+  '📋': 'clipboard', '🗒': 'clipboard', '🎤': 'mic', '🎙': 'mic', '👕': 'shirt', '⛄': 'snowman', '🔧': 'wrench', '🔩': 'wrench', '📌': 'pin', '📍': 'pin',
+  '🎈': 'balloon', '🐞': 'ladybug', '🏹': 'bow', '🪄': 'wand', '🪃': 'boomerang', '💣': 'bomb', '🍱': 'bento', '🗺': 'map', '🥋': 'gi', '💪': 'muscle', '🖤': 'ink',
+  '☀': 'sun', '🌞': 'sun',
+  '🔵': 'dotb', '🟡': 'doty', '🟠': 'doto', '🔴': 'dotr', '🔹': 'dotb', '😊': 'smile', '🙂': 'smile', '😄': 'grin', '😃': 'grin', '🤔': 'think', '😡': 'angry', '😠': 'angry', '😈': 'devil', '😵': 'dizzy', '👩‍🏫': 'teacher', '🧑‍🏫': 'teacher', '🧒': 'kid', '🏃': 'kid', '🚶': 'kid', '🧍': 'kid', '🙋': 'handopen', '✋': 'handopen', '🖐': 'handopen', '👋': 'handopen', '👆': 'point', '👉': 'point', '✊': 'fist', '👊': 'fist', '👍': 'thumb', '☄️': 'meteor', '☄': 'meteor', '✌': 'peace', '🛞': 'tire', '🗂': 'folder', '📂': 'folder', '📁': 'folder', '🖌': 'brush', '⏹': 'stop', '🏜': 'desert', '🏔': 'mountain', '⛰': 'mountain', '💤': 'zzz', '🐳': 'whale', '🌫': 'fog', '🧠': 'brain', '📽': 'camera', '🐘': 'elephant', '⏰': 'alarm', '⏱': 'alarm', '✉': 'envelope', '💌': 'envelope', '⏩': 'ffwd', '⏭': 'ffwd', '🏭': 'factory', '💻': 'laptop', '🖥': 'laptop', '➕': 'plus', '➖': 'minus', '🌗': 'halfmoon', '🫧': 'bubbles', '🪴': 'potplant', '🏷': 'tag', '❗': 'excl', '🥤': 'cup', '🧺': 'basket', '🏙': 'city', '📏': 'rulers', '🦇': 'bat', '🐙': 'octopus', '🚫': 'noentry', '⛔': 'noentry', '🚨': 'siren', '🌊': 'wave', '🏀': 'bball', '🎹': 'piano', '📅': 'calendar', '⛅': 'partcloud', '⚓': 'anchor', '🍽': 'plate', '🧮': 'abacus', '📥': 'inbox',
+  '🧚': 'fairy', '🐾': 'paw', '🐰': 'rabbit', '🌵': 'cactus', '🥬': 'lettuce', '🥦': 'broccoli', '🌽': 'corn', '🍆': 'eggplant', '🧅': 'onion', '🍐': 'pear', '🍑': 'peach', '🌑': 'darkmoon', '🕳': 'hole', '♻': 'recycle', '💍': 'ring', '🏺': 'vase', '🥫': 'can', '🧴': 'bottle', '🥛': 'milk', '🏞': 'park', '✈': 'plane', '🌙': 'moon', '🐄': 'cow', '🚲': 'bike', '🦈': 'shark', '🦋': 'butterfly', '🧼': 'soap', '🍪': 'cookie', '🔌': 'plug', '🪵': 'log', '🌹': 'rose', '🚒': 'firetruck', '🫐': 'blueberry', '🧢': 'capb', '🐥': 'chick', '🐤': 'chick', '🧙': 'wizard', '👻': 'ghost', '🦖': 'dino', '🧟': 'zombie', '🔺': 'triangle', '🌈': 'rainbow', '🚂': 'train', '🍜': 'noodles', '🌰': 'chestnut', '🫲': 'handopen', '🫱': 'handopen', '📳': 'phone', '📱': 'phone', '🙈': 'eyes', '👁': 'eyes', '🆓': 'freesign', '🪀': 'yoyo', '🪁': 'kite', '🥄': 'spoon', '🍵': 'tea', '🥢': 'chopsticks', '🔬': 'microscope', '🐷': 'pig', '🐢': 'turtle', '👸': 'princess', '🐺': 'wolf', '🦆': 'duck', '🦕': 'sauropod', '🪐': 'planet', '🐜': 'ant', '🧲': 'magnet', '🌋': 'volcano', '🛏': 'bed', '🕯': 'candle', '🔗': 'link', '🎄': 'xmastree', '🥝': 'kiwi', '🍍': 'pineapple', '🥭': 'mango', '🍒': 'cherry', '🤪': 'dizzy', '🙏': 'pray', '🦸': 'hero', '🌌': 'galaxy', '🌍': 'earth', '🌏': 'earth', '🔲': 'square', '🅿': 'parking', '🐔': 'hen', '🧘': 'meditate', '🔱': 'trident', '⛓': 'chain', '✦': 'fourstar', '🖋': 'pen', '🪟': 'window', '🥇': 'medal1', '🥈': 'medal2', '🥉': 'medal3',
+  '👩': 'woman', '🧑': 'kid', '▶': 'play', '◀': 'playl', '⬆': 'arrowu', '⬇': 'arrowd', '➡': 'arrowr', '⬅': 'arrowl', '↕': 'arrowud', '↔': 'arrowlr', '↗': 'arrowne', '↘': 'arrowse', '↙': 'arrowsw', '↖': 'arrownw', '⏸': 'pause', '⏪': 'rewind', '⏮': 'rewind', '🛠': 'tools', '🤧': 'sneeze', '💨': 'dash', '🌪': 'tornado', '☄': 'comet', '🩸': 'dropr', '🦘': 'kangaroo', '🚪': 'door', '🗼': 'tower', '🏛': 'temple', '⛺': 'tent', '🔦': 'flashlight', '🍕': 'pizza', '🎭': 'masks', '🏓': 'pingpong', '🐧': 'penguin', '🌐': 'globe', '💳': 'card', '🦉': 'owl', '🟣': 'dotp', '🟢': 'dotg', '🏝': 'island', '☔': 'umbrella', '☂': 'umbrella', '📡': 'satellite', '🔇': 'mute', '🏚': 'shack', '🔓': 'unlock', '⛩': 'torii', '🧥': 'coat', '👢': 'shoe', '🏮': 'lantern', '💦': 'drops', '❓': 'question', '❔': 'question', '📺': 'tv', '💠': 'diamondb', '⬜': 'wsquare', '📴': 'phoneoff', '©': 'copyright', '〰': 'wavy'
+};
+const PXIMG = {};
+// 旋轉／翻轉產生的箭頭
+const PXROT = { arrowd: ['arrowu', 2], arrowr: ['arrowu', 1], arrowl: ['arrowu', 3], arrowlr: ['arrowud', 1], arrowse: ['arrowne', 1], arrowsw: ['arrowne', 2], arrownw: ['arrowne', 3], playl: ['play', 2] };
+function pxRot(rows, n) { let r = rows; const w = Math.max(...r.map(x => x.length)); r = r.map(x => x.padEnd(w, '.')); for (let i = 0; i < n; i++) { const h = r.length, W = r[0].length, o = []; for (let x = 0; x < W; x++) { let line = ''; for (let y = h - 1; y >= 0; y--) line += r[y][x]; o.push(line); } r = o; } return r; }
+function pxCanvas(name) {
+  if (PXIMG[name]) return PXIMG[name];
+  const v = PXVAR[name], rt = PXROT[name], rows = rt ? pxRot(PXDEF[rt[0]], rt[1]) : PXDEF[v ? v[0] : name], pal = v ? Object.assign({}, PXPAL, v[1]) : PXPAL;
+  if (!rows) return null;
+  const w = Math.max(...rows.map(r => r.length)), h = rows.length, S = Math.max(w, h);
+  // 置中放進正方形，再自動加深色外框
+  const src = mk(S, S, P => P.map(rows, pal, Math.floor((S - w) / 2), Math.floor((S - h) / 2)));
+  const c = outlined(src);
+  PXIMG[name] = { c, url: c.toDataURL() };
+  return PXIMG[name];
+}
+const pxKey = e => e.replace(/️/g, '');
+// 節慶村用的圖示
+Object.assign(PXDEF, {
+  pumpkin: ['....GG....', '.....G....', '.oooOoooo.', 'oooOoOoooo', 'oyyoOoyyoo', 'oooooooooo', 'ooyyyyyyoo', 'oooyoyoyoo', '.oooooooo.', '..oooooo..'],
+  xtree: ['....y.....', '....G.....', '...GGG....', '..GrGGG...', '...GGG....', '..GGGyG...', '.GGGGGGG..', 'GGrGGGGyG.', '....nn....', '....nn....'],
+  firework: ['....y.....', '.m..y..b..', '..m.y.b...', '...myb....', 'yyyy.yyyy.', '...byr....', '..b.y.r...', '.b..y..r..', '....y.....', '..........'],
+  bouquet: ['.m..r..m..', 'mmmrrrmmm.', '.mrrmrrm..', '..mmmmm...', '...gGg....', '...gGg....', '..BBBBB...', '..BbBbB...', '...BBB....', '....B.....'],
+  zongzi: ['....G.....', '...GgG....', '...GgG....', '..GggGG...', '..GgggG...', '.GggyggG..', '.GgyyygG..', 'GggggggGG.', 'GGGGGGGGG.', '..........'],
+  mooncake: ['..........', '..oooooo..', '.oYYYYYYo.', 'oYyyyyyyYo', 'oYyYyyYyYo', 'oYyyYYyyYo', 'oYyYyyYyYo', 'oYyyyyyyYo', '.oYYYYYYo.', '..oooooo..'],
+  letter: ['..........', 'wwwwwwwwww', 'wEwwwwwwEw', 'wwEwwwwEww', 'wwwEmmEwww', 'wwwmmmmwww', 'wwwwmmwwww', 'wwwwwwwwww', 'EEEEEEEEEE', '..........']
+});
+Object.assign(PXDEF, {
+  feather: ['.......ww.', '.....wwWw.', '....wwWww.', '...wwWwww.', '..wwWwww..', '..wWwwww..', '..Wwwww...', '.EWwww....', '.E........', 'E.........'],
+  bell: ['....kk....', '...PppP...', '..PpppPP..', '..PpwpPP..', '..PpwpPP..', '..PppPPP..', '.PpppPPPP.', 'PPPPPPPPPP', '....yy....', '..........'],
+  storm: ['..EEEE....', '.EeeeeEE..', 'EeeeeeeeE.', 'EEEEEEEEEE', '...yy.yy..', '..yy.yy...', '.yyyyyyy..', '...yy.yy..', '..yy.yy...', '..y..y....'],
+  jelly: ['..........', '...oooo...', '..obbbbo..', '..bccbbb..', '..bcbbbb..', '.bbbbbbbb.', '.bbbbbbbb.', '.BbbbbbbB.', 'WWWWWWWWWW', '.WWWWWWWW.'],
+  onigiri: ['....ww....', '...wwww...', '...wwww...', '..wwwwww..', '..wwwwww..', '.wwwwwwww.', '.wwkkkkww.', 'wwwkkkkwww', 'wwwkkkkwww', '.wwkkkkww.'],
+  clover: ['..gg.gg...', '.gGgggGg..', '.ggggggg..', '..gggGg...', '.ggGgggg..', '.gGgggGg..', '..gg.Ggg..', '.....G....', '......G...', '......G...']
+});
+Object.assign(PXDEF, {
+  paw: ['..nn..nn..', '..nn..nn..', 'nn.nnnn.nn', 'nn.nnnn.nn', '..nnnnnn..', '.nnnnnnnn.', '.nnnnnnnn.', '.nnnnnnnn.', '..nn..nn..', '..........'],
+  tower: ['P.PP..PP.P', 'PPPPPPPPPP', '.WWWWWWWW.', '.WWkkkkWW.', '.WWWWWWWW.', '.WkWWWWkW.', '.WWWWWWWW.', '.WWWnnWWW.', '.WWnnnnWW.', '.WWnnnnWW.'],
+  arrup: ['....gg....', '...gggg...', '..gggggg..', '.gggggggg.', 'gggggggggg', '...gggg...', '...gggg...', '...gggg...', '...gggg...', '...gggg...']
+});
+Object.assign(PXDEF, {
+  panda: ['kk......kk', 'kkWWWWWWkk', '.WWWWWWWW.', '.WkkWWkkW.', '.WkkWWkkW.', '.WWWWWWWW.', '.WWWkkWWW.', '..WWWWWW..', '.kkkkkkkk.', '.kk....kk.'],
+  disk: ['kkkkkkkkkk', 'kWWWWWWWWk', 'kWPPPPPPWk', 'kWPPPPPPWk', 'kWPPPPPPWk', 'kWWWWWWWWk', 'kWWWWWgWWk', 'kkkkkkkkkk', '..........', '..........'],
+  eject: ['....kk....', '...kkkk...', '..kkkkkk..', '.kkkkkkkk.', 'kkkkkkkkkk', '..........', 'kkkkkkkkkk', 'kkkkkkkkkk', '..........', '..........'],
+  wifi: ['..........', '.gggggggg.', 'gg......gg', '..gggggg..', '.gg....gg.', '....gg....', '...gggg...', '....gg....', '..........', '..........'],
+  zip: ['..nnnnnn..', '..nPPPPn..', '.nnnkknnn.', '.nPPWkPPn.', '.nPPkWPPn.', '.nPPWkPPn.', '.nPPkWPPn.', '.nPPWkPPn.', '.nPPkkPPn.', '.nnnnnnnn.'],
+  phones: ['...kkkk...', '..k....k..', '.k......k.', '.k......k.', 'kk......kk', 'PP......PP', 'PP......PP', 'PP......PP', 'kk......kk', '..........']
+});
+Object.assign(PXDEF, {
+  mailbox: ['..........', '.rrrrrr...', 'rrrrrrrrgg', 'rWWWWWWrgg', 'rWkkkkWr..', 'rWWWWWWr..', 'rWkkkWWr..', 'rrrrrrrr..', '...nn.....', '...nn.....'],
+  gift: ['.rr....rr.', '..rr..rr..', 'PPPPrrPPPP', 'PPPPrrPPPP', '.WWWrrWWW.', '.WWWrrWWW.', '.rrrrrrrr.', '.WWWrrWWW.', '.WWWrrWWW.', '.WWWrrWWW.']
+});
+if (!PXMAP['🎁']) PXMAP['🎁'] = 'gift'; if (!PXMAP['📬']) PXMAP['📬'] = 'mailbox'; if (!PXMAP['📮']) PXMAP['📮'] = 'mailbox'; if (!PXMAP['📒']) PXMAP['📒'] = PXMAP['📖'];
+Object.assign(PXMAP, { '🐼': 'panda', '💽': 'disk', '⏏': 'eject', '📶': 'wifi', '🗜': 'zip', '🎧': 'phones', '🔆': PXMAP['💡'], '🎪': PXMAP['🎈'] || PXMAP['🎉'], '📧': PXMAP['✉'] || PXMAP['💌'] || PXMAP['📩'], '🐾': 'paw', '🗼': 'tower', '💗': 'heart', '⬆': 'arrup', '🪶': 'feather', '🔔': 'bell', '🌩': 'storm', '🍮': 'jelly', '🍘': 'onigiri', '🍀': 'clover', '🏮': 'lantern', '🎃': 'pumpkin', '🎄': 'xtree', '🎆': 'firework', '🎇': 'firework', '💐': 'bouquet', '🍙': 'zongzi', '🥮': 'mooncake', '💌': 'letter', '✉': 'letter' });
+Object.assign(PXDEF, { redpack: ['rrrrrrrr', 'rRRRRRRr', 'rrRyyRrr', 'rrryyrrr', 'rrryyrrr', 'rrrrrrrr', 'rrrrrrrr', 'rrrrrrrr', 'rrrrrrrr'], cracker: ['......y.', '.....y..', '..rr.n..', '..rrnrr.', '.nrrnrr.', '.rrnnrr.', '.rrn....', '..yn....'], drum: ['n........n', '.n......n.', '..nwwwwn..', '.wwwwwwww.', 'rwwwwwwwwr', 'ryrryrryrr', 'rrrrrrrrrr', 'ryrryrryrr', '.rrrrrrrr.'] });
+Object.assign(PXMAP, { '🧧': 'redpack', '🧨': 'cracker', '🥁': 'drum' });
+// ---------- 課堂遊戲新增的圖示（同一套調色盤）----------
+Object.assign(PXDEF, {
+  flagr: ['nrrr......', 'nrrrrrr...', 'nrrrrrrrr.', 'nrRrrrrrr.', 'nrRRrrr...', 'nrr.......', 'n.........', 'n.........', 'n.........', 'n.........'],
+  lion: ['.OOOOOOOO.', 'OOOyyyyOOO', 'OOyyyyyyOO', 'OykyyyykyO', 'OyyyyyyyyO', 'OyywkkwyyO', 'OOywwwwyOO', 'OOOyRRyOOO', '.OOOOOOOO.', '...OOOO...'],
+  frog: ['.gg....gg.', 'gwwg..gwwg', 'gwkggggkwg', 'gggggggggg', 'gggggggggg', 'gRggggggRg', 'ggRRRRRRgg', '.gggggggg.', '..gGGGGg..', '.gg....gg.'],
+  tiger: ['.o......o.', 'ooo.kk.ooo', '.oookkooo.', 'ookooooook', 'kokooookoo', 'ooowkkwook', 'kowwkkwwoo', '.owwwwwwo.', '..oowwoo..', '...oooo...'],
+  unicorn: ['.......y..', '......yy..', '..mm.ywww.', '.mpwwwwww.', '.mpwwwkww.', 'mpwwwwwwww', 'mpwwwwwwmm', '.mpwwwww..', '..pwwww...', '..wwwww...'],
+  koala: ['.ee....ee.', 'emme..emme', 'emeeeeeeme', '.eeeeeeee.', '.ekeeeeke.', '.eeekkeee.', '.eeekkeee.', '..eekkee..', '...eeee...', '..........'],
+  knot: ['Yn........', '.nY.......', '..nY.nYn..', '...nYn.nY.', '..nYnY.Yn.', '.nY.nYnY..', '.Yn..nY...', '..nYnY.nY.', '........nY', '.........n'],
+  crossr: ['rr......rr', 'rrr....rrr', '.rrr..rrr.', '..rrrrrr..', '...rrrr...', '...rrrr...', '..rrrrrr..', '.rrr..rrr.', 'rrr....rrr', 'rr......rr'],
+  scope: ['.......YY.', '......YbbY', '....yYYbbY', '...yyyYYY.', '..Yyyyy...', '.YYyy.....', '.nYn......', '.n.n......', 'n..n......', 'n...n.....'],
+  newb: ['.oooooooo.', 'oooooooooo', 'owooowowwo', 'owwoowowoo', 'owowowowwo', 'owoowwowoo', 'owooowowwo', 'oooooooooo', '.oooooooo.', '..........'],
+  chartup: ['k......rrr', 'k.......rr', 'k.....rr.r', 'k....r....', 'k.r.r.....', 'k.rr......', 'kr........', 'k.........', 'kkkkkkkkkk', '..........'],
+  shake: ['..........', '..........', 'bb......rr', 'bbbs..Srrr', 'bbsssSSSrr', 'bbssssSSrr', '.bsssSSSr.', '...ssSS...', '..........', '..........'],
+  wheel: ['...rrrr...', '.yyrwwrbb.', '.yywwwwbb.', 'gwwwkkwwwp', 'gwwkyykwwp', 'gwwkyykwwp', 'gwwwkkwwwp', '.oowwwwcc.', '.oomwwmcc.', '...mmmm...'],
+  moneybag: ['...nnnn...', '....YY....', '...nnnn...', '..nnyynn..', '.nnyyyynn.', '.nnynnnnn.', 'nnnyyyynnn', 'nnnnnnynnn', 'nnnyyyynnn', '.nnnyynnn.'],
+  pick: ['..eeeeee..', '.eWWWWWWe.', 'eWe.nn.eWe', 'ee..nn..ee', 'e...nn...e', '....nn....', '....nn....', '....nn....', '....nn....', '....NN....'],
+  people: ['..ss...ss.', '..ss...ss.', '.bbbb.rrrr', '.bbbb.rrrr', '.bssb.rssr', '..ss...ss.', '..BB...RR.', '..BB...RR.', '..........', '..........'],
+  shoot: ['...c....yy', '..c....yyy', '.c...cyyyy', '....c.yyy.', '...c.c.y..', '..c.c.....', '.c.c......', '..c.......', '.c........', '..........'],
+  scared: ['..cccccc..', '.cccccccc.', 'ccwwccwwcc', 'ccwkccwkcc', 'cyyccccyyc', 'yyyykkyyyy', 'yyykRRkyyy', 'yyykRRkyyy', '.yyykkyyy.', '..yyyyyy..'],
+  skull: ['..wwwwww..', '.wwwwwwww.', 'wwwwwwwwww', 'wkkwwwwkkw', 'wkkkwwkkkw', 'wwkwkkwkww', '.wwwkkwww.', '..wwwwww..', '..wkwkww..', '..wWwWww..'],
+  fencer: ['.........W', '...nn...W.', '..nssn.W..', '..ssss.W..', '...rr.yW..', '..rrrrs...', '..rr.y....', '..rr......', '..NN.N....', '.NN...N...'],
+  elf: ['..GGGG....', '.GGGGGG...', '.GyyyyG...', 'ssyssys...', '.sksks....', '.sssss....', '..ggg.....', '.ggggg....', '.sgggs....', '..N.N.....'],
+  mirror: ['..YYYY....', '.YccccY...', 'YcwwcccY..', 'YcwccccY..', 'YcccccwY..', 'YccccwcY..', '.YccccY...', '..YYYY....', '...YY.....', '...YY.....'],
+  vampire: ['.kkkkkkkk.', 'kkkkkkkkkk', 'kkwwkkwwkk', 'kwwwwwwwwk', 'kwrrwwrrwk', '.wwwwwwww.', '.wwRRRRww.', '..wwwwww..', '..wkwwkw..', 'RRrrrrrrRR'],
+  tengu: ['..kkkkkk..', '.rrrrrrrr.', 'rkkrrrrkkr', 'rrwkrrkwrr', 'rrrrRRrrrr', 'rrrrRRRRRR', 'rrrrRRrrrr', 'rrwkkkkwrr', '.rrrrrrrr.', '..rrrrrr..'],
+  eagle: ['...wwww...', '..wwwwww..', '..wkwwww..', 'yywwwwww..', 'yyywwwNN..', '...wwNNNN.', '..NNNNNNN.', '.NNNNNNNNN', '..NNNNNN..', '...yy.yy..'],
+  oni: ['w........w', 'ww.oooo.ww', '.wrrrrrrw.', '.rrrrrrrr.', 'rkkrrrrkkr', 'rrykrrkyrr', 'rrrrrrrrrr', 'rrwkkkkwrr', '.rwrrrrwr.', '..rrrrrr..'],
+  arrowsh: ['WW........', 'WWn.......', '..nn......', '...nn.....', '....nn.e..', '.....nnee.', '......nee.', '.....eeee.', '....eeeeee', '..........'],
+  raincl: ['...WWWW...', '.WWWWWWWW.', 'WWWWWWWWWW', 'eeeeeeeeee', '..........', '.b..b..b..', 'b..b..b...', '..b..b..b.', '.b..b..b..', '..........'],
+  fountain: ['....cc....', '..c.cc.c..', '.c.cccc.c.', '.c..cc..c.', '....cc....', 'eeeccccee.', '.eebbbbee.', '...eeee...', '...eeee...', '..EEEEEE..'],
+  relieved: ['..yyyyyy..', '.yyyyyyyy.', 'yyyyyyyyyy', 'ykkyyyykky', 'yyykyykyyy', 'ymyyyyyymy', 'yykyyyykyy', 'yyykkkkyyy', '.yyyyyyyy.', '..yyyyyy..'],
+  worried: ['..yyyyyy..', '.yyyyyyyy.', 'yykyyyykyy', 'ykkyyyykky', 'yykyyyykyy', 'yyyyyyyyyc', 'yyykkkkycc', 'yykyyyykcc', '.yyyyyyyy.', '..yyyyyy..'],
+  smug: ['..yyyyyy..', '.yyyyyyyy.', 'yyyyyyyyyy', 'ykkkyykkky', 'yywkyywkyy', 'yyyyyyyyyy', 'yyyyyyykyy', 'yykkkkkyyy', '.yyyyyyyy.', '..yyyyyy..'],
+  plusg: ['...gggg...', '...gwwg...', '...gwwg...', 'ggggwwgggg', 'gwwwwwwwwg', 'gwwwwwwwwg', 'ggggwwgggg', '...gwwg...', '...gwwg...', '...gggg...'],
+  flagw: ['nwwwwwww..', 'nwwwwwwww.', 'nwwwwwwww.', 'nwwwwwwww.', 'nwwwwwww..', 'n.........', 'n.........', 'n.........', 'n.........', 'n.........'],
+  squareb: ['bbbbbbbbbb', 'bccccccccB', 'bcbbbbbbbB', 'bcbbbbbbbB', 'bcbbbbbbbB', 'bcbbbbbbbB', 'bcbbbbbbbB', 'bcbbbbbbbB', 'bbbbbbbbbB', 'BBBBBBBBBB'],
+  bee: ['..cc.cc...', '.ccccccc..', '..ccccc.k.', '.yykyykyy.', 'yyykyykywk', 'yyykyykyyk', 'kyykyykyyy', '.yykyykyy.', '..........', '..........'],
+  hedge: ['..N.N.N...', '.NnNnNnN..', 'NnNnNnNnN.', 'nNnNnNnNss', 'NnNnNnNsks', 'nNnNnNssss', 'NnNnNsssk.', '.nnnnsss..', '..s...s...', '..........'],
+  axe: ['..WWW.nn..', '.WWWWWnn..', 'WWWWWWnn..', 'eWWWWWnnW.', '.eWWWWnnW.', '..eee.nn..', '......nn..', '......nn..', '......nn..', '......NN..'],
+  amulet: ['..BBBBBB..', '.BBBBBBBB.', 'BBwwwwwwBB', 'BwwccccwwB', 'BwccBBccwB', 'BwccBBccwB', 'BwwccccwwB', 'BBwwwwwwBB', '.BBBBBBBB.', '..BBBBBB..'],
+  beads: ['..nn.nn...', '.n.....n..', 'n.......n.', 'n.......n.', 'n.......n.', '.n.....n..', '..n...n...', '...nnn....', '....y.....', '...yyy....'],
+  pouch: ['..n....n..', '..nn..nn..', '...yyyy...', '..nnnnnn..', '.nnSSSnnn.', 'nnSnnnnnnn', 'nnnnnnnnnn', 'nnnnnnnnnn', '.nnnnnnnn.', '..NNNNNN..'],
+  crossy: ['....yy....', '....yy....', '.yyyyyyyy.', '.yyyyyyyy.', '....yy....', '....yy....', '....yy....', '....yy....', '....yy....', '..........'],
+  bandage: ['.......ss.', '......ssss', '.....sSsss', '....swwss.', '...swwSs..', '..sSwws...', '.ssswws...', 'sssSss....', 'ssss......', '.ss.......'],
+  cart: ['kk........', '.kbbbbbbbb', '.kbcbcbcb.', '.kbcbcbcb.', '..kbbbbbb.', '..k.......', '..kkkkkkk.', '..........', '..kk..kk..', '..kk..kk..'],
+  broken: ['.rrr..rrr.', 'rwrr.rrrrr', 'rrrr..rrrr', 'rrrrr.rrrr', 'rrrr.rrrrr', '.rrr..rrr.', '..rrr.rr..', '...r.rr...', '....r.....', '..........'],
+  coffin: ['..nnnnnn..', '.nNNNNNNn.', 'nNNNyyNNNn', 'nNNyyyyNNn', 'nNNNyyNNNn', '.nNNyyNNn.', '.nNNyyNNn.', '..nNNNNn..', '..nNNNNn..', '..nnnnnn..'],
+  sunrise: ['....y.....', '.y..y..y..', '..y...y...', '....oo....', '..oooooo..', '.oooooooo.', 'yyyyyyyyyy', 'bbbbbbbbbb', 'BBcBBBcBBB', '..........'],
+  sleepf: ['..yyyyyy.p', '.yyyyyypp.', 'yyyyyyyyyp', 'ykkyyyykky', 'yyyyyyyyyy', 'yyyyyyyyyy', 'yyyykkyyyy', 'yyyykkyyyy', '.yyyyyyyy.', '..yyyyyy..'],
+  wilt: ['..........', '.....GG...', '....G..G..', '....G..rr.', '....G.rRr.', '....G.rr..', '.nn.G.....', '..nnG.....', '....G..r..', '....G.....'],
+  horn: ['........yy', '......yyYy', '....yyyYYy', 'yyyyyyyYYy', 'YYyyyyyYYy', '....yyyYYy', '......yyYy', '........yy', '..........', '..........'],
+  ufo: ['...cccc...', '..cwcccc..', '..cwccgg..', '.cccccggc.', 'WWWWWWWWWW', 'eWWWWWWWWe', '.yeeyeeye.', '...y..y...', '..y....y..', '.y......y.'],
+  glove: ['..rrrrr...', '.rrrrrrrr.', 'rrrrrrrrrr', 'rrwrrrrrrr', 'rrrrrrrRRr', '.rrrrrrRrr', '.rRRRRrrr.', '..rrrrrr..', '..wwwwww..', '..wwwwww..'],
+  gorilla: ['..kkkkkk..', '.kEEEEEEk.', 'kEeeeeeeEk', 'kekeeeekek', 'keeeeeeeek', '.keekkeek.', '.keeeeeek.', '..kewwek..', '...kkkk...', '..........'],
+  ice: ['.cccccccc.', 'cwwccccccc', 'cwcccccccb', 'cccccccccb', 'cccccccccb', 'ccccccwccb', 'cccccwwccb', 'cccccccccb', 'cccccccccb', '.bbbbbbbb.'],
+  donut: ['..mmmmmm..', '.mmymmbmm.', 'mmmmmmmmmm', 'mbmm..mmym', 'mmm....mmm', 'nmy....mmn', 'nnmm..mmnn', 'nnnnnnnnnn', '.nnnnnnnn.', '..nnnnnn..'],
+  trap: ['..........', '...yyy....', '.WWWWWWWW.', 'WnnnnnnnnW', 'W.nnyynn.W', 'W.nnyynn.W', 'WnnnnnnnnW', 'NNNNNNNNNN', '..........', '..........'],
+  pie: ['..wwwwww..', '.wwwwwwww.', 'wwwwrrwwww', 'wwwwrrwwww', 'wwwwwwwwww', 'nYnYnYnYnY', '.YYYYYYYY.', '.WWWWWWWW.', '..........', '..........'],
+  chute: ['..rrwwrr..', '.rrrwwrrr.', 'rrrwwwwrrr', 'rrrwwwwrrr', 'k..k..k..k', '.k.k..k.k.', '..k.kk.k..', '...ssss...', '...bbbb...', '...bbbb...'],
+  moai: ['..eeeeee..', '..eeeeeee.', '..EEEEEEe.', '..kkeekke.', '..eeeeeee.', '..eeEEeee.', '..eeEEeee.', '..eEEEEee.', '..eeeeeee.', '.eeeeeeee.'],
+  slot: ['.rrrrrrrr.', 'rryyyyyyrr', 'rwwwwwwwrk', 'rwrwrwrwrk', 'rwrwrwrwrr', 'rwwwwwwwr.', 'rrrrrrrrr.', 'rrkkkkkrr.', 'rryyyyyrr.', 'rrrrrrrrr.'],
+  horse: ['......n.n.', '.....NnnN.', '....Nnnnn.', '...Nnnnknn', '...Nnnnnnn', '..Nnnnn.NN', '..Nnnnn...', '.Nnnnnn...', '.nnnnnn...', '..........'],
+  kart: ['..........', '....www...', '...wssw...', '...rrrr...', 'r.rrrrrrr.', 'rrryyrrrrr', 'rrryyrrrrr', 'kkk....kkk', 'kWk....kWk', 'kkk....kkk'],
+  magnet: ['WWWW..WWWW', 'WWWW..WWWW', 'rrrr..rrrr', 'rrrr..rrrr', 'rrrr..rrrr', 'rrrrrrrrrr', '.rrrrrrrr.', '..RRRRRR..', '..........', '..........'],
+  shieldx: ['bbbbbbbbbb', 'bccccccccb', 'bcwwccwwcb', 'bccwwwwccb', 'bcccwwcccb', 'bccwwwwccb', '.bwwccwwb.', '..bccccb..', '...bccb...', '....bb....'],
+  swap: ['....rr....', '....rrrr..', 'rrrrrrrrr.', 'rrrrrrrrr.', '....rrrr..', '..bbrr....', '.bbbb.....', '.bbbbbbbbb', '.bbbbbbbbb', '..bbbb....']
+});
+Object.assign(PXDEF, {
+  comet2: ['r...r.....', '.r..or..r.', '..orooo...', 'r.oryyoor.', '..ooyyyyo.', '.r.oyynnyo', '...oynNnny', '.r.oynnNny', '....oynnyo', '.....ooo..'],
+  wave2: ['...wwww...', '.wwccccw..', 'wcc...ccw.', 'cc.....cw.', 'cb....w...', 'bbb.......', 'bbbb...ww.', 'bBbbbbwwcc', 'bbBBbbbbbb', 'BBBBBBBBBB']
+});
+Object.assign(PXMAP, { '☄': 'comet2', '🌊': 'wave2' });
+Object.assign(PXMAP, { '🚩': 'flagr', '🦁': 'lion', '🐸': 'frog', '🐯': 'tiger', '🦄': 'unicorn', '🐨': 'koala', '🪢': 'knot', '✕': 'crossr', '✗': 'crossr', '✘': 'crossr', '✖': 'crossr', '✓': 'check',
+  '🔭': 'scope', '🆕': 'newb', '📈': 'chartup', '🤝': 'shake', '🎡': 'wheel', '💰': 'moneybag', '⛏': 'pick', '👥': 'people', '🌠': 'shoot', '😨': 'scared', '😱': 'scared', '💀': 'skull', '☠': 'skull', '🤺': 'fencer', '🧑‍🦰': 'fencer', '🧝': 'elf', '🪞': 'mirror',
+  '🧛': 'vampire', '👺': 'tengu', '🦅': 'eagle', '👹': 'oni', '➹': 'arrowsh', '🌧': 'raincl', '⛲': 'fountain', '😌': 'relieved', '😮‍💨': 'relieved', '😟': 'worried', '😏': 'smug', '✚': 'plusg', '🏳': 'flagw', '🟦': 'squareb', '🐝': 'bee', '🦔': 'hedge', '🪓': 'axe',
+  '🧿': 'amulet', '❤‍🔥': 'fire', '📿': 'beads', '👝': 'pouch', '✝': 'crossy', '🩹': 'bandage', '🛒': 'cart', '💔': 'broken', '⚰': 'coffin', '🌅': 'sunrise', '😴': 'sleepf', '🥀': 'wilt', '📯': 'horn', '🎺': 'horn', '🛸': 'ufo', '🥊': 'glove', '🦍': 'gorilla', '🧊': 'ice', '🍩': 'donut',
+  '🪤': 'trap', '🥧': 'pie', '🪂': 'chute', '🗿': 'moai', '🎰': 'slot', '🐴': 'horse', '🏎': 'kart', '🧲': 'magnet', '🔃': 'swap', '🤼': 'people' });
+const PX_RE = new RegExp('(' + Object.keys(PXMAP).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\uFE0F?').join('|') + ')', 'gu');
+const PX_TEST = new RegExp(PX_RE.source, 'u');
+
+// ---------- 網頁文字 ----------
+(() => {
+  const st = document.createElement('style');
+  st.textContent = `.pxe{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:center/contain no-repeat;image-rendering:pixelated;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;overflow:hidden;white-space:nowrap;line-height:1.15em;text-align:center;font-style:normal}
+  span.pxe,.pxe{display:inline-block!important;position:static!important;inset:auto!important;background-color:transparent!important;border:0!important;padding:0!important;margin:0 .04em!important;box-shadow:none!important;min-width:0!important;animation:none!important;font-size:inherit!important;text-decoration:none!important}`;
+  document.head.appendChild(st);
+})();
+const PX_SKIP = 'input,textarea,select,option,script,style,[contenteditable],.wdoc,.pxe,.nopx';
+function pxText(node) {
+  const t = node.nodeValue; if (!t || !PX_TEST.test(t)) return;
+  const par = node.parentNode; if (!par || (par.closest && par.closest(PX_SKIP))) return;
+  const frag = document.createDocumentFragment(); let last = 0;
+  t.replace(PX_RE, (m, _g, off) => {
+    const ic = pxCanvas(PXMAP[pxKey(m)]); if (!ic) return m;
+    if (off > last) frag.appendChild(document.createTextNode(t.slice(last, off)));
+    const sp = document.createElement('span'); sp.className = 'pxe'; sp.textContent = m; sp.style.backgroundImage = `url(${ic.url})`;
+    frag.appendChild(sp); last = off + m.length; return m;
+  });
+  if (!last) return;
+  if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+  par.replaceChild(frag, node);
+}
+function pxScan(root) {
+  if (!root) return;
+  if (root.nodeType === 3) return pxText(root);
+  if (root.nodeType !== 1 || (root.closest && root.closest(PX_SKIP))) return;
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+  let n; while ((n = tw.nextNode())) if (PX_TEST.test(n.nodeValue)) list.push(n);
+  list.forEach(pxText);
+}
+const pxSet = (e, url) => { const i = new Image(); i.src = url; PXIMG['@' + e] = { c: i, url }; PXMAP[pxKey(e)] = '@' + e; };
+const pxUrl = e => { const ic = pxCanvas(PXMAP[pxKey(e)] || e); return ic ? ic.url : ''; };
+(() => { const F = { 'volume-high': '🔊', 'volume-xmark': '🔇', expand: '🖥', compress: '⏏', 'chevron-down': '⬇', eye: '👁', 'eye-slash': '🙈', key: '🔑', plug: '🔌', 'file-pdf': '📄' }, st = document.createElement('style');
+  st.textContent = '.fa-solid{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em;background:center/contain no-repeat;image-rendering:pixelated}' + Object.entries(F).map(([k, e]) => `.fa-${k}{background-image:url(${pxUrl(e)})}`).join(''); document.head.appendChild(st); })();
+const pxObs = new MutationObserver(ms => {
+  for (const m of ms) {
+    if (m.type === 'characterData') pxText(m.target);
+    else m.addedNodes.forEach(pxScan);
+  }
+});
+pxObs.observe(document.body, { childList: true, subtree: true, characterData: true });
+pxScan(document.body);
+
+// ---------- 畫布 ----------
+(() => {
+  const C2 = CanvasRenderingContext2D.prototype, fill0 = C2.fillText;
+  C2.fillText = function (text, x, y, maxW) {
+    text = String(text);
+    if (!PX_TEST.test(text)) return fill0.call(this, text, x, y, maxW);
+    const size = parseFloat((/(\d+(?:\.\d+)?)px/.exec(this.font) || [0, 16])[1]);
+    const parts = []; let last = 0;
+    text.replace(PX_RE, (m, _g, off) => { if (off > last) parts.push(text.slice(last, off)); parts.push({ e: m }); last = off + m.length; return m; });
+    if (last < text.length) parts.push(text.slice(last));
+    const isz = size * 1.1, wOf = p => typeof p === 'string' ? this.measureText(p).width : isz;
+    const total = parts.reduce((s, p) => s + wOf(p), 0);
+    const al = this.textAlign, bl = this.textBaseline;
+    let cx = al === 'center' ? x - total / 2 : (al === 'right' || al === 'end') ? x - total : x;
+    const top = bl === 'middle' ? y - isz / 2 : (bl === 'top' || bl === 'hanging') ? y : y - isz * .85;
+    this.save(); this.textAlign = 'left';
+    parts.forEach(p => {
+      if (typeof p === 'string') { fill0.call(this, p, cx, y); cx += this.measureText(p).width; return; }
+      const ic = pxCanvas(PXMAP[pxKey(p.e)]);
+      if (ic) { const sm = this.imageSmoothingEnabled; this.imageSmoothingEnabled = false; this.drawImage(ic.c, Math.round(cx), Math.round(top), isz, isz); this.imageSmoothingEnabled = sm; }
+      else fill0.call(this, p.e, cx, y);
+      cx += isz;
+    });
+    this.restore();
+  };
+})();
+Object.assign(window, { pxUrl });
+})();</script>
+<script>
+// =====================================================================
+//  邏輯遊戲區的像素圖：全部重畫，SVG 裡用 <image> 放大像素圖
+// =====================================================================
+(() => {
+  const PAL = { k: '#1a1020', w: '#ffffff', W: '#d8dde6', e: '#9aa6b2', E: '#5a6470', r: '#e04f3f', R: '#9c2a22', o: '#f08a24', O: '#b45a12', y: '#ffd23f', Y: '#c9952a', g: '#6abe30', G: '#2f7a2a', b: '#5aa7e0', B: '#2f5fa8', c: '#a8e4ff', p: '#9b6ad8', P: '#5b3f8a', m: '#ff7aa8', M: '#c43e6e', n: '#a0682e', N: '#6a4020', s: '#f5c99b', S: '#d9a273', h: '#fff3c4', x: '#c98a4e' };
+  const cvs = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  function outline(src) { const w = src.width + 2, h = src.height + 2, c = cvs(w, h), g = c.getContext('2d'); g.drawImage(src, 1, 1); const d = g.getImageData(0, 0, w, h), a = d.data, o = new Uint8ClampedArray(a); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (a[i + 3]) continue; if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const X = x + dx, Y = y + dy; return X >= 0 && Y >= 0 && X < w && Y < h && a[(Y * w + X) * 4 + 3]; })) { o[i] = 26; o[i + 1] = 16; o[i + 2] = 32; o[i + 3] = 255; } } g.putImageData(new ImageData(o, w, h), 0, 0); return c; }
+  const rowsC = (rows, pal = PAL) => { const w = Math.max(...rows.map(r => r.length)), c = cvs(w, rows.length), g = c.getContext('2d'); rows.forEach((r, y) => [...r].forEach((ch, x) => { if (pal[ch]) { g.fillStyle = pal[ch]; g.fillRect(x, y, 1, 1); } })); return c; };
+  const ART = {
+    chick: ['.....yyyyy......', '....yyyyyyy.....', '...yyyyyyyyy....', '...yyyykwyyy....', '...yyyykkyyyoo..', '...yyyyyymyyooo.', '....yyyyyyyyoo..', '..yyyyyyyyyy....', '.yyyyyyyyyyyy...', 'yyYYYyyyyyyyy...', 'yYYYYYyyyyyyy...', '.yYYYYyyyyyyy...', '..yyYyyyyyyy....', '...yyyyyyyy.....', '.....o..o.......', '....oo.oo.......'],
+    bear: ['.nn........nn...', 'nnnn......nnnn..', 'nxxnnnnnnnnxxn..', '.nnnnnnnnnnnn...', '.nnnnnnnnnnnn...', '.nnkwnnnnkwnn...', '.nnkknnnnkknn...', '.nnnnsssnnnnn...', '.nmnsskkssnmn...', '.nnnsskksssnn...', '..nnnsssssnn....', '..nnnnnnnnnn....', '.nnnsssssssnnn..', '.nnnsssssssnnn..', '..nnnnnnnnnnn...', '..NNN.....NNN...'],
+    jar: ['...OOOOOOOO...', '...oooooooo...', '....YYYYYY....', '..yyyyyyyyyy..', '.yywyyyyyyyyy.', '.yywyyyyyyyyy.', '.yhhhhhhhhhyy.', '.yhhYYhhYYhyy.', '.yhYYYYYYYhyy.', '.yhhYYhhYYhyy.', '.yhhhhhhhhhyy.', '.yyyyyyyyyyyY.', '..yyyyyyyyYY..', '...YYYYYYYY...'],
+    hole: ['....xxxxxx....', '..xxnnnnnnxx..', '.xnnNNNNNNnnx.', '.xnNNkkkkNNnx.', 'xnNNkkkkkkNNnx', 'xnNkkkkkkkkNnx', 'xnNkkkkkkkkNnx', 'xnNkkkkkkkkNnx', 'xnNNkkkkkkNNnx', '.xnNNkkkkNNnx.', '.xnnNNNNNNnnx.', '..xxnnnnnnxx..', '....xxxxxx....'],
+    bush: ['..gggg..ggggg...', '.ggGgggggggGgg..', 'gggggggGgggggggg', 'ggGggrggggggGggg', 'gggggggggGgggggg', '.ggggGgggggggGgg', 'gggggggggggrgggg', 'gGggggGggggggggG', 'ggggggggggGggggg', 'ggrggggGgggggggG', 'gggGgggggggGgggg', 'GgggggggggggggGG', 'GGgggGggggGggGGG', '.GGGgggGGgggGGG.', '..GGGGGGGGGGGG..', '................'],
+    house: ['.......rr.......', '......rrrr..EE..', '.....rrrrrr.EE..', '....rrrrrrrrEE..', '...rrrrrrrrrrE..', '..rrrRRRRRRrrr..', '.rrrrrrrrrrrrrr.', 'rrrRRRRRRRRRRrrr', '.RhhhhhhhhhhhhR.', '..hhccchhNNNNh..', '..hhcwchhNnnNh..', '..hhccchhNnyNh..', '..hhhhhhhNnnNh..', '..hhhhhhhNnnNh..', '..SSSSSSSNNNNS..'],
+    rock: ['.....WWWWW......', '...WWWeeeeWW....', '..WWeeeeeeeeW...', '.WWeeeeeeeeeeE..', '.WeeeWWeeeeeeE..', 'WeeeWeeeeeeeeEE.', 'WeeeeeeeeeEeeEE.', 'WeeeeeeeeEEeeeEE', 'eeeeEEeeeeeeeEEE', 'eeeEEeeeeeeeEEEE', '.EeeeeeeeeEEEEE.', '..EEEEEEEEEEEE..'],
+    corn: ['......yy......', '.....yyyy.....', '....yhyyYy....', '....yyYyyy....', '....yhyyYy....', '....yyYyyy....', 'g...yhyyYy...g', 'gg..yyYyyy..gg', 'ggg.yhyyYy.ggg', '.ggggyyyygggg.', '.gGgggyygggGg.', '..gGggggggGg..', '...gGGggGGg...', '.....gGGg.....'],
+    loco: ['..............EEE...', '.kkkkkkk......eee...', '.rrrrrrr.......E....', '.rccccrr......EEE...', '.rcwccrr..yy..EEE...', '.rccccrrrryyrrrrrr..', '.rrrrrrrrrrrrrrrrrr.', '.rrrrRRRRRRRRRRRRrry', '.rrrrrrrrrrrrrrrrrry', '.rrrrrrrrrrrrrrrrrr.', 'RRRRRRRRRRRRRRRRRRRR', '..EEEE...EEEE.EEEEr.', '.EeeeeE.EeeeeEeeeeE.', '.EeyyeE.EeyyeEeyyeE.', '.EeeeeE.EeeeeEeeeeE.', '..EEEE...EEEE.EEEE..'],
+    faucet: ['....rrrrrr....', '......rr......', '......RR......', '...eeeeeeee...', '..eWWWWWWWWeee', '.eWeeeeeeeeeee', '.eeeeeeeeeeeee', '.eeeeEEEEEEEEE', '.eeeE.........', '.eeeE.........', '.EEEE.........']
+  };
+  const URLS = {}, url = (k, f) => URLS[k] || (URLS[k] = f().toDataURL()), art = n => url(n, () => outline(rowsC(ART[n])));
+  const img = (u, x, y, w, h = w, extra = '') => `<image href="${u}" x="${x}" y="${y}" width="${w}" height="${h}" style="image-rendering:pixelated" preserveAspectRatio="xMidYMid meet" ${extra}/>`;
+  const px = e => pxUrl(e);
+  // 地板
+  const tile = (a, b, seed) => url('t' + a + b + seed, () => { const c = cvs(16, 16), g = c.getContext('2d'); g.fillStyle = a; g.fillRect(0, 0, 16, 16); let s = seed * 7919 + 13; const r = () => (s = s * 16807 % 2147483647) / 2147483647; g.fillStyle = b; for (let i = 0; i < 16; i++) { const x = r() * 15 | 0, y = r() * 15 | 0; g.fillRect(x, y, 1, r() > .5 ? 2 : 1); } return c; });
+  // 怪獸：顏色、眼睛、角、帽子、牙齒、斑點、身形都看得出來
+  const MC = ['#ff6b6b', '#4d96ff', '#6bcb77', '#ffd93d', '#b980f0'], MD = ['#c94848', '#2f6fd0', '#3e9b4b', '#d8a91a', '#8a55c9'];
+  const mon = m => url('m' + [m.c, m.eyes, +!!m.horns, +!!m.hat, +!!m.teeth, +!!m.spots, m.v].join(''), () => {
+    const c = cvs(26, 26), g = c.getContext('2d'), R = (x, y, w, h, k) => { g.fillStyle = k; g.fillRect(x, y, w, h); }, col = MC[m.c], d = MD[m.c], ell = (cx, cy, rx, ry, k) => { g.fillStyle = k; for (let y = Math.floor(cy - ry); y <= cy + ry; y++) { const t = (y + .5 - cy) / ry; if (Math.abs(t) > 1) continue; const w = Math.sqrt(1 - t * t) * rx; g.fillRect(Math.round(cx - w), y, Math.round(w * 2), 1); } };
+    R(6, 23, 5, 2, d); R(15, 23, 5, 2, d); let top;
+    if (m.v === 1) { R(6, 8, 14, 16, col); R(7, 7, 12, 1, col); R(5, 11, 1, 11, col); R(20, 11, 1, 11, col); R(6, 22, 14, 2, d); top = 7; } else if (m.v === 2) { ell(13, 17, 11, 7, col); ell(13, 21.5, 8, 2.5, d); top = 10; } else { ell(13, 15.5, 9.5, 8.5, col); ell(13, 21.8, 6.5, 2.2, d); top = 7; }
+    R(8, top + 2, 3, 1, '#ffffff66'); if (m.spots) { [[7, 18], [18, 16], [16, 20], [8, 21]].forEach(([x, y]) => R(x, y, 2, 2, d)); }
+    if (m.horns) { [[6, 1], [18, -1]].forEach(([x, s]) => { const f = s > 0 ? 0 : 1; R(x + (f ? 0 : 0), top - 1, 3, 3, '#fff3c4'); R(x + (f ? 1 : 0), top - 3, 2, 2, '#fff3c4'); R(x + (f ? 2 : -0), top - 5, 1, 2, '#fff3c4'); }); }
+    if (m.hat) { R(9, top, 8, 2, '#ff7aa8'); R(10, top - 2, 6, 2, '#ff9fc0'); R(11, top - 4, 4, 2, '#ff7aa8'); R(12, top - 6, 2, 2, '#ffd23f'); }
+    const ey = m.v === 2 ? 14 : 12, E = m.eyes === 1 ? [[11, 4]] : m.eyes === 2 ? [[8, 3], [15, 3]] : [[6, 3], [11.5, 3], [17, 3]]; E.forEach(([x, z]) => { x = Math.floor(x); R(x, ey, z, z, '#fff'); R(x + z - 2, ey + z - 2, m.eyes === 1 ? 2 : 1, m.eyes === 1 ? 2 : 2, '#1a1020'); });
+    const my = ey + (m.eyes === 1 ? 5 : 4); if (m.teeth) { R(9, my, 8, 3, '#1a1020'); R(10, my, 2, 1, '#fff'); R(14, my, 2, 1, '#fff'); R(11, my + 2, 1, 1, '#fff'); R(14, my + 2, 1, 1, '#fff'); } else { R(10, my + 1, 6, 1, '#1a1020'); R(9, my, 1, 1, '#1a1020'); R(16, my, 1, 1, '#1a1020'); }
+    return outline(c);
+  });
+  // 規律小火車的六種形狀
+  const SH = [['....xxxxxx....', '..xxxxxxxxxx..', '.xxhhxxxxxxxx.', '.xhhxxxxxxxxx.', 'xxhxxxxxxxxxxx', 'xxxxxxxxxxxxxx', 'xxxxxxxxxxxxxx', 'xxxxxxxxxxxxxx', 'xxxxxxxxxxxxdx', 'xxxxxxxxxxxddx', '.xxxxxxxxxxdx.', '.xxxxxxxxddxx.', '..xxxxddddxx..', '....xxxxxx....'], Array.from({ length: 13 }, (_, y) => y === 0 ? 'xhhhhhhhhhhhx' : y === 12 ? 'xdddddddddddd' : 'xhxxxxxxxxxxd'), ['......xx......', '......xx......', '.....xhxx.....', '.....xhxx.....', '....xhxxxx....', '....xhxxxx....', '...xhxxxxxx...', '...xhxxxxxx...', '..xhxxxxxxxx..', '..xhxxxxxxxx..', '.xhxxxxxxxxxx.', '.xhxxxxxxxxxd.', 'xxxxxxxxxxxxdd', 'xddddddddddddd'], ['......xx......', '......xx......', '.....xxxx.....', '.....xhxx.....', 'xxxxxxhxxxxxxx', '.xxhhhhxxxxxx.', '..xxxxxxxxxx..', '...xxxxxxxx...', '...xxxxxxxx...', '..xxxxxxxxxx..', '..xxxxddxxxx..', '.xxxdd..ddxxx.', '.xxd......dxx.', '..............'], ['..xxxx..xxxx..', '.xhhxxxxxxxxx.', 'xhhxxxxxxxxxxx', 'xhxxxxxxxxxxxx', 'xxxxxxxxxxxxxx', 'xxxxxxxxxxxxxd', '.xxxxxxxxxxxd.', '..xxxxxxxxxd..', '...xxxxxxxd...', '....xxxxxd....', '.....xxxd.....', '......xd......', '..............'], ['......xx......', '.....xhxx.....', '....xhxxxx....', '...xhxxxxxx...', '..xhxxxxxxxx..', '.xxxxxxxxxxxx.', 'xxxxxhxxxxxxxx', '....xhxxxd....', '....xhxxxd....', '....xhxxxd....', '....xhxxxd....', '....xhxxxd....', '....xddddd....']];
+  const shape = (s, col) => url('s' + s + col, () => { const i = MC.indexOf(col); return outline(rowsC(SH[s], { x: col, h: '#ffffffb0', d: i < 0 ? '#0004' : MD[i] })); });
+  // 高光蓋在底色上
+  const fruitN = ['🍓', '🍎', '🍌', '🍉', '🍇', '🍍'], petal = ['🌷', '🌻', '🌸'];
+  window.LA = {
+    img, art, px, mon, tile, shape, box: (n, S = 100, p = 4) => img(art(n), p, p, S - p * 2),
+    star: (on, cls) => `<svg class="star ${cls}" viewBox="0 0 24 24" ${on ? '' : 'style="filter:grayscale(1) brightness(1.35) opacity(.45)"'}>${img(px('⭐'), 0, 0, 24)}</svg>`,
+    monster: (m, size, extra) => `<svg viewBox="0 0 100 100" width="${size}" height="${size}" ${extra}>${img(mon(m), 0, 0, 100)}</svg>`,
+    arrow: d => `<svg viewBox="0 0 40 40"><g transform="rotate(${d * 90} 20 20)">${img(url('aw', () => outline(rowsC(SH[5], { x: '#fff8e6', h: '#ffffff', d: '#dcc193' }))), 1, 1, 38)}</g></svg>`,
+    fruit: k => img(px(fruitN[k]), -3, -1, 46, 46), flower: (i, wet) => wet ? `<g class="bloom">${img(px(petal[i % 3]), 20, 2, 60)}</g>` : `<g opacity=".95">${img(px('🌱'), 28, 18, 44)}</g>`,
+    grass: i => tile(i % 2 ? '#62b33c' : '#6fc048', i % 2 ? '#4f9a30' : '#5aa838', i % 5), soil: i => tile(i % 2 ? '#c98a4e' : '#d1965a', i % 2 ? '#b0743c' : '#b97e46', i % 5)
+  };
+})();
+
+document.body.style.setProperty("background-image", "url(data:image/png;base64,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)", "important");
+</script>
 <script>
 'use strict';
 const E = window.Engine;
@@ -555,30 +1244,14 @@ const SFX = {
 };
 
 /* ================= 圖：星星、怪獸 ================= */
-const STAR = (on, cls = '') => `<svg class="star ${cls}" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="${on ? '#ffd25a' : '#e6dcc6'}" stroke="#2b3a55" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const STAR = (on, cls = '') => LA.star(on, cls);
 const MC = ['#ff6b6b', '#4d96ff', '#6bcb77', '#ffd93d', '#b980f0'], MD = ['#c94848', '#2f6fd0', '#3e9b4b', '#d8a91a', '#8a55c9'];
-function monsterSVG(m, size = 100, extra = '') {
-  const c = MC[m.c], d = MD[m.c], k = '#2b3a55';
-  let body;
-  if (m.v === 1) body = `<rect x="20" y="26" width="60" height="64" rx="28" fill="${c}" stroke="${k}" stroke-width="3"/>`;
-  else if (m.v === 2) body = `<ellipse cx="50" cy="62" rx="40" ry="28" fill="${c}" stroke="${k}" stroke-width="3"/>`;
-  else body = `<ellipse cx="50" cy="58" rx="34" ry="32" fill="${c}" stroke="${k}" stroke-width="3"/>`;
-  const top = m.v === 2 ? 36 : m.v === 1 ? 28 : 28;
-  const horns = m.horns ? `<path d="M30 ${top + 8}L24 ${top - 12}L40 ${top + 2}Z M70 ${top + 8}L76 ${top - 12}L60 ${top + 2}Z" fill="#fff3c4" stroke="${k}" stroke-width="3" stroke-linejoin="round"/>` : '';
-  const hat = m.hat ? `<path d="M50 ${top - 22}L38 ${top + 2}L62 ${top + 2}Z" fill="#ff9fb0" stroke="${k}" stroke-width="3" stroke-linejoin="round"/><path d="M44 ${top - 8}L56 ${top - 8}" stroke="#fff" stroke-width="3"/><circle cx="50" cy="${top - 23}" r="4" fill="#ffd25a" stroke="${k}" stroke-width="2"/>` : '';
-  const spots = m.spots ? `<circle cx="31" cy="72" r="6" fill="${d}" opacity=".55"/><circle cx="69" cy="66" r="5" fill="${d}" opacity=".55"/><circle cx="58" cy="82" r="4" fill="${d}" opacity=".55"/>` : '';
-  const ey = m.v === 2 ? 56 : 50, ex = m.eyes === 1 ? [50] : m.eyes === 2 ? [38, 62] : [32, 50, 68], er = m.eyes === 1 ? 11 : m.eyes === 2 ? 9 : 7.5;
-  const eyes = `<g class="eyes" style="animation-delay:-${(m.c * 1.7 + m.eyes * .9 + m.v * 1.3) % 5}s">` + ex.map(x => `<circle cx="${x}" cy="${ey}" r="${er}" fill="#fff" stroke="${k}" stroke-width="2.5"/><circle cx="${x + 1.5}" cy="${ey + 1}" r="${er * .45}" fill="${k}"/>`).join('') + '</g>';
-  const my = m.v === 2 ? 74 : 72;
-  const mouth = m.teeth ? `<path d="M37 ${my - 3}Q50 ${my + 13} 63 ${my - 3}Z" fill="${k}"/><path d="M42 ${my - 2}l3 6 3-6M52 ${my - 2}l3 6 3-6" fill="#fff"/>` : `<path d="M39 ${my - 2}Q50 ${my + 8} 61 ${my - 2}" fill="none" stroke="${k}" stroke-width="3" stroke-linecap="round"/>`;
-  const feet = `<ellipse cx="36" cy="90" rx="9" ry="5" fill="${d}" stroke="${k}" stroke-width="2.5"/><ellipse cx="64" cy="90" rx="9" ry="5" fill="${d}" stroke="${k}" stroke-width="2.5"/>`;
-  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" ${extra}>${feet}${horns}${body}${spots}${hat}${eyes}${mouth}</svg>`;
-}
-const LOGO = `<svg viewBox="0 0 48 48" width="44" height="44"><rect x="3" y="3" width="42" height="42" rx="11" fill="#ffd25a" stroke="#2b3a55" stroke-width="3"/><circle cx="17" cy="20" r="5" fill="#fff" stroke="#2b3a55" stroke-width="2.5"/><circle cx="31" cy="20" r="5" fill="#fff" stroke="#2b3a55" stroke-width="2.5"/><circle cx="18" cy="21" r="2" fill="#2b3a55"/><circle cx="32" cy="21" r="2" fill="#2b3a55"/><path d="M16 31q8 7 16 0" fill="none" stroke="#2b3a55" stroke-width="3" stroke-linecap="round"/></svg>`;
+function monsterSVG(m, size = 100, extra = '') { return LA.monster(m, size, extra); }
+const LOGO = LA.monster({ c: 3, eyes: 2, horns: true, hat: false, teeth: true, spots: false, v: 0 }, 44, '');
 
 /* ================= 天空的雲 ================= */
 (() => {
-  const cloud = w => `<svg viewBox="0 0 120 60" width="${w}" height="${w / 2}"><path d="M20 50q-18 0-16-16q2-12 16-12q4-16 22-16q16 0 22 14q6-6 16-4q14 2 14 16q14 2 14 10q0 8-12 8z" fill="#fff"/></svg>`;
+  const cloud = w => `<img src="${LA.px('☁')}" width="${w * .7}" alt="">`;
   const sky = $('sky');
   [[160, 8, 70, -10], [110, 22, 95, -50], [200, 4, 120, -80], [90, 30, 60, -30]].forEach(([w, top, dur, delay]) => {
     const d = document.createElement('div'); d.className = 'cl'; d.innerHTML = cloud(w);
@@ -659,7 +1332,7 @@ function goLevels(g) {
   let h = '';
   for (let L = 1; L <= top; L++) {
     const s = pr.st[L] || 0;
-    const crown = L % 10 === 0 ? '<svg class="crown" viewBox="0 0 30 20"><path d="M3 18L5 5l6 6 4-9 4 9 6-6 2 13z" fill="#ffd25a" stroke="#2b3a55" stroke-width="2" stroke-linejoin="round"/></svg>' : '';
+    const crown = L % 10 === 0 ? '<svg class="crown" viewBox="0 0 30 20">' + LA.img(LA.px("👑"), 3, -4, 26) + '</svg>' : '';
     h += `<button class="lvb ${L === top ? 'new' : ''} ${L % 10 === 0 ? 'ten' : ''}" data-l="${L}">${crown}${L}<span class="s">${[1, 2, 3].map(i => STAR(i <= s)).join('')}</span></button>`;
   }
   for (let L = top + 1; L <= top + 3; L++) h += `<button class="lvb lock" disabled>${L}<span class="s"></span></button>`;
@@ -678,7 +1351,7 @@ function goBook() {
   let h = '';
   for (let i = 0; i < Math.max(n + 6, 12); i++) {
     if (i < n) { const f = E.friend(i); h += `<div class="bcell">${monsterSVG(f, 104)}<div>${f.name}</div></div>`; }
-    else h += `<div class="bcell lock"><svg viewBox="0 0 100 100" width="104" height="104"><ellipse cx="50" cy="58" rx="34" ry="32" fill="#e3d6bd"/><text x="50" y="70" font-size="40" text-anchor="middle" fill="#b0a080" font-weight="900">?</text></svg><div>還沒遇到</div></div>`;
+    else h += `<div class="bcell lock"><svg viewBox="0 0 100 100" width="104" height="104">${LA.img(LA.px("🥚"), 14, 14, 72)}</svg><div>還沒遇到</div></div>`;
   }
   $('bkGrid').innerHTML = h; show('book');
 }
@@ -806,7 +1479,7 @@ $('dnLevels').onclick = () => { $('done').classList.remove('on'); if (PLAY && PL
 `;
   document.head.appendChild(st);
 })();
-const ARROW = d => `<svg viewBox="0 0 40 40"><path d="M20 5L34 20H25.5V35H14.5V20H6Z" fill="#fff" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" transform="rotate(${d * 90} 20 20)"/></svg>`;
+const ARROW = d => LA.arrow(d);
 const fitBox = (vw, vh, maxW, maxH) => { const k = Math.min(maxW / vw, maxH / vh); return `width="${Math.floor(vw * k)}" height="${Math.floor(vh * k)}"`; };
 const boardMax = () => [Math.max(320, innerWidth - 470), Math.max(300, innerHeight - 150)];
 
@@ -815,23 +1488,23 @@ function fx(svgLayer, html, ms = 800) {
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   g.innerHTML = html; svgLayer.appendChild(g); setTimeout(() => g.remove(), ms);
 }
-const SPARK = (x, y, c = '#ffd25a') => [0, 60, 120, 180, 240, 300].map((a, i) => `<path class="spark" style="animation-delay:${i * 30}ms" transform="translate(${x + 30 * Math.cos(a * Math.PI / 180)} ${y + 30 * Math.sin(a * Math.PI / 180)})" d="M0 -9L2.5 -2.5 9 0 2.5 2.5 0 9 -2.5 2.5 -9 0 -2.5 -2.5Z" fill="${c}" stroke="#2b3a55" stroke-width="1.5"/>`).join('');
+const SPARK = (x, y, c = '#ffd25a') => [0, 60, 120, 180, 240, 300].map((a, i) => `<path class="spark" style="animation-delay:${i * 30}ms" transform="translate(${x + 30 * Math.cos(a * Math.PI / 180)} ${y + 30 * Math.sin(a * Math.PI / 180)})" d="M0 -9L2.5 -2.5 9 0 2.5 2.5 0 9 -2.5 2.5 -9 0 -2.5 -2.5Z" fill="${c}" stroke="#1a1020" stroke-width="1.5"/>`).join('');
 
 /* ---------- 畫圖零件 ---------- */
-const CHICK = `<ellipse cx="50" cy="88" rx="22" ry="5" fill="#0002"/><path d="M40 82v8M60 82v8" stroke="#f08a24" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="58" rx="27" ry="26" fill="#ffd93d" stroke="#2b3a55" stroke-width="3"/><path d="M28 58q-10 4-4 14q8 0 10-8" fill="#ffc21a" stroke="#2b3a55" stroke-width="2.5" stroke-linejoin="round"/><circle cx="58" cy="50" r="5" fill="#2b3a55"/><circle cx="59.5" cy="48.5" r="1.6" fill="#fff"/><path d="M70 56l12 4-12 5z" fill="#f08a24" stroke="#2b3a55" stroke-width="2.5" stroke-linejoin="round"/><path d="M46 33q4-10 10-2" fill="none" stroke="#2b3a55" stroke-width="3" stroke-linecap="round"/><circle cx="64" cy="62" r="4" fill="#ff9fb0" opacity=".7"/>`;
-const HOUSE = `<path d="M18 50L50 18L82 50" fill="#ff7a8a" stroke="#2b3a55" stroke-width="3.5" stroke-linejoin="round"/><rect x="26" y="48" width="48" height="38" fill="#fff3d6" stroke="#2b3a55" stroke-width="3.5"/><rect x="42" y="62" width="16" height="24" rx="3" fill="#b07a4a" stroke="#2b3a55" stroke-width="3"/>`;
-const ROCK = `<path d="M18 74q-6-22 12-34q10-14 26-8q20 2 24 22q6 18-10 24q-28 8-52-4z" fill="#a9b4c2" stroke="#2b3a55" stroke-width="3.5"/><path d="M36 46q8-6 16-2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
-const CORN = `<path d="M50 20q14 10 10 40q-4 22-10 26q-6-4-10-26q-4-30 10-40z" fill="#ffd93d" stroke="#2b3a55" stroke-width="3"/><path d="M44 36h12M43 48h14M44 60h12" stroke="#e0a800" stroke-width="2.5"/><path d="M50 86q-16-4-20-24q10 8 18 10M50 86q16-4 20-24q-10 8-18 10" fill="#6bcb77" stroke="#2b3a55" stroke-width="2.5" stroke-linejoin="round"/>`;
-const BEAR = `<ellipse cx="40" cy="74" rx="26" ry="5" fill="#0002"/><circle cx="20" cy="22" r="10" fill="#b07a4a" stroke="#2b3a55" stroke-width="3"/><circle cx="60" cy="22" r="10" fill="#b07a4a" stroke="#2b3a55" stroke-width="3"/><circle cx="20" cy="22" r="4" fill="#e8b98a"/><circle cx="60" cy="22" r="4" fill="#e8b98a"/><circle cx="40" cy="42" r="28" fill="#b07a4a" stroke="#2b3a55" stroke-width="3"/><ellipse cx="40" cy="52" rx="13" ry="10" fill="#f1d0a8" stroke="#2b3a55" stroke-width="2.5"/><ellipse cx="40" cy="47" rx="5" ry="3.5" fill="#2b3a55"/><circle cx="29" cy="36" r="3.6" fill="#2b3a55"/><circle cx="51" cy="36" r="3.6" fill="#2b3a55"/><path d="M36 56q4 4 8 0" fill="none" stroke="#2b3a55" stroke-width="2.5" stroke-linecap="round"/>`;
-const JAR = `<rect x="18" y="24" width="44" height="46" rx="14" fill="#ffb347" stroke="#2b3a55" stroke-width="3"/><rect x="22" y="12" width="36" height="14" rx="5" fill="#c97b2a" stroke="#2b3a55" stroke-width="3"/><rect x="26" y="36" width="28" height="20" rx="5" fill="#fff7dc" stroke="#2b3a55" stroke-width="2"/><path d="M30 46q5-6 10 0q5 6 10 0" fill="none" stroke="#e08a1a" stroke-width="3" stroke-linecap="round"/><path d="M22 28q4 8 8 0" fill="#ffd25a" stroke="#2b3a55" stroke-width="2"/>`;
-const HOLE = `<circle cx="40" cy="40" r="28" fill="#8a5a32" stroke="#2b3a55" stroke-width="3"/><circle cx="40" cy="42" r="17" fill="#3d2615"/><path d="M18 30q4-10 12-14" fill="none" stroke="#c99a6a" stroke-width="3" stroke-linecap="round"/>`;
-const BUSH = `<rect x="3" y="3" width="74" height="74" rx="20" fill="#5aa86a" stroke="#2b3a55" stroke-width="3"/><circle cx="26" cy="28" r="7" fill="#7cc98a"/><circle cx="52" cy="48" r="9" fill="#7cc98a"/><circle cx="30" cy="56" r="4" fill="#ff7a8a"/>`;
+const CHICK = LA.box('chick');
+const HOUSE = LA.box('house');
+const ROCK = LA.box('rock');
+const CORN = LA.box('corn');
+const BEAR = LA.box('bear', 80, 4);
+const JAR = LA.box('jar', 80, 8);
+const HOLE = LA.box('hole', 80, 6);
+const BUSH = LA.box('bush', 80, 0);
 
 /* ================= 1. 小雞回家 ================= */
 const GAME_CHICK = {
   name: '小雞回家', bg: 'linear-gradient(135deg,#fff3b0,#ffe08a)',
   desc: '排好箭頭指令，讓小雞自己走回家。想清楚再出發！',
-  art: `<svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="4" y="60" width="92" height="34" rx="12" fill="#b0de97" stroke="#2b3a55" stroke-width="3"/><g transform="translate(46 4) scale(.55)">${HOUSE}</g><g transform="translate(-2 20) scale(.7)">${CHICK}</g></svg>`,
+  art: `<svg viewBox="0 0 100 100" width="100%" height="100%">${LA.img(LA.px('🌽'), 4, 4, 34)}${LA.img(LA.art('house'), 44, 2, 54)}${LA.img(LA.art('chick'), 2, 42, 56)}</svg>`,
   mount(stage, L, api, level) {
     const n = L.n, S = 100, rock = new Set(L.rock);
     let cards = [], running = false, gone = false;
@@ -839,7 +1512,7 @@ const GAME_CHICK = {
     let cells = '';
     for (let i = 0; i < n * n; i++) {
       const x = (i % n) * S, y = Math.floor(i / n) * S;
-      cells += `<rect x="${x}" y="${y}" width="${S}" height="${S}" fill="${(i + Math.floor(i / n)) % 2 ? '#b0de97' : '#bfe8a8'}"/>`;
+      cells += `${LA.img(LA.grass(i % n + Math.floor(i / n)), x, y, S + .5)}`;
       if (rock.has(i)) cells += `<g transform="translate(${x} ${y})">${ROCK}</g>`;
       if (i === L.goal) cells += `<g transform="translate(${x} ${y})">${HOUSE}</g>`;
       if (L.corn.includes(i)) cells += `<g id="corn${i}" transform="translate(${x} ${y})">${CORN}</g>`;
@@ -892,7 +1565,7 @@ const GAME_CHICK = {
       if (res.fail) {
         draw(res.fail.card, res.fail.card); face(res.fail.d);
         const at = res.fail.at;
-        setTimeout(() => fx($('ckfx'), `<g transform="translate(${cx(at)} ${cy(at) - 40})"><g class="dizzy">${[0, 120, 240].map(a => `<path transform="rotate(${a}) translate(18 0)" d="M0 -6L1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8Z" fill="#ffd25a" stroke="#2b3a55" stroke-width="1.2"/>`).join('')}</g></g>`, 1100), 200);
+        setTimeout(() => fx($('ckfx'), `<g transform="translate(${cx(at)} ${cy(at) - 40})"><g class="dizzy">${[0, 120, 240].map(a => `<path transform="rotate(${a}) translate(18 0)" d="M0 -6L1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8Z" fill="#ffd25a" stroke="#1a1020" stroke-width="1.2"/>`).join('')}</g></g>`, 1100), 200);
         const dx = E.DC[res.fail.d] * 30, dy = E.DR[res.fail.d] * 30;
         $('ckb').animate([{ transform: 'translate(0,0)' }, { transform: `translate(${dx}px,${dy}px) rotate(20deg)` }, { transform: 'translate(0,0)' }], { duration: 420 });
         api.sfx.bad();
@@ -901,7 +1574,7 @@ const GAME_CHICK = {
       }
       if (res.home && res.allCorn) {
         draw(); api.sfx.good();
-        for (let i = 0; i < 4; i++) setTimeout(() => fx($('ckfx'), `<path class="heart" transform="translate(${cx(L.goal) - 24 + i * 16} ${cy(L.goal) - 30})" d="M0 4C-6-4-14 2-7 9L0 15 7 9C14 2 6-4 0 4Z" fill="#ff7a8a" stroke="#2b3a55" stroke-width="1.5"/>`, 1300), i * 150);
+        for (let i = 0; i < 4; i++) setTimeout(() => fx($('ckfx'), `<path class="heart" transform="translate(${cx(L.goal) - 24 + i * 16} ${cy(L.goal) - 30})" d="M0 4C-6-4-14 2-7 9L0 15 7 9C14 2 6-4 0 4Z" fill="#ff7a8a" stroke="#1a1020" stroke-width="1.5"/>`, 1300), i * 150);
         $('ckb').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25) translateY(-14px)' }, { transform: 'scale(1)' }], { duration: 500, iterations: 2 });
         const c = cards.length, stars = c <= L.min ? 3 : c <= L.min + 2 ? 2 : 1;
         api.win(stars, `用了 ${c} 張指令卡${c <= L.min ? '，就是最少的走法！' : `。最少可以只用 ${L.min} 張喔！`}`);
@@ -928,28 +1601,16 @@ const GAME_CHICK = {
 /* ================= 2. 水管接接看 ================= */
 const PETAL = ['#ff7a8a', '#ffd25a', '#b980f0'];
 function pipeTile(mask, wet, flower, fi) {
-  const col = wet ? '#4d96ff' : '#cdbb9a', ends = [[50, 0], [100, 50], [50, 100], [0, 50]];
-  let ink = '', fill = '';
-  for (let d = 0; d < 4; d++) if (mask & (1 << d)) {
-    const [x, y] = ends[d];
-    ink += `<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="#2b3a55" stroke-width="34"/>`;
-    fill += `<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="${col}" stroke-width="24"/>`;
-  }
-  let flow = '';
-  if (wet) for (let d = 0; d < 4; d++) if (mask & (1 << d)) { const [x, y] = ends[d]; flow += `<line class="flow" x1="50" y1="50" x2="${x}" y2="${y}" stroke="#bfe3ff" stroke-width="6" stroke-linecap="round"/>`; }
-  fill += flow;
-  const hub = `<circle cx="50" cy="50" r="17" fill="#2b3a55"/><circle cx="50" cy="50" r="12" fill="${col}"/>`;
-  if (!flower) return ink + fill + hub;
-  const p = PETAL[fi % 3];
-  const head = wet
-    ? `<g class="bloom">${[0, 72, 144, 216, 288].map(a => `<circle cx="${50 + 13 * Math.cos(a * Math.PI / 180)}" cy="${30 + 13 * Math.sin(a * Math.PI / 180)}" r="10" fill="${p}" stroke="#2b3a55" stroke-width="2.5"/>`).join('')}<circle cx="50" cy="30" r="8" fill="#ffd25a" stroke="#2b3a55" stroke-width="2.5"/></g>`
-    : `<g transform="rotate(35 50 60)"><circle cx="50" cy="32" r="11" fill="#c9c2b4" stroke="#2b3a55" stroke-width="2.5"/></g>`;
-  return ink + fill + `<path d="M50 70V42" stroke="#3e9b4b" stroke-width="5"/><path d="M32 62h36l-5 26H37z" fill="#c97b4a" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round"/>${head}`;
+  const a = wet ? ['#5aa7e0', '#a8e4ff', '#2f5fa8'] : ['#9aa6b2', '#d8dde6', '#5a6470'], R = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" shape-rendering="crispEdges"/>`; let ink = '', f = '', flow = '';
+  for (let d = 0; d < 4; d++) if (mask & (1 << d)) { const v = d % 2 === 0, o = d === 0 || d === 3 ? 0 : 50; ink += v ? R(32, o, 36, 50, '#1a1020') : R(o, 32, 50, 36, '#1a1020'); f += v ? R(38, o, 24, 50, a[0]) + R(38, o, 6, 50, a[1]) + R(56, o, 6, 50, a[2]) : R(o, 38, 50, 24, a[0]) + R(o, 38, 50, 6, a[1]) + R(o, 56, 50, 6, a[2]); const e = d === 0 ? 0 : d === 1 ? 90 : d === 2 ? 90 : 0; ink += v ? R(26, e, 48, 10, '#1a1020') : R(e, 26, 10, 48, '#1a1020'); f += v ? R(31, e + (e ? 4 : 0), 38, 6, a[0]) : R(e + (e ? 4 : 0), 31, 6, 38, a[0]); if (wet) { const [x, y] = [[50, 0], [100, 50], [50, 100], [0, 50]][d]; flow += `<line class="flow" x1="50" y1="50" x2="${x}" y2="${y}" stroke="#ffffff" stroke-width="6" shape-rendering="crispEdges"/>`; } }
+  const hub = R(29, 29, 42, 42, '#1a1020') + R(35, 35, 30, 30, a[0]) + R(35, 35, 30, 6, a[1]) + R(35, 59, 30, 6, a[2]);
+  if (!flower) return ink + f + flow + hub;
+  return ink + f + flow + R(28, 62, 44, 8, '#1a1020') + R(33, 64, 34, 30, '#1a1020') + R(32, 64, 36, 6, '#e09a5a') + R(38, 72, 24, 18, '#c9743a') + LA.flower(fi, wet);
 }
 const GAME_PIPE = {
   name: '水管接接看', bg: 'linear-gradient(135deg,#d9f0ff,#b5e0ff)',
   desc: '點水管讓它轉向，把水接到每一朵花，讓花開出來！',
-  art: `<svg viewBox="0 0 100 100" width="100%" height="100%"><g transform="translate(0 30) scale(.5)">${pipeTile(10, true)}</g><g transform="translate(50 30) scale(.5)">${pipeTile(8, true, true, 0)}</g><rect x="2" y="50" width="12" height="20" fill="#9aa6b2" stroke="#2b3a55" stroke-width="3"/></svg>`,
+  art: `<svg viewBox="0 0 100 100" width="100%" height="100%"><g transform="translate(0 30) scale(.5)">${pipeTile(10, true)}</g><g transform="translate(50 30) scale(.5)">${pipeTile(8, true, true, 0)}</g></svg>`,
   mount(stage, L, api) {
     const n = L.n, S = 100, tiles = L.tiles.slice(), flowers = new Set(L.flowers);
     let taps = 0, doneFlag = false;
@@ -960,12 +1621,12 @@ const GAME_PIPE = {
       <div class="side"><div class="tip" id="pTip">點一下水管，它會轉一個方向。把水從左邊的水龍頭，接到 <b>${L.flowers.length} 朵花</b>那裡，花就會開！</div>
         <button class="btn" id="pReset">重來</button></div>`;
     const wetNow = () => E.pipeWater(L, tiles);
-    const drawFaucet = w => { $('faucet').innerHTML = `<rect x="-6" y="${sy + 38}" width="10" height="24" fill="${w ? '#4d96ff' : '#cdbb9a'}" stroke="#2b3a55" stroke-width="3"/><rect x="-70" y="${sy + 28}" width="64" height="44" rx="10" fill="#9aa6b2" stroke="#2b3a55" stroke-width="3.5"/><rect x="-50" y="${sy + 12}" width="24" height="18" rx="4" fill="#ff7a8a" stroke="#2b3a55" stroke-width="3"/><path class="drip" d="M-44 ${sy + 76}q6 10 0 14q-6-4 0-14z" fill="#4d96ff" stroke="#2b3a55" stroke-width="2"/>`; };
+    const drawFaucet = w => { $('faucet').innerHTML = `${LA.img(LA.art('faucet'), -80, sy - 6, 84)}<path class="drip" d="M-68 ${sy + 78}h12v14h-12z" fill="#5aa7e0" stroke="#1a1020" stroke-width="3"/>`; };
     const draw = (spinAt = -1) => {
       const wet = wetNow(); let h = '';
       for (let p = 0; p < n * n; p++) {
         const x = (p % n) * S, y = Math.floor(p / n) * S, fl = flowers.has(p);
-        h += `<g transform="translate(${x} ${y})" class="${fl ? '' : 'pipe-t'}" data-p="${p}"><rect x="3" y="3" width="94" height="94" rx="14" fill="${fl ? '#e6f6dc' : '#fffaf0'}" stroke="#e3d2b0" stroke-width="3"/><g class="${p === spinAt ? 'spin' : ''}">${pipeTile(tiles[p], wet.has(p), fl, L.flowers.indexOf(p))}</g></g>`;
+        h += `<g transform="translate(${x} ${y})" class="${fl ? '' : 'pipe-t'}" data-p="${p}"><rect x="3" y="3" width="94" height="94" fill="${fl ? '#8fce62' : '#e8cfa0'}" stroke="#a0682e" stroke-width="4" shape-rendering="crispEdges"/><g class="${p === spinAt ? 'spin' : ''}">${pipeTile(tiles[p], wet.has(p), fl, L.flowers.indexOf(p))}</g></g>`;
       }
       $('ptiles').innerHTML = h; drawFaucet(true);
       api.hud(`轉了 ${taps} 次`);
@@ -997,7 +1658,7 @@ const GAME_PIPE = {
 const GAME_BEAR = {
   name: '小熊搬蜂蜜', bg: 'linear-gradient(135deg,#ffe2c2,#ffc98f)',
   desc: '小熊只能推、不能拉。把蜂蜜罐都推進樹洞，推到角落就卡住囉！',
-  art: `<svg viewBox="0 0 100 100" width="100%" height="100%"><g transform="translate(52 44) scale(.6)">${HOLE}</g><g transform="translate(30 30) scale(.62)">${JAR}</g><g transform="translate(-4 30) scale(.62)">${BEAR}</g></svg>`,
+  art: `<svg viewBox="0 0 100 100" width="100%" height="100%">${LA.img(LA.art('hole'), 58, 54, 40)}${LA.img(LA.art('jar'), 50, 6, 44)}${LA.img(LA.art('bear'), 0, 30, 62)}</svg>`,
   mount(stage, L, api) {
     const W = L.w + 2, H = L.h + 2, S = 80, wall = new Set(L.wall), goals = new Set(L.goals);
     let boxes = L.boxes.slice(), player = L.player, pushes = 0, moves = 0, hist = [], doneFlag = false, walking = false, gone = false;
@@ -1005,7 +1666,7 @@ const GAME_BEAR = {
     let bg = '';
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = y * W + x;
-      bg += wall.has(i) ? `<g transform="translate(${x * S} ${y * S})">${BUSH}</g>` : `<rect x="${x * S}" y="${y * S}" width="${S}" height="${S}" fill="${(x + y) % 2 ? '#f6e3bd' : '#f1dbb0'}"/>`;
+      bg += wall.has(i) ? `${LA.img(LA.grass(x + y), x * S, y * S, S + .5)}<g transform="translate(${x * S} ${y * S})">${BUSH}</g>` : `${LA.img(LA.soil(x + y), x * S, y * S, S + .5)}`;
       if (goals.has(i)) bg += `<g transform="translate(${x * S} ${y * S})">${HOLE}</g>`;
     }
     const tr = i => `transform:translate(${(i % W) * S}px,${Math.floor(i / W) * S}px)`;
@@ -1083,7 +1744,7 @@ const GAME_BEAR = {
 const GAME_WHO = {
   name: '猜猜我是誰', bg: 'linear-gradient(135deg,#eadcff,#d4bfff)',
   desc: '電腦偷偷選了一隻怪獸。問問題、蓋掉不是的，找出牠！',
-  art: `<svg viewBox="0 0 100 100" width="100%" height="100%"><g transform="translate(0 20) scale(.55)">${monsterSVG({ c: 1, eyes: 2, horns: true, hat: false, teeth: false, spots: true, v: 0 }).replace(/<\/?svg[^>]*>/g, '')}</g><g transform="translate(44 6) scale(.6)">${monsterSVG({ c: 4, eyes: 3, horns: false, hat: true, teeth: true, spots: false, v: 1 }).replace(/<\/?svg[^>]*>/g, '')}</g><text x="74" y="96" font-size="30" font-weight="900" fill="#2b3a55">?</text></svg>`,
+  art: `<svg viewBox="0 0 100 100" width="100%" height="100%">${LA.img(LA.mon({ c: 1, eyes: 2, horns: true, hat: false, teeth: false, spots: true, v: 0 }), 0, 34, 58)}${LA.img(LA.mon({ c: 4, eyes: 3, horns: false, hat: true, teeth: true, spots: false, v: 1 }), 42, 0, 58)}${LA.img(LA.px('❓'), 62, 62, 34)}</svg>`,
   mount(stage, L, api) {
     const ms = L.monsters, sec = ms[L.secret], N = ms.length;
     const cols = N <= 6 ? 3 : N <= 9 ? 3 : N <= 12 ? 4 : N <= 16 ? 4 : 5, rows = Math.ceil(N / cols);
@@ -1139,25 +1800,18 @@ const GAME_WHO = {
 
 
 /* ================= 5. 水果天平 ================= */
-const FRUIT = [
-  ['草莓', `<path d="M20 12q14 0 13 12-2 12-13 18Q9 36 7 24 6 12 20 12z" fill="#ff5a6a" stroke="#2b3a55" stroke-width="2.5"/><path d="M11 13q9-7 18 0-9 5-18 0z" fill="#6bcb77" stroke="#2b3a55" stroke-width="2.2"/><g fill="#ffe9a8"><circle cx="15" cy="22" r="1.4"/><circle cx="24" cy="21" r="1.4"/><circle cx="20" cy="29" r="1.4"/></g>`],
-  ['蘋果', `<path d="M20 14q14-7 15 8-1 16-10 17-3 0-5-2-2 2-5 2Q6 38 5 22 6 7 20 14z" fill="#e8453c" stroke="#2b3a55" stroke-width="2.5"/><path d="M20 14q0-6 4-8" stroke="#7a4e2d" stroke-width="3" fill="none"/><path d="M23 8q8-4 9 2-6 4-9-2z" fill="#6bcb77" stroke="#2b3a55" stroke-width="2"/>`],
-  ['香蕉', `<path d="M8 10q2 22 27 23 1 6-9 6Q6 38 4 12z" fill="#ffd93d" stroke="#2b3a55" stroke-width="2.5" stroke-linejoin="round"/>`],
-  ['西瓜', `<path d="M3 16h34q-2 21-17 21T3 16z" fill="#4caf50" stroke="#2b3a55" stroke-width="2.5"/><path d="M7 16h26q-2 16-13 16T7 16z" fill="#ff6b6b"/><g fill="#2b3a55"><circle cx="15" cy="21" r="1.6"/><circle cx="25" cy="21" r="1.6"/><circle cx="20" cy="27" r="1.6"/></g>`],
-  ['葡萄', `<g fill="#a06ae0" stroke="#2b3a55" stroke-width="2"><circle cx="12" cy="17" r="6"/><circle cx="20" cy="17" r="6"/><circle cx="28" cy="17" r="6"/><circle cx="16" cy="25" r="6"/><circle cx="24" cy="25" r="6"/><circle cx="20" cy="33" r="6"/></g><path d="M20 12V6" stroke="#7a4e2d" stroke-width="3"/>`],
-  ['鳳梨', `<ellipse cx="20" cy="26" rx="11" ry="13" fill="#ffb43a" stroke="#2b3a55" stroke-width="2.5"/><path d="M12 20l16 12M12 28l12 9M28 20L12 32" stroke="#c9801a" stroke-width="1.8"/><path d="M20 15L11 5l7 4 2-7 2 7 7-4z" fill="#6bcb77" stroke="#2b3a55" stroke-width="2" stroke-linejoin="round"/>`]
-];
+const FRUIT = ['草莓', '蘋果', '香蕉', '西瓜', '葡萄', '鳳梨'].map((n, k) => [n, LA.fruit(k)]);
 const UNIT = ['顆', '顆', '根', '顆', '串', '顆'];
 const fr = (k, s = 40) => `<svg viewBox="0 0 40 42" width="${s}" height="${s}" style="flex:none">${FRUIT[k][1]}</svg>`;
 const pileOf = L => L.flatMap(([k, n]) => Array(n).fill(k));
 function scaleSVG(l, r, tilt = 0, w = 380) {
-  const put = (a, cx, y) => { const per = a.length > 12 ? 7 : a.length > 6 ? 5 : 4, s = a.length > 12 ? 19 : a.length > 6 ? 24 : 32; return a.map((k, i) => { const row = Math.floor(i / per), cnt = Math.min(per, a.length - row * per), x = cx + ((i % per) - (cnt - 1) / 2) * s; return `<svg x="${x - s / 2}" y="${y - (row + 1) * s * .92}" width="${s}" height="${s}" viewBox="0 0 40 42">${FRUIT[k][1]}</svg>`; }).join(''); }, dy = tilt * 20;
-  const pan = (cx, d, a) => `<g style="transition:transform .5s cubic-bezier(.3,1.5,.5,1);transform:translateY(${d}px)">${put(a, cx, 112)}<path d="M${cx - 72} 112h144q-10 22-72 22t-72-22z" fill="#ffd25a" stroke="#2b3a55" stroke-width="3.5" stroke-linejoin="round"/><path d="M${cx} 134v16" stroke="#2b3a55" stroke-width="5"/></g>`;
-  return `<svg viewBox="0 0 380 190" width="${w}" style="max-width:100%;display:block"><path d="M190 186h-40l24-34h32l24 34z" fill="#b07a4a" stroke="#2b3a55" stroke-width="3.5" stroke-linejoin="round"/><g style="transition:transform .5s cubic-bezier(.3,1.5,.5,1);transform-origin:190px 152px;transform:rotate(${tilt * 7}deg)"><rect x="82" y="146" width="216" height="11" rx="5" fill="#cfe6ff" stroke="#2b3a55" stroke-width="3.5"/></g><circle cx="190" cy="152" r="8" fill="#ff7a8a" stroke="#2b3a55" stroke-width="3"/>${pan(90, -dy, l)}${pan(290, dy, r)}</svg>`;
+  const put = (a, cx, y) => { const per = a.length > 12 ? 7 : a.length > 6 ? 5 : 4, s = a.length > 12 ? 21 : a.length > 6 ? 29 : 37; return a.map((k, i) => { const row = Math.floor(i / per), cnt = Math.min(per, a.length - row * per), x = cx + ((i % per) - (cnt - 1) / 2) * s; return `<svg x="${x - s / 2}" y="${y - (row + 1) * s * .92}" width="${s}" height="${s}" viewBox="0 0 40 42">${FRUIT[k][1]}</svg>`; }).join(''); }, dy = tilt * 20;
+  const pan = (cx, d, a) => `<g style="transition:transform .5s cubic-bezier(.3,1.5,.5,1);transform:translateY(${d}px)">${put(a, cx, 112)}<path d="M${cx - 74} 110h148v10h-8v8h-12v8h-108v-8h-12v-8h-8z" fill="#e8b04a" stroke="#1a1020" stroke-width="5" shape-rendering="crispEdges"/><path d="M${cx - 70} 114h140v5h-140z" fill="#ffe3a3" shape-rendering="crispEdges"/><path d="M${cx} 134v16" stroke="#1a1020" stroke-width="5"/></g>`;
+  return `<svg viewBox="0 0 380 190" width="${w}" style="max-width:100%;display:block"><path d="M146 186v-10h12v-10h12v-12h40v12h12v10h12v10z" fill="#a0682e" stroke="#1a1020" stroke-width="5" shape-rendering="crispEdges"/><g style="transition:transform .5s cubic-bezier(.3,1.5,.5,1);transform-origin:190px 152px;transform:rotate(${tilt * 7}deg)"><rect x="82" y="145" width="216" height="12" fill="#d8dde6" stroke="#1a1020" stroke-width="5"/></g><rect x="181" y="143" width="18" height="18" fill="#e04f3f" stroke="#1a1020" stroke-width="5"/>${pan(90, -dy, l)}${pan(290, dy, r)}</svg>`;
 }
 const GAME_SCALE = {
   name: '水果天平', bg: 'linear-gradient(135deg,#ffe0e6,#ffc2cf)', desc: '看天平的線索，想一想水果有多重，換成幾顆草莓才會平衡？',
-  art: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 92H34l10-22h12l10 22z" fill="#b07a4a" stroke="#2b3a55" stroke-width="3"/><path d="M14 62h72" stroke="#2b3a55" stroke-width="7" stroke-linecap="round"/><svg x="8" y="22" width="34" height="38" viewBox="0 0 40 42">${FRUIT[1][1]}</svg><svg x="52" y="32" width="24" height="28" viewBox="0 0 40 42">${FRUIT[0][1]}</svg><svg x="70" y="32" width="24" height="28" viewBox="0 0 40 42">${FRUIT[0][1]}</svg></svg>`,
+  art: `<svg viewBox="0 0 100 100" width="100%" height="100%">${LA.img(LA.px('🍎'), 2, 4, 42)}${LA.img(LA.px('🍓'), 48, 6, 26)}${LA.img(LA.px('🍓'), 74, 6, 26)}<path d="M2 48h96v10h-42v20h14v14h-40v-14h14v-20h-42z" fill="#e8b04a" stroke="#1a1020" stroke-width="5" shape-rendering="crispEdges"/></svg>`,
   mount(stage, L, api, level) {
     let n = 0, tries = 0, done = false; const ask = pileOf(L.ask), name = L.ask.map(([k, c]) => `${c} ${UNIT[k]}${FRUIT[k][0]}`).join('加 ');
     stage.innerHTML = `<div class="board" style="width:min(760px,calc(100vw - 400px))"><div class="clues">${L.eq.map(e => `<div class="clue">${scaleSVG(pileOf(e.l), pileOf(e.r), 0, 230)}</div>`).join('')}</div><div class="askb"><b id="sqT">${name}，和幾顆草莓一樣重？</b><div id="sq"></div></div></div>
@@ -1176,14 +1830,14 @@ const GAME_SCALE = {
 };
 
 /* ================= 6. 規律小火車 ================= */
-const SHP = [c => `<circle cx="20" cy="20" r="14" fill="${c}" stroke="#2b3a55" stroke-width="3"/>`, c => `<rect x="7" y="7" width="26" height="26" rx="4" fill="${c}" stroke="#2b3a55" stroke-width="3"/>`, c => `<path d="M20 5L35 33H5z" fill="${c}" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round"/>`, c => `<path d="M20 4l5 10.5 11.500 1.500-8.500 8 2.200 11.500L20 30l-10.200 5.500L12 24l-8.500-8L15 14.500z" fill="${c}" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round"/>`, c => `<path d="M20 34C2 22 5 8 13 8c4 0 6 3 7 5 1-2 3-5 7-5 8 0 11 14-7 26z" fill="${c}" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round"/>`, c => `<path d="M20 4L34 20H26V36H14V20H6z" fill="${c}" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round"/>`];
+const SHP = [0, 1, 2, 3, 4, 5].map(s => c => LA.img(LA.shape(s, c), 2, 2, 36));
 const carIn = (x, s) => { const per = x.n <= 1 ? 1 : x.n <= 4 ? 2 : 3, rows = Math.ceil(x.n / per), z = 40; let h = ''; for (let i = 0; i < x.n; i++) { const row = Math.floor(i / per), cnt = Math.min(per, x.n - row * per); h += `<g transform="translate(${(per * z - cnt * z) / 2 + (i % per) * z} ${row * z})"><g transform="rotate(${x.a * 90} 20 20)">${SHP[x.s](MC[x.c])}</g></g>`; } const W = per * z, H = rows * z, k = Math.max(W, H); return `<svg viewBox="${(W - k) / 2} ${(H - k) / 2} ${k} ${k}" width="${s}" height="${s}">${h}</svg>`; };
 const GAME_TRAIN = {
   name: '規律小火車', bg: 'linear-gradient(135deg,#d8f5dc,#aee8b8)', desc: '看顏色、形狀、個數怎麼變，找出規律，補上不見的車廂！',
-  art: `<svg viewBox="0 0 100 100" width="100%" height="100%"><g stroke="#2b3a55" stroke-width="3"><rect x="4" y="38" width="26" height="30" rx="5" fill="#fff"/><rect x="36" y="38" width="26" height="30" rx="5" fill="#fff"/><path d="M68 68V30h12v14h14v24z" fill="#ff7a8a" stroke-linejoin="round"/><rect x="84" y="28" width="7" height="16" fill="#ffd25a"/><path d="M30 58h6M62 58h6"/>${[11, 23, 43, 55, 74, 88].map(x => `<circle cx="${x}" cy="72" r="6" fill="#8a93b0"/>`).join('')}</g><circle cx="17" cy="53" r="8" fill="#4d96ff" stroke="#2b3a55" stroke-width="2.500"/><text x="49" y="62" font-size="24" font-weight="900" text-anchor="middle" fill="#2b3a55">?</text></svg>`,
+  art: `<svg viewBox="0 0 100 100" width="100%" height="100%">${LA.img(LA.art('loco'), 22, 4, 76, 62)}${LA.img(LA.shape(0, '#4d96ff'), 0, 64, 32)}${LA.img(LA.shape(3, '#ffd93d'), 34, 64, 32)}${LA.img(LA.shape(4, '#ff6b6b'), 68, 64, 32)}</svg>`,
   mount(stage, L, api) {
     let q = 0, miss = 0, busy = false, gone = false;
-    const eng = `<svg viewBox="0 0 90 96" width="90" height="96" style="flex:none"><g stroke="#2b3a55" stroke-width="3.500" stroke-linejoin="round"><path d="M6 76V26h28v20h46v30z" fill="#ff7a8a"/><rect x="12" y="32" width="16" height="14" rx="3" fill="#cfe6ff"/><rect x="58" y="22" width="13" height="24" fill="#ffd25a"/><path d="M2 26h36" stroke-width="6" stroke-linecap="round"/><circle cx="22" cy="80" r="11" fill="#8a93b0"/><circle cx="62" cy="80" r="11" fill="#8a93b0"/></g></svg>`;
+    const eng = `<svg viewBox="0 0 124 100" width="124" height="100" style="flex:none;margin-bottom:-10px">${LA.img(LA.art('loco'), 0, 0, 124, 100)}</svg>`;
     const draw = () => {
       const R = L.rounds[q], s = Math.floor(Math.min(104, (innerWidth - 150) / (R.cars.length + 1.200) - 14));
       stage.innerHTML = `<div style="width:min(1180px,96vw);display:flex;flex-direction:column;gap:22px;align-items:center"><div class="tip" id="tTip" style="width:min(760px,90vw);text-align:center;min-height:62px;font-size:21px">不見的那一節車廂是哪一個？</div><div class="train" id="tTrain">${R.cars.map((c, i) => `<div class="tcar ${i === R.hole ? 'hole' : ''}" style="width:${s}px;height:${s + 14}px"><div class="in">${i === R.hole ? '?' : carIn(c, s - 26)}</div><i></i><i></i></div>`).join('')}${eng}</div><div class="topts" id="tO">${R.opts.map((o, i) => `<button data-i="${i}">${carIn(o, 92)}</button>`).join('')}</div></div>`;
@@ -1220,5 +1874,9 @@ renderPick(); show('pick');
 
 </script>
 <script>if (!/^https?:$/.test(location.protocol)) document.querySelectorAll('.nlhome').forEach(a => { a.style.display = 'none'; });</script>
+<script>
+// 視窗比較矮時，題目區和按鈕區自動縮小，不會被切到
+(() => { const f = () => document.querySelectorAll('.scr.on .stage > .side,.scr.on .stage > .board,.scr.on .stage > div:only-child:not(.loading)').forEach(s => { s.style.zoom = 1; const h = s.parentElement.clientHeight - 14, n = Math.max(s.offsetHeight, s.scrollHeight); if (n > h) s.style.zoom = Math.max(.55, h / n); }); let q = 0; const l = () => { if (!q) q = requestAnimationFrame(() => { q = 0; f(); }); }; addEventListener('resize', l); addEventListener('click', () => setTimeout(l, 40)); new MutationObserver(m => { if (m.some(x => x.type === 'childList' || (x.target.classList && x.target.classList.contains('scr')))) l(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); })();
+</script>
 </body>
 </html>

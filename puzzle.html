@@ -747,6 +747,17 @@ body[data-view=q] #aPages,body[data-view=a] #qPages{display:none}
   #confetti,#banner{display:none!important}
 }
 </style>
+<style>
+@media screen{:root{--ink:#2b1d14;--card:#fff8e6;--sun:#e8b04a;--pink:#e0675a}
+body{background:#1a1220 radial-gradient(circle at 50% 0,#5a3580,#2c1a45 45%,#1a1220 85%) fixed!important}
+.brand h1{color:#ffe3a3;text-shadow:3px 3px 0 #0d0912}.credit{color:#a8947a!important}
+.guide button,.panel,.guide,.tabs,.btn,.num,#qno,.f select,.f input,#board,.gsteps b,.tabs button{border-radius:0!important}
+.panel,.guide{background:#f4e4c1!important;border:4px solid var(--ink)!important;box-shadow:inset -4px -4px 0 #dcc193,inset 4px 4px 0 #fff8e6!important}.guide{padding:12px 24px 16px;margin:8px auto}.guide svg.big{height:74px}.guide h2{font-size:26px}
+.tabs{background:#f4e4c1;border-width:4px}.btn,.num,.tabs button.on{border-width:4px;box-shadow:inset -4px -4px 0 #00000030,inset 4px 4px 0 #ffffff80!important}.tabs button.on{border:0;box-shadow:inset 0 0 0 3px var(--ink)!important}.btn{background:#fff8e6}.num{background:#fff0c4}#qno{background:#f4e4c1;border-width:4px}.f select,.f input{border-width:4px;background:#fff8e6}
+.noteauto{color:#f4e4c1}.panel .noteauto{color:var(--ink)}
+#app{padding:10px 18px 12px}}
+@media screen and (min-width:901px){.boardwrap{--bs:clamp(480px,min(calc(100vh - var(--over)),calc(100vw - 440px)),820px)!important}.side>*:not(.btn):not(.num){border-radius:0!important}}
+</style>
 </head>
 <body data-type="sudoku" data-mode="screen" data-view="q" data-has="0">
 <!-- 圖示：全部用 SVG 自行繪製，不使用 emoji；顏色跟著文字走 -->
@@ -1576,5 +1587,612 @@ renderAll();
 })();
 </script>
 <script>if (!/^https?:$/.test(location.protocol)) document.querySelectorAll('.nlhome').forEach(a => { a.style.display = 'none'; });</script>
+<script>(() => {
+const OUTLINE = '#1a1020';
+function mkCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function mk(w, h, draw) {
+  const c = mkCanvas(w, h), g = c.getContext('2d');
+  const P = {
+    g,
+    px(x, y, col) { g.fillStyle = col; g.fillRect(x, y, 1, 1); },
+    rect(x, y, w, h, col) { g.fillStyle = col; g.fillRect(x, y, w, h); },
+    ell(cx, cy, rx, ry, col) {
+      g.fillStyle = col;
+      for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
+        const dx = (x + .5 - cx) / rx, dy = (y + .5 - cy) / ry; if (dx * dx + dy * dy <= 1) g.fillRect(x, y, 1, 1);
+      }
+    },
+    map(rows, pal, ox = 0, oy = 0) { rows.forEach((r, y) => [...r].forEach((ch, x) => { if (pal[ch]) { g.fillStyle = pal[ch]; g.fillRect(ox + x, oy + y, 1, 1); } })); }
+  };
+  draw(P);
+  return c;
+}
+// 自動加深色外框，像素風的關鍵
+function outlined(src, col = OUTLINE) {
+  const w = src.width + 2, h = src.height + 2, c = mkCanvas(w, h), g = c.getContext('2d');
+  g.drawImage(src, 1, 1);
+  const d = g.getImageData(0, 0, w, h), a = d.data, o = new Uint8ClampedArray(a);
+  const r = parseInt(col.slice(1, 3), 16), gg = parseInt(col.slice(3, 5), 16), b = parseInt(col.slice(5, 7), 16);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4;
+    if (a[i + 3] > 0) continue;
+    const n = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const X = x + dx, Y = y + dy; return X >= 0 && Y >= 0 && X < w && Y < h && a[(Y * w + X) * 4 + 3] > 0; });
+    if (n) { o[i] = r; o[i + 1] = gg; o[i + 2] = b; o[i + 3] = 255; }
+  }
+  g.putImageData(new ImageData(o, w, h), 0, 0);
+  return c;
+}
+const PXPAL = {
+  k: '#1a1020', w: '#ffffff', W: '#d8dde6', e: '#9aa6b2', E: '#5a6470',
+  r: '#e04f3f', R: '#9c2a22', o: '#f08a24', O: '#b45a12', y: '#ffd23f', Y: '#c9952a',
+  g: '#6abe30', G: '#2f7a2a', b: '#5aa7e0', B: '#2f5fa8', c: '#a8e4ff', p: '#9b6ad8', P: '#5b3f8a',
+  m: '#ff7aa8', M: '#c43e6e', n: '#a0682e', N: '#6a4020', s: '#f5c99b', S: '#d9a273'
+};
+const PXDEF = {
+  flag: ['n.........', 'nwkwkwk...', 'nkwkwkw...', 'nwkwkwk...', 'nkwkwkw...', 'n.........', 'n.........', 'n.........', 'n.........', 'n.........'],
+  star: ['....y....', '...yyy...', '...yyy...', 'yyyyyyyyy', '.yyyyyyy.', '..yyyyy..', '..yyYyy..', '.yyY.Yyy.', '.yY...Yy.'],
+  target: ['..rrrrrr..', '.rwwwwwwr.', 'rwwrrrrwwr', 'rwrwwwwrwr', 'rwrwrrwrwr', 'rwrwrrwrwr', 'rwrwwwwrwr', 'rwwrrrrwwr', '.rwwwwwwr.', '..rrrrrr..'],
+  palette: ['..ssssss..', '.ssssssss.', 'ssrssbsss.', 'ssssssssss', 'sgssssyss.', 'sssss..ss.', 'ssps..sss.', '.sssssss..', '..sssss...'],
+  sparkle: ['...y......', '...y......', '..yyy.....', 'yyywyyy...', '..yyy...y.', '...y...yyy', '...y....y.', '......y...', '.....yyy..', '......y...'],
+  keyboard: ['eeeeeeeeeeee', 'ewewewewewee', 'eeeeeeeeeeee', 'eewewewewewe', 'eeeeeeeeeeee', 'eeewwwwwweee', 'eeeeeeeeeeee'],
+  check: ['gggggggggg', 'gggggggggg', 'ggggggggwg', 'gggggggwwg', 'gwgggggwgg', 'gwwgggwwgg', 'ggwwgwwggg', 'gggwwwgggg', 'ggggwggggg', 'gggggggggg'],
+  party: ['......r..y', '..y.......', '....m..b..', '.......r..', '..yy..y...', '.yooy.....', 'yoyooy..m.', 'oyoyoo....', 'ooyoy.....', 'oooo......'],
+  key: ['..yyyy....', '.yy..yy...', '.y....y...', '.yy..yy...', '..yyyy....', '...yy.....', '...yyyy...', '...yy.....', '...yyy....', '...yy.....'],
+  note: ['...PPPPPP.', '...PPPPPP.', '...P....P.', '...P....P.', '...P....P.', '.PPP..PPP.', 'PPPP.PPPP.', 'PPP..PPP..'],
+  herb: ['......g...', '.....gg.G.', '..g..g.GG.', '.gg.gGGG..', '..gggG....', '...gG..gg.', '....G.gg..', '....Ggg...', '....G.....', '....G.....'],
+  clapper: ['wwkkwwkkww', 'kkwwkkwwkk', 'EEEEEEEEEE', 'EEEEEEEEEE', 'EwwwwwwwwE', 'EEEEEEEEEE', 'EwwwwwEEEE', 'EEEEEEEEEE'],
+  box: ['SSSSSSSSSS', 'SSSSnnSSSS', 'nnnnnnnnnn', 'nnnnSSnnnn', 'nnnnSSnnnn', 'nnnnnnnnnn', 'nnnnnnnnnn', 'nnnnnnnnnn'],
+  medal: ['.rr..bb.', '..rrbb..', '...rb...', '..yyyy..', '.yyYYyy.', '.yYyyYy.', '.yyYYyy.', '..yyyy..'],
+  mouse: ['....k.....', '....k.....', '..wwkww...', '.wwwkwww..', '.wwwkwww..', '.wwwwwww..', '.wwwwwww..', '.wwwwwww..', '..wwwww...', '...www....'],
+  shield: ['BBBBBBBBBB', 'Bbbbyybbbb', 'Bbbbyybbbb', 'Byyyyyyyyb', 'Bbbbyybbbb', '.Bbbyybbb.', '.Bbbyybbb.', '..Bbyybb..', '...Bbbb...', '....BB....'],
+  gift: ['..r....r..', '...r..r...', '....rr....', 'bbbbrrbbbb', 'bbbbrrbbbb', 'rrrrrrrrrr', 'bbbbrrbbbb', 'bbbbrrbbbb', 'bbbbrrbbbb', 'bbbbrrbbbb'],
+  cat: ['o........o', 'oo......oo', 'oooooooooo', 'ookooookoo', 'oooooooooo', 'oooommoooo', 'ooookkoooo', 'oooooooooo', '.oooooooo.', '..oooooo..'],
+  bulb: ['...yyyy...', '..yyyyyy..', '.yywyyyyy.', '.ywyyyyyy.', '.yyyyyyyy.', '..yyyyyy..', '...yyyy...', '...eeee...', '...EEEE...', '....ee....'],
+  school: ['....r.....', '....rr....', '....e.....', '...rrr....', '..rrrrr...', '.rrrrrrr..', 'wwwwwwwww.', 'wbwwbwwbw.', 'wwwwnwwww.', 'wbwwnwwbw.'],
+  cloud: ['...www....', '..wwwwww..', '.wwwwwwwww', 'wwwwwwwwww', 'wWWWWWWWWw', '.wwwwwwww.'],
+  books: ['..rrrrrrr.', '..rwwwwww.', 'bbbbbbbb..', 'bwwwwwwb..', '.ggggggggg', '.gwwwwwwwg'],
+  picture: ['nnnnnnnnnn', 'nccccccccn', 'ncccyccccn', 'nccccccccn', 'ncccggcccn', 'nccggggccn', 'nggggggggn', 'nnnnnnnnnn'],
+  scroll: ['SSSSSSSS..', '.ssssssS..', '.sNNNNsS..', '.ssssssS..', '.sNNNssS..', '.ssssssS..', '.sNNNNs...', 'SSSSSSSS..'],
+  sword: ['.........w', '........ww', '.......ww.', '......ww..', '.....ww...', '..y.ww....', '..yyw.....', '...nyy....', '..n..y....', '.n........'],
+  meteor: ['o.........', '.oo.......', '..ooo.....', '...orr....', '....rryy..', '.....ryyy.', '.....yywyk', '......yyyk', '.......kk.', '..........'],
+  fire: ['....r.....', '...rr.....', '...rrr..r.', '..rrorr.rr', '.rrooorrr.', '.roooyorr.', 'rrooyyorr.', 'rooyyyyor.', '.rooyyoor.', '..rrrrrr..'],
+  magnifier: ['..eeee....', '.ecccce...', 'ecwcccce..', 'eccccccE..', 'eccccccE..', '.eccccE...', '..eEEEnn..', '......nn..', '.......nn.', '........nn'],
+  speech: ['wwwwwwwwww', 'wwwwwwwwww', 'wkwwkwwkww', 'wwwwwwwwww', 'wwwwwwwwww', '.www......', '.ww.......', 'w.........'],
+  abc: ['bbbbbbbbbb', 'bbwbbwwbbb', 'bwbwbwbwbb', 'bwwwbwwbbb', 'bwbwbwbwbb', 'bwbwbwwbbb', 'bbbbbbbbbb'],
+  leaf: ['.......gg.', '.....gggg.', '...gggGgg.', '..ggGgggg.', '.ggGgggg..', '.gGgggg...', '.Ggggg....', 'G.........'],
+  bookopen: ['wwwwkwwww', 'wkkwkwkkw', 'wwwwkwwww', 'wkkwkwkkw', 'wwwwkwwww', 'wkkwkwkkw', 'wwwwkwwww', 'BBBBBBBBB'],
+  swirl: ['..bbbbb...', '.b.....b..', 'b..bbb..b.', 'b.b...b.b.', 'b.b.b.b.b.', 'b.b..bb.b.', 'b..b....b.', '.b..bbbb..', '..b.......'],
+  swords: ['w........w', '.w......w.', '..w....w..', '...w..w...', '....ww....', '....ww....', '..yw..wy..', '..yy..yy..', '.n......n.', 'n........n'],
+  coin: ['..yyyy....', '.yyyyyy...', 'yyYYYYyy..', 'yyYyyyyy..', 'yyYyyyyy..', 'yyYYYYyy..', '.yyyyyy...', '..yyyy....'],
+  hammer: ['..EEEEE...', '..EEEEEE..', '..EEEEE...', '....n.....', '....n.....', '....n.....', '....n.....', '....n.....'],
+  wheat: ['..yy..yy..', '.yyyyyyyy.', '..yy..yy..', '.yyyyyyyy.', '..yy..yy..', '...Y..Y...', '....YY....', '....YY....', '...Y..Y...'],
+  puzzle: ['...gg.....', '..gggg....', 'gggggggg..', 'gggggggggg', 'gggggggg..', 'gggggggggg', 'gggggggg..', 'gggggggg..'],
+  trash: ['...eeee...', 'eeeeeeeeee', '.EEEEEEEE.', '.EeEeEeEE.', '.EeEeEeEE.', '.EeEeEeEE.', '.EeEeEeEE.', '..EEEEEE..'],
+  gradcap: ['....PP....', '..PPPPPP..', 'PPPPPPPPPP', '..PPPPPPy.', '...PPPP.y.', '...PPPP.y.', '.........y'],
+  gear: ['....ee....', '.e.eeee.e.', '..eeeeee..', '.eeEEEEee.', 'eeeE..Eeee', 'eeeE..Eeee', '.eeEEEEee.', '..eeeeee..', '.e.eeee.e.', '....ee....'],
+  ruler: ['y........', 'yy.......', 'yyy......', 'yyky.....', 'yykky....', 'yykkky...', 'yyyyyyy..'],
+  sponge: ['yyyyyyyyy', 'yYyyyYyyy', 'yyyyyyyYy', 'yyYyyyyyy', 'GGGGGGGGG', 'GGGGGGGGG'],
+  invader: ['..p.....p..', '...p...p...', '..ppppppp..', '.pp.ppp.pp.', 'ppppppppppp', 'p.ppppppp.p', 'p.p.....p.p', '...pp.pp...'],
+  crown: ['y...y...y.', 'yy.yyy.yy.', 'yyyyyyyyy.', 'yryyyyyry.', 'yyyybyyyy.', 'yyyyyyyyy.', 'YYYYYYYYY.'],
+  heart: ['.rr...rr..', 'rrrr.rrrr.', 'rwrrrrrrr.', 'rrrrrrrrr.', '.rrrrrrr..', '..rrrrr...', '...rrr....', '....r.....'],
+  sign: ['nnnnnnnnnn', 'nssssssssn', 'nsNNNNNssn', 'nssssssssn', 'nsNNNNsssn', 'nnnnnnnnnn', '....nn....', '....nn....', '....nn....'],
+  house: ['....rr....', '...rrrr...', '..rrrrrr..', '.rrrrrrrr.', 'rrrrrrrrrr', '.ssssssss.', '.sbbssnns.', '.sbbssnns.', '.ssssnnss.'],
+  orb: ['...pppp...', '..pmpppp..', '.pmppppPp.', '.pppppppp.', '.ppppppPp.', '..pppPPp..', '...pppp...', '..nnnnnn..', '.nnnnnnnn.'],
+  film: ['EEEEEEEEEE', 'EwEwEwEwEw', 'EEEEEEEEEE', 'EccEccEccE', 'EccEccEccE', 'EEEEEEEEEE', 'EwEwEwEwEw', 'EEEEEEEEEE'],
+  camera: ['..EEE.....', 'EEEEEEEEEE', 'EEEeeeEEyE', 'EEebbbeEEE', 'EEebcbeEEE', 'EEebbbeEEE', 'EEEeeeEEEE', 'EEEEEEEEEE'],
+  rock: ['..eeee....', '.eeWeee...', 'eeWeeeee..', 'eeeeeeEee.', 'eeeeeEEee.', '.EEEEEEE..'],
+  apple: ['....N.....', '....Ng....', '.rrrNrrr..', 'rrwrrrrrr.', 'rwrrrrrrr.', 'rrrrrrrrr.', 'rrrrrrrrr.', '.rrrrrrr..', '..rr.rr...'],
+  bucket: ['..EEEEEE..', '.E......E.', 'bbbbbbbbbb', 'bBBBBBBBBb', '.bbbbbbbb.', '.bbbbbbbb.', '..bbbbbb..', '..bbbbbb..'],
+  page: ['wwwwwW..', 'wwwwwWW.', 'wkkkkwww', 'wwwwwwww', 'wkkkkkkw', 'wwwwwwww', 'wkkkkkkw', 'wwwwwwww', 'wkkkkwww', 'wwwwwwww'],
+  chart: ['wwwwwwwwww', 'wwwwwwwrww', 'wwwwbwwrww', 'wwwwbwwrww', 'wgwwbwwrww', 'wgwwbwwrww', 'wwwwwwwwww'],
+  scissors: ['e.......e.', '.e.....e..', '..e...e...', '...e.e....', '....e.....', '...r.r....', '..r...r...', '.rr...rr..', '.rr...rr..'],
+  potion: ['...ww...', '...ww...', '..w..w..', '.w....w.', '.wrrrrw.', 'wrrrrrrw', 'wrwrrrrw', '.wwwwww.'],
+  ball: ['..wwww..', '.wwkkww.', 'wwkkkkww', 'wkwkkwkw', 'wwwwwwww', 'wkwwwwkw', '.wwkkww.', '..wwww..'],
+  eyes: ['.ww...ww.', 'wwww.wwww', 'wkkw.wkkw', 'wkkw.wkkw', 'wwww.wwww', '.ww...ww.'],
+  digits: ['bbbbbbbbbb', 'bbwbbwwbbb', 'bwwbbbbwbb', 'bbwbbbwbbb', 'bbwbbwbbbb', 'bwwwbwwwbb', 'bbbbbbbbbb'],
+  sprout: ['gg....gg', 'ggg..ggg', '.gggggg.', '...gg...', '...G....', '...G....', '..nnnn..'],
+  pencil: ['........mm', '.......yym', '......yyy.', '.....yyy..', '....yyy...', '...yyy....', '..yyy.....', '.sss......', 'sks.......', 'k.........'],
+  robot: ['....r.....', '....E.....', '.eeeeeeee.', '.ecceecce.', '.ecceecce.', '.eeeeeeee.', '.eekkkkee.', '.eeeeeeee.'],
+  arena: ['...eeeeee...', '.eeeeeeeeee.', 'ekeekeekeeke', 'eeeeeeeeeeee', 'ekeekeekeeke', 'eeeeeeeeeeee', 'EEEEEEEEEEEE'],
+  floppy: ['BBBBBBBBB', 'BBwwwwBBB', 'BBwwwwBeB', 'BBwwwwBBB', 'BBBBBBBBB', 'BeeeeeeeB', 'BeEEEEEeB', 'BeeeeeeeB'],
+  gem: ['..cccccc..', '.cwccccbc.', 'cccccccbbc', '.ccccccbb.', '..cccccb..', '...cccb...', '....cb....'],
+  lock: ['...eeee...', '..e....e..', '..e....e..', '.yyyyyyyy.', '.yyyyyyyy.', '.yyyNNyyy.', '.yyyNNyyy.', '.yyyyyyyy.', '.YYYYYYYY.'],
+  bookb: ['bbbbbbbb..', 'bbbbbbbbw.', 'bwwwwwbbw.', 'bbbbbbbbw.', 'bbbbbbbbw.', 'bbbbbbbbw.', 'bbbbbbbbw.', 'BBBBBBBBB.'],
+  repeat: ['bbbbbbbbbb', 'bbwwwwwwbb', 'bwbbbbbwwb', 'bwbbbbbbbb', 'bbbbbbbbwb', 'bwwbbbbbwb', 'bbwwwwwwbb', 'bbbbbbbbbb'],
+  boom: ['y...y...y.', '.y.yoy.y..', '..yooooy..', 'yyoorrooyy', '..yooooy..', '.y.yoy.y..', 'y...y...y.'],
+  bag: ['...nnnn...', '..n....n..', '.nnnnnnnn.', '.nnnnnnnn.', '.nNNNNNNn.', '.nNyyNNNn.', '.nNNNNNNn.', '.nnnnnnnn.'],
+  castle: ['e.e.e..e.e.e', 'eeeee..eeeee', 'eeeeeeeeeeee', 'eeeEeeeeEeee', 'eeeeennneeee', 'eeeeennneeee'],
+  trophy: ['yyyyyyyyyy', 'y.yyyyyy.y', 'y.yyyyyy.y', '.yyyyyyyy.', '...yyyy...', '....yy....', '....yy....', '..YYYYYY..', '..nnnnnn..'],
+  export: ['....b.....', '...bbb....', '..bbbbb...', '....b.....', '....b.....', 'e...b...e.', 'e.......e.', 'eeeeeeeee.'],
+  cross: ['rr......rr', 'rrr....rrr', '.rrr..rrr.', '..rrrrrr..', '...rrrr...', '...rrrr...', '..rrrrrr..', '.rrr..rrr.', 'rrr....rrr', 'rr......rr'],
+  speaker: ['....e.....', '...ee..b..', 'eeeee...b.', 'eeeee.b.b.', 'eeeee.b.b.', 'eeeee...b.', '...ee..b..', '....e.....'],
+  megaphone: ['........r.', '......rrr.', '....rrrrr.', 'eerrrrrrr.', 'eerrrrrrr.', '....rrrrr.', '....n.rrr.', '....n...r.'],
+  pine: ['....G.....', '...GGG....', '..GGGGG...', '...GGG....', '..GGGGG...', '.GGGGGGG..', 'GGGGGGGGG.', '....n.....', '....n.....'],
+  dog: ['.ssssssss.', 'nssssssssn', 'nskssssksn', 'nssssssssn', '.sssNNsss.', '.sssNNsss.', '..ssmmss..', '...ssss...'],
+  bug: ['.......gg.', '......gggg', '.gg.gg.gkg', 'gggggggggg', 'gggggggggg', '.G.G.G.G..'],
+  chair: ['n.......', 'n.......', 'n.......', 'n.......', 'nnnnnnn.', 'n.....n.', 'n.....n.'],
+  tree: ['..GGGG....', '.GgggGG...', 'GgggggGG..', 'GgggggggG.', '.GggggGG..', '..GGGG....', '....n.....', '....n.....', '...nnn....'],
+  drop: ['....b.....', '....b.....', '...bbb....', '..bbbbb...', '.bwbbbbb..', '.bwbbbbb..', '.bbbbbbb..', '..bbbbb...'],
+  bolt: ['.....yyy', '....yyy.', '...yyy..', '..yyyyyy', '.....yy.', '....yy..', '...yy...', '..y.....'],
+  warning: ['....yy....', '...yyyy...', '...ykky...', '..yykkyy..', '..yykkyy..', '.yyyyyyyy.', '.yyykkyyy.', 'yyyyyyyyyy'],
+  toolbox: ['...rrrr...', '...r..r...', 'rrrrrrrrrr', 'rRRRyyRRRr', 'rrrrrrrrrr', 'rrrrrrrrrr', 'RRRRRRRRRR'],
+  snow: ['....c.....', '.c..c..c..', '..c.c.c...', '...ccc....', 'ccccwcccc.', '...ccc....', '..c.c.c...', '.c..c..c..', '....c.....'],
+  compass: ['..eeeee...', '.ewwrwwe..', 'ewwwrwwwe.', 'ewwrrrwwe.', 'ewwwBwwwe.', 'ewwwBwwwe.', '.ewwwwwe..', '..eeeee...'],
+  broom: ['........n', '.......n.', '......n..', '.....n...', '....n....', '..yyy....', '.yyyyy...', 'yyyyy....', 'yyyy.....'],
+  bear: ['nn....nn', 'nnnnnnnn', 'nknnnnkn', 'nnnssnnn', 'nnnkknnn', '.nnnnnn.', 'nnnnnnnn', 'nnnnnnnn', '.nn..nn.'],
+  hourglass: ['nnnnnnnn', '.wyyyyw.', '..wyyw..', '...ww...', '..wyyw..', '.wyyyyw.', 'nnnnnnnn'],
+  banana: ['........N', '.......yy', '......yyy', '.....yyy.', '...yyyy..', 'yyyyyy...', '.yyyy....'],
+  cake: ['..y.y.y...', '..r.r.r...', '.mmmmmmm..', '.wwwwwww..', '.mmmmmmm..', 'nnnnnnnnn.', 'wwwwwwwww.'],
+  rocket: ['....rr....', '...wwww...', '...wbbw...', '...wwww...', '...wwww...', '..rwwwwr..', '.rr.oo.rr.', '....yy....', '....o.....'],
+  grapes: ['....GG....', '...G......', '..pp.pp...', '.ppppppp..', '.pPpppPp..', '..ppppp...', '..pPpPp...', '...ppp....', '....p.....'],
+  gamepad: ['.EEEEEEEE.', 'EEwEEEErEE', 'EwwwEErEbE', 'EEwEEEEgEE', 'EEEE..EEEE', '.EE....EE.'],
+  die: ['wwwwwwww', 'wkwwwwkw', 'wwwwwwww', 'wwwkkwww', 'wwwwwwww', 'wkwwwwkw', 'wwwwwwww'],
+  web: ['e...e...e', '.e..e..e.', '..eeeee..', 'eeeeeeeee', '..eeeee..', '.e..e..e.', 'e...e...e'],
+  sock: ['..wwww..', '..rrrr..', '..wwww..', '..rrrr..', '..wwww..', '..wwwwww', '..wwwwww', '...wwww.'],
+  mushroom: ['...rrrr...', '..rwrrwr..', '.rrrrrrrr.', 'rwrrrwrrrr', 'rrrrrrrrrr', '...wwww...', '...wwww...', '...wwww...'],
+  fish: ['...bbbb...', '.bbbbbbb.b', 'bkbbbbbbbb', 'bbbbbbbbbb', '.bbbbbbb.b', '...bbbb...'],
+  egg: ['..ww..', '.wwww.', 'wwwwww', 'wwwwww', 'wwwwww', '.wwww.'],
+  bird: ['...bbb....', '..bkbbb...', '..bbbbyy..', 'bbbbbbb...', '.bbbbbb...', '..bbbb....', '...y.y....'],
+  sunflower: ['...yyy...', '.yyyyyyy.', 'yyyNNNyyy', 'yyNNNNNyy', 'yyyNNNyyy', '.yyyyyyy.', '...yyy...', '....G....', '...GG....', '....G....'],
+  daisy: ['...yy....', '.yyyyyy..', 'yyyooyyy.', '.yyooyy..', '..yyyy...', '...G.....', '..GG.....', '...G.....'],
+  tulip: ['.m.m.m..', '.mmmmm..', '.mmmmm..', '..mmm...', '...G....', '.GGG....', '...G....', '...G....'],
+  bone: ['ww....ww', 'wwwwwwww', 'ww....ww'],
+  strawberry: ['..GGGG..', '.rrrrrr.', 'rryrryrr', 'rrrrrrrr', '.ryrryr.', '..rrrr..', '...rr...'],
+  orange: ['....G...', '..oooo..', '.oooooo.', 'oowooooo', 'oooooooo', '.oooooo.', '..oooo..'],
+  melon: ['rrrrrrrrrr', 'rkrrkrrkrr', '.rrrrrrrr.', '..gggggg..', '...GGGG...'],
+  carrot: ['......gg', '.....gg.', '....oog.', '...oooo.', '..oooo..', '.oooo...', 'ooo.....', 'o.......'],
+  snail: ['...nnn....', '..nNNNn...', '.nNnnNn...', '.nNnNNn.c.', '..nnnn..c.', 'sssssssss.', 'ssssssss..'],
+  tophat: ['..EEEEEE..', '..EEEEEE..', '..EEEEEE..', '..rrrrrr..', 'EEEEEEEEEE'],
+  car: ['..rrrrr...', '.rcccccr..', 'rrrrrrrrrr', 'rrrrrrrrry', '.kk....kk.', '.kk....kk.'],
+  beach: ['...rwrw...', '..rwrwrw..', '.rwrwrwrw.', '....n.....', '....n.....', 'ssssssssss'],
+  clipboard: ['...ee...', 'nnneennn', 'nwwwwwwn', 'nwkkkkwn', 'nwwwwwwn', 'nwkkkwwn', 'nwwwwwwn', 'nnnnnnnn'],
+  mic: ['..eeee..', '..eWWe..', '..eeee..', '..eeee..', '...ee...', '...EE...', '...EE...', '..EEEE..'],
+  shirt: ['bbb..bbb', 'bbbbbbbb', 'bbbbbbbb', '..bbbb..', '..bbbb..', '..bbbb..'],
+  snowman: ['...EEE...', '...EEE...', '..EEEEE..', '...www...', '..wkwkw..', '...wow...', '..wwwww..', '.wwwwwww.', '.wwwkwww.', '.wwwwwww.', '..wwwww..'],
+  wrench: ['.e...e..', '.eeeee..', '...e....', '...e....', '...e....', '..eee...', '..eee...'],
+  pin: ['..rrrr..', '.rrrrrr.', '..rrrr..', '...rr...', '...e....', '...e....'],
+  balloon: ['..rrrr..', '.rwrrrr.', '.rrrrrr.', '.rrrrrr.', '..rrrr..', '...rr...', '....e...', '...e....', '....e...'],
+  ladybug: ['...kk...', '.rrkkrr.', 'rkrkkrkr', 'rrrkkrrr', 'rkrkkrkr', '.rrkkrr.'],
+  bow: ['....nn..', '..nn.e..', '.n...e..', 'n....e..', 'n....e..', '.n...e..', '..nn.e..', '....nn..'],
+  wand: ['......y.y', '.......w.', '......E.y', '.....E...', '....E....', '...E.....', '..E......', '.E.......'],
+  boomerang: ['nnnnnnn.', 'nnnnnnnn', 'nn......', 'nn......', 'nn......', 'nn......', '.n......'],
+  bomb: ['......y.', '.....y..', '....E...', '..EEEE..', '.EwEEEE.', '.EEEEEE.', '.EEEEEE.', '..EEEE..'],
+  bento: ['rrrrrrrrrr', 'rwwwwrgggr', 'rwwwwrgogr', 'rwwwwrrrrr', 'rwwwwryyyr', 'rrrrrrrrrr'],
+  map: ['sssSsssSss', 'sgsSsbsSss', 'sssSsssSrs', 'ssgSsssSss', 'sssSsbbSss', 'sssSsssSss'],
+  gi: ['ww....ww', 'wwwkkwww', 'wwwwwwww', 'wwkkkkww', 'wwwwwwww', '.wwwwww.', '.www.ww.'],
+  muscle: ['..ss....', '.ssss...', '.s.sss..', '...ssss.', '..sssss.', '.ssssss.', 'ssssss..'],
+  ink: ['...kk...', '..kEEk..', '.kEEEEk.', 'kEEEEEEk', 'kEEEEEEk', '.kkkkkk.'],
+  dotb: ['..bbbb..', '.bbbbbb.', 'bbwbbbbb', 'bbbbbbbb', 'bbbbbbbb', 'bbbbbbbb', '.bbbbbb.', '..bbbb..'],
+  smile: ['..yyyyyy..', '.yyyyyyyy.', 'yyykyykyyy', 'yyykyykyyy', 'yyyyyyyyyy', 'yykyyyykyy', 'yyykkkkyyy', '.yyyyyyyy.', '..yyyyyy..'],
+  grin: ['..yyyyyy..', '.yyyyyyyy.', 'yyykyykyyy', 'yyykyykyyy', 'yyyyyyyyyy', 'yykkkkkkyy', 'yyykwwkyyy', '.yyykkyyy.', '..yyyyyy..'],
+  think: ['..yyyyyy..', '.yyyyyyyy.', 'yyykyykyyy', 'yyyyyyyyyy', 'yyyyyyyyyy', 'yyyyykkyyy', 'ssyyyyyyyy', 'sssyyyyyy.', '.ss.yyyy..'],
+  angry: ['..rrrrrr..', '.rrrrrrrr.', 'rrkrrrrkrr', 'rrrkrrkrrr', 'rrrkrrkrrr', 'rrrrrrrrrr', 'rrrkkkkrrr', '.rrrrrrrr.', '..rrrrrr..'],
+  devil: ['p........p', 'pp......pp', '.pppppppp.', 'ppkppppkpp', 'pppkppkppp', 'pppppppppp', 'ppkppppkpp', 'pppkkkkppp', '.pppppppp.'],
+  dizzy: ['..yyyyyy..', '.yyyyyyyy.', 'ykykyykyky', 'yykyyyykyy', 'ykykyykyky', 'yyyyyyyyyy', 'yyyykkyyyy', '.yyykkyyy.', '..yyyyyy..'],
+  person: ['...NNNN...', '..NssssN..', '..skssks..', '..ssmmss..', '...ssss...', '.bbbbbbbb.', 'bbbbbbbbbb', 'bb.bbbb.bb', '...bbbb...', '...B..B...'],
+  handopen: ['..s.s.s...', '..s.s.s.s.', '..sssssss.', 's.sssssss.', 'ssssssss..', '.sssssss..', '..sssss...', '..sssss...'],
+  point: ['...ss....', '...ss....', '...ss....', '...ssss..', '..sssssss', '..sssssss', '..ssssss.', '...ssss..'],
+  fist: ['.ssssss.', 'sSsSsSss', 'ssssssss', 'ssssssss', '.ssssss.', '..ssss..'],
+  thumb: ['...ss...', '...ss...', '..sss...', 'sssssss.', 'sssssss.', 'sssssss.', '.ssssss.'],
+  peace: ['.s...s..', '.s..s...', '..s.s...', '..sss...', '.ssss...', '.ssss...', '..ss....'],
+  tire: ['..EEEEEE..', '.EEEEEEEE.', 'EEEeeeeEEE', 'EEeeEEeeEE', 'EEeEEEEeEE', 'EEeEEEEeEE', 'EEeeEEeeEE', 'EEEeeeeEEE', '.EEEEEEEE.', '..EEEEEE..'],
+  folder: ['YYYY......', 'YYYYYYYYYY', 'yyyyyyyyyy', 'yyyyyyyyyy', 'yyyyyyyyyy', 'yyyyyyyyyy', 'YYYYYYYYYY'],
+  brush: ['........nn', '.......nn.', '......nn..', '.....nn...', '....ee....', '...rre....', '..rrr.....', '.rrr......', 'rr........'],
+  stop: ['rrrrrrrr', 'rwrrrrrr', 'rrrrrrrr', 'rrrrrrrr', 'rrrrrrrr', 'rrrrrrrr', 'rrrrrrrr', 'rrrrrrrr'],
+  desert: ['........yy', '........yy', '..g.......', '..g.g.....', '..ggg.....', '..g.......', 'ssssssssss', 'SSSSSSSSSS'],
+  mountain: ['....w.....', '...www....', '..wwwee...', '..eeeeee..', '.eeEeeeee.', '.eEeeeEee.', 'eeeeeeeeee'],
+  zzz: ['bbbb......', '..b.......', '.b...bbb..', 'bbbb...b..', '.....b....', '.....bbb..'],
+  whale: ['.....c.c..', '......c...', '.bbbbbbb.b', 'bbkbbbbbbb', 'bbbbbbbbbb', 'bcccccccb.', '.bbbbbbb..'],
+  fog: ['WWWWWWW...', '...WWWWWWW', 'WWWWWWW...', '...WWWWWWW'],
+  brain: ['..mmmm....', '.mmMmmmm..', 'mmmmMmmmm.', 'mMmmmmMmm.', 'mmmmMmmmm.', '.mmmmmmm..'],
+  elephant: ['..eeee....', '.eeeeeeee.', 'eekeeeeeee', 'eeeeeeeeee', 'e.eeeeeeee', 'e.ee..ee..', 'e.ee..ee..'],
+  alarm: ['r......r', '.rrrrrr.', 'rwwwwwwr', 'rwwkwwwr', 'rwwkkkwr', 'rwwwwwwr', '.rrrrrr.', 'r......r'],
+  envelope: ['wwwwwwwwww', 'wkwwwwwwkw', 'wwkwwwwkww', 'wwwkwwkwww', 'wwwwkkwwww', 'wwwwwwwwww'],
+  ffwd: ['b...b...', 'bb..bb..', 'bbb.bbb.', 'bbbbbbbb', 'bbb.bbb.', 'bb..bb..', 'b...b...'],
+  factory: ['.E........', '.E........', '.E.e..e..e', '.Eee.ee.ee', 'eeeeeeeeee', 'ebbebbebbe', 'eeeeeeeeee', 'eeeennneee'],
+  laptop: ['.EEEEEEEE.', '.EccccccE.', '.EccccccE.', '.EccccccE.', '.EEEEEEEE.', 'eeeeeeeeee', 'EEEEEEEEEE'],
+  plus: ['...gg...', '...gg...', 'gggggggg', 'gggggggg', '...gg...', '...gg...'],
+  minus: ['rrrrrrrr', 'rrrrrrrr'],
+  halfmoon: ['..yyEE..', '.yyyEEE.', 'yyyyEEEE', 'yyyyEEEE', 'yyyyEEEE', 'yyyyEEEE', '.yyyEEE.', '..yyEE..'],
+  bubbles: ['.cc......', 'c..c.....', 'c..c..cc.', '.cc..c..c', '.....c..c', '..cc..cc.', '.c..c....', '..cc.....'],
+  potplant: ['..gg.gg..', '.ggggggg.', '..ggggg..', '...gGg...', '.nnnnnnn.', '..nnnnn..', '..nnnnn..'],
+  tag: ['..yyyyyyyy', '.yyyyyyyyy', 'yykyyyyyyy', '.yyyyyyyyy', '..yyyyyyyy'],
+  excl: ['rr', 'rr', 'rr', 'rr', 'rr', '..', 'rr'],
+  cup: ['....e...', '...e....', 'rrrrrrr.', '.rwwwr..', '.rrrrr..', '.rwwwr..', '.rrrrr..', '..rrr...'],
+  basket: ['..nnnn...', '.n....n..', 'nnnnnnnnn', 'nNnNnNnNn', 'nnnnnnnnn', '.nNnNnNn.', '.nnnnnnn.'],
+  city: ['....E.....', '...EEE..E.', '...EcE.EEE', 'EE.EEE.EcE', 'EcEEcEEEEE', 'EEEEEEEEcE', 'EcEEcEEEEE'],
+  rulers: ['yyyyyyyyyy', 'yYyYyYyYyy', 'yyyyyyyyyy'],
+  bat: ['P........P', 'PP..PP..PP', 'PPPPPPPPPP', '.PPPPPPPP.', '..PP..PP..'],
+  octopus: ['...mmmm...', '..mmmmmm..', '.mmkmmkmm.', '.mmmmmmmm.', '..mmmmmm..', '.mm.mm.mm.', 'm..m..m..m'],
+  noentry: ['..rrrrrr..', '.rrrrrrrr.', 'rrrrrrrrrr', 'rwwwwwwwwr', 'rwwwwwwwwr', 'rrrrrrrrrr', '.rrrrrrrr.', '..rrrrrr..'],
+  siren: ['...rr...', '..rrrr..', '.rrwrrr.', '.rrrrrr.', 'eeeeeeee'],
+  wave: ['....bbb...', '...bwwbb..', '..bb..bb..', '.bb...bbb.', 'bbbbbbbbbb', 'BBBBBBBBBB'],
+  bball: ['..oooo..', '.ooOOoo.', 'oOooooOo', 'OOOOOOOO', 'oOooooOo', '.ooOOoo.', '..oooo..'],
+  piano: ['wkwkwwkwkw', 'wkwkwwkwkw', 'wwwwwwwwww', 'wwwwwwwwww'],
+  calendar: ['rrrrrrrrr', 'rrrrrrrrr', 'wwwwwwwww', 'wkwkwkwkw', 'wwwwwwwww', 'wkwkwkwkw', 'wwwwwwwww'],
+  partcloud: ['..yyy.....', '.yyyyy....', '.yyyyywww.', '.yywwwwwww', '..wwwwwwww', '..WWWWWWW.'],
+  anchor: ['...ee...', '..e..e..', '...ee...', 'eeeeeeee', '...ee...', 'e..ee..e', 'ee.ee.ee', '.eeeeee.'],
+  plate: ['e..wwww..e', 'e.wwWWww.e', 'e.wWWWWw.e', 'e.wwWWww.e', 'e..wwww..e'],
+  abacus: ['nnnnnnnnnn', 'nrr.bb.ggn', 'neeeeeeeen', 'n.rr.bb.gn', 'neeeeeeeen', 'nrr.bb.ggn', 'nnnnnnnnnn'],
+  inbox: ['....b.....', '....b.....', '..bbbbb...', '...bbb....', '....b.....', 'e.......e.', 'e.......e.', 'eeeeeeeee.'],
+  fairy: ['m.....m...', 'mm.yy.mm..', '.mmssmm...', '..skks....', '..ssss....', '.mmmmmm...', '..mmmm....', '..s..s....'],
+  paw: ['.n..n.', '.n..n.', 'n....n', '..nn..', '.nnnn.', '.nnnn.'],
+  rabbit: ['.w..w...', '.w..w...', '.ww.w...', '.wwww...', 'wkwwkw..', 'wwmmww..', '.wwwww..', '.ww.ww..'],
+  cactus: ['...g....', 'g..g....', 'g..g..g.', 'gggg..g.', '...gggg.', '...g....', '...g....', '..nnnn..'],
+  lettuce: ['..gggg..', '.gGgGgg.', 'gGggggGg', 'ggGggGgg', '.gggggg.', '..gggg..'],
+  broccoli: ['.gg.gg..', 'gGggGgg.', 'gggggggg', '.gGggGg.', '...gg...', '...gg...', '..gggg..'],
+  corn: ['..g.y...', '.g.yyy..', '.gyyyy..', 'g.yyyy..', 'g.yyyy..', '.gyyyg..', '..gyyg..', '...gg...'],
+  eggplant: ['....GG..', '...GG...', '..pppp..', '.pppppp.', '.ppPppp.', 'pppppp..', '.pppp...'],
+  onion: ['....g...', '...g....', '..wwww..', '.wwWwww.', 'wwWwwwww', 'wwwWwwww', '.wwwwww.', '..eeee..'],
+  pear: ['....N...', '...gg...', '..gggg..', '..gggg..', '.gggggg.', 'gggggggg', '.gggggg.'],
+  peach: ['....Gg..', '..mmmm..', '.mmmmMm.', 'mmmmmmMm', 'mwmmmmMm', '.mmmmmm.', '..mmmm..'],
+  darkmoon: ['..EEEE..', '.EEEEEE.', 'EEEEEEEE', 'EEEEEEEE', 'EEEEEEEE', '.EEEEEE.', '..EEEE..'],
+  hole: ['..kkkk..', '.kkkkkk.', 'kkkkkkkk', '.kkkkkk.'],
+  recycle: ['...gg...', '..g..g..', '.gg..gg.', 'g......g', 'gg....gg', '.gggggg.'],
+  ring: ['..cc..', '..cc..', '.yyyy.', 'y....y', 'y....y', '.yyyy.'],
+  vase: ['..nn..', '.n..n.', '..nn..', '.nnnn.', 'nnNnnn', 'nnnnnn', '.nnnn.'],
+  can: ['eeeeee', 'errrre', 'rwwwwr', 'rwrrwr', 'rwwwwr', 'errrre', 'eeeeee'],
+  bottle: ['..ee..', '..ee..', '.bbbb.', 'bbwbbb', 'bbwbbb', 'bbbbbb', 'bbbbbb', '.bbbb.'],
+  milk: ['..ww..', '.wwww.', 'wwwwww', 'wbbbbw', 'wbwwbw', 'wbbbbw', 'wwwwww'],
+  park: ['cccccccccc', 'ccyccGGccc', 'cccGGGGGcc', 'ccGGGGGGGc', 'gggggngggg', 'gggggngggg', 'bbbbbbbbbb'],
+  plane: ['....e.....', '...ee.....', 'eeeeeeeee.', 'eeeeeeeeee', '...ee.....', '..e.e.....'],
+  moon: ['..yyy...', '.yyy....', 'yyy.....', 'yyy.....', 'yyy.....', '.yyy....', '..yyy...'],
+  cow: ['w......w', 'wwwwwwww', 'wkwwwkww', 'wwwwwwww', '.wkkwww.', '.mmmmww.', '..ww.ww.'],
+  bike: ['....rr....', '...r..r...', '.EEE..EEE.', 'E..rrr...E', 'E..E.E..E.', '.EEE..EEE.'],
+  shark: ['....E.....', '...EE.....', '.eeeeeee.e', 'ekeeeeeeee', 'eWWWWWWWee', '.eeeeeee.e'],
+  butterfly: ['pp....pp', 'pmp..pmp', 'ppppkppp', '.ppkkpp.', 'pmp..pmp', 'pp....pp'],
+  soap: ['..c.c...', '.c......', 'mmmmmmm.', 'mwmmmmm.', 'mmmmmmm.', 'MMMMMMM.'],
+  cookie: ['..nnnn..', '.nNnnNn.', 'nnnnnNnn', 'nNnnnnnn', 'nnnNnnNn', '.nnnnnn.', '..nnnn..'],
+  plug: ['.e..e.', '.e..e.', 'EEEEEE', 'EEEEEE', '.EEEE.', '..EE..', '..EE..'],
+  log: ['nnnnnnnnS', 'NNNNNNNSs', 'nnnnnnnSS', 'NNNNNNNSs', 'nnnnnnnnS'],
+  rose: ['..rrrr..', '.rRrrRr.', 'rrRrrRrr', '.rrRRrr.', '..rrrr..', '...G.GG.', '..GGG...', '...G....'],
+  firetruck: ['....rrrr..', '..e.rccr..', 'eeeeeeeee.', 'rrrrrrrrrr', 'rrwrrrrrry', '.kk....kk.'],
+  blueberry: ['..bb..bb.', '.bBbbbBbb', '.bbbb.bbb', '..bb..bb.', '...bbbb..', '..bBbbbb.', '...bbbb..'],
+  capb: ['..bbbbb...', '.bbbbbbb..', 'bbbbbbbbbb', 'bbbbbbbbbb', '........bb'],
+  chick: ['..yyyy..', '.yykyyy.', '.yyyyyo.', 'yyyyyy..', '.yyyyy..', '..o.o...'],
+  wizard: ['...P....', '..PPP...', '.PPyPP..', 'PPPPPPP.', '..ssss..', '..kssk..', '.wwwwww.', 'PPPPPPPP', 'PPPPPPPP'],
+  ghost: ['..wwww..', '.wwwwww.', 'wwkwwkww', 'wwwwwwww', 'wwwkkwww', 'wwwwwwww', 'wwwwwwww', 'w.ww.ww.'],
+  dino: ['....gggg', '....gkgg', '....gggg', 'g..ggg..', 'gggggggg', '.gggggg.', '..g..g..'],
+  zombie: ['.GGGGGG.', 'GgggggGG', 'gkggggkg', 'gggggggg', 'ggkkkkgg', '.gggggg.', '.bbbbbb.', '.bb..bb.'],
+  triangle: ['...rr...', '..rrrr..', '..rrrr..', '.rrrrrr.', '.rrrrrr.', 'rrrrrrrr'],
+  rainbow: ['..rrrrrr..', '.rooooooor', 'royyyyyyor', 'roygggggyo', 'roygbbgyor', 'rbyg..gybr'],
+  train: ['..E.......', '.EEE.rrrr.', 'EEEErrcrr.', 'EEEEEEEEE.', 'rrrrrrrrrr', '.kk.kk.kk.'],
+  noodles: ['.e...e....', '..e.e.....', 'yyyyyyyyy.', 'ywywywywy.', '.rrrrrrr..', '..rrrrr...'],
+  chestnut: ['...n....', '..nnn...', '.nnnnn..', 'nnNnnnn.', 'nnnnnnn.', '.SSSSS..'],
+  phone: ['.EEEEE.', '.EcccE.', '.EcccE.', '.EcccE.', '.EcccE.', '.EEEEE.', '.EEeEE.'],
+  freesign: ['bbbbbbbbbb', 'bwwbwwbwwb', 'bwbbwbbwbb', 'bwwbwwbwwb', 'bwbbwbbwbb', 'bbbbbbbbbb'],
+  yoyo: ['....e.', '....e.', '..rre.', '.rrrrr', 'rrRRrr', '.rrrrr', '..rrr.'],
+  kite: ['....m...', '...mmm..', '..mmymm.', '.mmyyymm', '..mmymm.', '...mmm..', '....e...', '.....e..', '....e...'],
+  spoon: ['....ee', '...eee', '...eee', '..e...', '.e....', 'e.....'],
+  tea: ['.......', 'eeeeee.', 'gggggge', 'gggggge', '.gggg..', '..ee...'],
+  chopsticks: ['......rr', '.....rr.', '....rr.r', '...rr.r.', '..rr.r..', '.rr.r...', 'r..r....', '..r.....'],
+  microscope: ['..EE....', '..EE....', '...EE...', '...EEnn.', '..EEE.n.', '.....n..', '..nnnnn.', '.nnnnnnn'],
+  pig: ['m......m', 'mmmmmmmm', 'mkmmmmkm', 'mmmmmmmm', 'mmMMMMmm', 'mmMkMkmm', '.mmmmmm.'],
+  turtle: ['...GGG....', '..GgGgG...', '.GgGgGgG.s', 'GGGGGGGGss', '.s.s.s.s..'],
+  princess: ['..y.y.y.', '..yyyyy.', '..ssss..', '..kssk..', '..ssss..', '.mmmmmm.', 'mmmmmmmm', 'mmmmmmmm'],
+  wolf: ['E......E', 'EE....EE', 'EEEEEEEE', 'EwkEEkwE', 'EEEEEEEE', '.EEkkEE.', '..EEEE..'],
+  duck: ['..yyy...', '.yykyo..', '.yyyyoo.', 'yyyyy...', 'yyyyyyy.', '.yyyyy..'],
+  sauropod: ['......gg', '......gk', '.....gg.', '.ggggg..', 'ggggggg.', 'gggggg..', '.g.g.g..'],
+  planet: ['...oooo...', '..oooooo..', 'eeeeeeeeee', '..oooooo..', '...oooo...'],
+  ant: ['k....k..', '.k..k...', 'kkkkkkk.', 'kk.kk.kk', '..k..k..'],
+  magnet: ['rr..rr', 'rr..rr', 'rr..rr', 'rr..rr', 'rrrrrr', '.rrrr.'],
+  volcano: ['...rr.....', '..r.or....', '....oo....', '...EooE...', '..EEEEEE..', '.EEEEEEEE.', 'EEEEEEEEEE'],
+  bed: ['w.......', 'w.......', 'wWWnnnnn', 'wnnnnnnn', 'nnnnnnnn', 'n......n'],
+  candle: ['..o..', '..y..', '.www.', '.www.', '.www.', '.www.', 'eeeee'],
+  link: ['.ee.....', 'e..e....', 'e..eee..', '.eee..e.', '....e..e', '....eee.'],
+  xmastree: ['...y....', '...G....', '..GGG...', '..GrG...', '.GGGGG..', '.GyGGrG.', 'GGGGGGG.', '...n....'],
+  kiwi: ['..nnnn..', '.ngggg n', 'nggwwggn', 'ngwkwkgn', 'nggwwggn', '.ngggg n', '..nnnn..'],
+  pineapple: ['..G.G...', '...GG...', '..GGGG..', '.yYyYyy.', '.YyYyYy.', '.yYyYyy.', '.YyYyYy.', '..yyyy..'],
+  mango: ['...G....', '..ooooy.', '.ooooyy.', 'oooooyy.', '.oooooy.', '..oooo..'],
+  cherry: ['....GG..', '...G.G..', '..G...G.', '.G....G.', 'rr...rr.', 'rrr..rrr', '.r....r.'],
+  pray: ['...ss...', '..ssss..', '..ssss..', '..ssss..', '.ssssss.', 'ssssssss'],
+  hero: ['..NNNN..', '..ssss..', '..kssk..', '.rssssr.', 'rrbbbbrr', 'rrbbbbrr', '..bbbb..', '..b..b..'],
+  galaxy: ['k.w...k.w', '.kpppkk..', 'kppwppk..', '.kpppk.w.', 'w.kkk....', '....w..w.'],
+  earth: ['..bbbb..', '.bggbbb.', 'bgggbbgb', 'bbgbbggb', 'bbbbbggb', '.bggbbb.', '..bbbb..'],
+  square: ['EEEEEEEE', 'EwwwwwwE', 'EwwwwwwE', 'EwwwwwwE', 'EwwwwwwE', 'EEEEEEEE'],
+  parking: ['bbbbbbbb', 'bwwwwbbb', 'bwbbbwbb', 'bwwwwbbb', 'bwbbbbbb', 'bwbbbbbb', 'bbbbbbbb'],
+  hen: ['...rr...', '..wwww..', '.wwkwwo.', 'wwwwww..', 'wwwwwww.', '.wwwww..', '..o.o...'],
+  meditate: ['...ss...', '..ssss..', '...ss...', '.pppppp.', 'pppppppp', 'ssppppss', 'pppppppp'],
+  trident: ['y.y.y', 'y.y.y', 'yyyyy', '..y..', '..y..', '..y..', '..y..'],
+  chain: ['ee.ee.ee', 'e.ee.ee.', '.ee.ee.e'],
+  fourstar: ['...y...', '...y...', '..yyy..', 'yyyyyyy', '..yyy..', '...y...', '...y...'],
+  pen: ['.......E', '......EE', '.....EE.', '....EE..', '...EE...', '..bb....', '.bb.....', 'k.......'],
+  shoe: ['........', '........', '.bb.....', '.bbb....', '.bbbbb..', 'bbwbbbbb', 'kkkkkkkk', '........'],
+  printer: ['...wwwww..', '...wkkkw..', '...wwwww..', '.EEEEEEEE.', 'EeeeeeeeeE', 'EeeeeeegeE', 'EeeeeeeeeE', 'EEwwwwwwEE', '..wkkkkw..', '..wwwwww..'],
+  ac: ['..kkkkkk..', '.kPPPPPPk.', 'kPppyypPPk', 'kPppyyppPk', 'kPyyyyyyPk', 'kPpyyyypPk', 'kPpyyyypPk', 'kPyyppyyPk', '.kPPPPPPk.', '..kkkkkk..'],
+  bubm: ['...bbbb...', '.bbwwbbbb.', '.bwwbbbbb.', 'bbwbbbbbbk', 'bbbbbbbbbk', 'bbbbbbbbbk', 'bbbbbbbbbk', '.bbbbbbbk.', '.kbbbbbkk.', '...kkkk...'],
+  snake: ['....GGGG..', '...GgggkG.', '...Ggggggr', '....GGGG..', '.GGGg.....', 'Ggggg.....', 'Gg..GGGG..', 'Gggggggggk', '.GGGGGGGG.', '..........'],
+  jq: ['....yy....', '....yy....', 'yyyyyyyyyy', '.yrryybby.', '..yyyyyy..', '..yyyyyy..', '.ybbyyrry.', 'yyyyyyyyyy', '....yy....', '....yy....'],
+  xq: ['..NNNNNN..', '.NwwwwwwN.', 'NwwRRRRwwN', 'NwRwwwwRwN', 'NwRwrrwRwN', 'NwRwrrwRwN', 'NwRwwwwRwN', 'NwwRRRRwwN', '.NwwwwwwN.', '..NNNNNN..'],
+  sling: ['nn......nn', 'nN......Nn', 'nNr....rNn', '.nNr..rNn.', '..nNrrNn..', '...nNNn...', '....nN....', '....nN....', '....nN....', '....NN....'],
+  vball: ['...kkkk...', '.kkwwyykk.', '.kwwwyyyk.', 'kbwwwwyyyk', 'kbbwwwwwyk', 'kwbbwwwwwk', 'kwwbbbwwwk', '.kwwwbbbk.', '.kkwwwwkk.', '...kkkk...'],
+  brick: ['rrrrkrrrrr', 'rRRRkrRRRR', 'kkkkkkkkkk', 'rrkrrrrkrr', 'RRkrRRRkrR', 'kkkkkkkkkk', 'rrrrkrrrrr', 'rRRRkrRRRR'],
+  dragon: ['......GG..', '.....GgGk.', '.....Ggggy', 'G...GGgg..', 'GG.GGgyg..', '.GGGgyyg..', '..GGgyg...', '...GGGg...', '...G..G...'],
+  back: ['...k......', '..kbk.....', '.kbbkkkkk.', 'kbbbbbbbbk', '.kbbkkkbbk', '..kbk..kbk', '...k...kbk', '.......kbk', '...kkkkbbk', '...kbbbbk.', '...kkkkk..'],
+  play: ['bb......', 'bbbb....', 'bbbbbb..', 'bbbbbbbb', 'bbbbbbbb', 'bbbbbb..', 'bbbb....', 'bb......'],
+  arrowu: ['....bb....', '...bbbb...', '..bbbbbb..', '.bbbbbbbb.', 'bbbbbbbbbb', '...bbbb...', '...bbbb...', '...bbbb...', '...bbbb...'],
+  arrowud: ['....bb....', '...bbbb...', '..bbbbbb..', '....bb....', '....bb....', '....bb....', '..bbbbbb..', '...bbbb...', '....bb....'],
+  arrowne: ['...bbbbbb', '.....bbbb', '....bbbbb', '...bbb.bb', '..bbb..bb', '.bbb.....', 'bbb......', 'bb.......'],
+  pause: ['bbb..bbb', 'bbb..bbb', 'bbb..bbb', 'bbb..bbb', 'bbb..bbb', 'bbb..bbb', 'bbb..bbb', 'bbb..bbb'],
+  rewind: ['....b...b.', '...bb..bb.', '..bbb.bbb.', '.bbbbbbbb.', '.bbbbbbbb.', '..bbb.bbb.', '...bb..bb.', '....b...b.'],
+  tools: ['ee......nn', 'eee....nn.', '.eee..nn..', '..eeenn...', '...enn....', '...nnee...', '..nn.eee..', '.nn...eee.', 'nn.....eee', 'n.......e.'],
+  woman: ['..NNNNNN..', '.NNssssNN.', '.NskssksN.', '.NssmmssN.', '.NNssssNN.', '.mmmmmmmm.', 'mmmmmmmmmm', 'mm.mmmm.mm', '...mmmm...', '...M..M...'],
+  sneeze: ['..yyyyyy..', '.yyyyyyyy.', 'yykyyyykyy', 'yyyyyyyyyy', 'yyyyyyywww', 'yyyyyywwww', '.yyyyyywww', '..yyyyyy..'],
+  dash: ['......cc..', '..ccccccc.', '......cc..', '.....cc...', 'cccccccc..', '.....cc...', '..cccccc..', '....cc....'],
+  tornado: ['eeeeeeeeee', '.eeEEEEee.', '..eeeeee..', '..eEEEe...', '...eeee...', '...eEe....', '....ee....', '.....e....'],
+  comet: ['......yyy.', '.....yyyyy', '....oyyyyy', '...ooyyyy.', '..oo.yyy..', '.oo.......', 'oo........', 'o.........'],
+  kangaroo: ['......nn..', '.....nnkn.', '.....nnnn.', '....nnn...', '...nnnn...', '..nnnnnn..', '.nnn.nn...', 'nn...nnn..', 'n...nn.nn.'],
+  door: ['.nnnnnnn.', '.nNNNNNn.', '.nNnnnNn.', '.nNnnnNn.', '.nNnnnyn.', '.nNnnnNn.', '.nNnnnNn.', '.nNNNNNn.', 'EEEEEEEEE'],
+  tower: ['....r....', '....e....', '...eee...', '...eEe...', '..eeeee..', '..eE.Ee..', '.eeeeeee.', '.eE...Ee.', 'eeE...Eee'],
+  temple: ['....ee....', '..eeeeee..', 'eeeeeeeeee', 'EEEEEEEEEE', '.w.w..w.w.', '.w.w..w.w.', '.w.w..w.w.', '.w.w..w.w.', 'eeeeeeeeee', 'EEEEEEEEEE'],
+  tent: ['....r.....', '....rr....', '...ooo....', '..ooNoo...', '.oooNooo..', 'ooooNNooo.', 'oooNNNoooo', 'GGGGGGGGGG'],
+  flashlight: ['.y........', 'yyy.......', '.yeeeeeee.', '.eeEeeeeE.', '.eeeeeeeE.', '.yeeeeeee.', 'yyy.......', '.y........'],
+  pizza: ['yyyyyyyyyy', 'SyryyyryS.', '.SyyyryS..', '.SyryyyS..', '..SyyyS...', '..SyrS....', '...SyS....', '....S.....'],
+  masks: ['bbbbb.....', 'bwbbwb....', 'bbbbbbmmmm', 'bbwwbbmwmm', '.bbbbmmmmm', '..bbbmmwwm', '.....mmmm.', '......mm..'],
+  pingpong: ['..rrrr....', '.rrrrrr...', '.rrrrrr...', '.rrrrrr...', '..rrrr.ww.', '...nn..ww.', '...nn.....', '...nn.....'],
+  penguin: ['...kkkk...', '..kkkkkk..', '..kwkkwk..', '..kwwwwk..', '.kkwyywkk.', '.kwwwwwwk.', '.kwwwwwwk.', '..kwwwwk..', '..oo..oo..'],
+  globe: ['..bbbb....', '.bggbbb...', 'bbggbbgb..', 'bbbgbbbgb.', 'bbbbbggbb.', 'bgbbbggbb.', '.bbbbbbb..', '..bbbb....'],
+  card: ['bbbbbbbbbb', 'bbbbbbbbbb', 'kkkkkkkkkk', 'bbbbbbbbbb', 'byybbbbbbb', 'bbbbbwwwbb', 'bbbbbbbbbb'],
+  owl: ['n......n', 'nn....nn', 'nnnnnnnn', 'nwwnnwwn', 'nwknnwkn', 'nnnyynnn', 'nNnnnnNn', '.nNnnNn.', '..yy.yy.'],
+  island: ['..GG.GG...', '.GGgGgGG..', '...GnG....', '....n.....', '....n.....', '..yyyyy...', 'bbyyyyyybb', 'bbbbbbbbbb'],
+  umbrella: ['....b.....', '..bbbbb...', '.bbbbbbb..', 'bbbbbbbbb.', 'b.b.e.b.b.', '....e.....', '....e.....', '....e.e...', '.....e....'],
+  satellite: ['ee......', 'eee..b..', '.eee..b.', '..eEe.b.', '...eEe..', '..eEEEe.', '.ee..eee', 'ee....ee'],
+  mute: ['....e.....', '...ee.....', 'eeeee.r..r', 'eeeee..rr.', 'eeeee..rr.', 'eeeee.r..r', '...ee.....', '....e.....'],
+  shack: ['....nn....', '...nNNn...', '..nNnnNn..', '.nNnnnnNn.', 'nNNNNNNNNn', '.nnnnnnnn.', '.nkknnNNn.', '.nnnnnNNn.', '.nnknnNNn.'],
+  unlock: ['..eeee....', '.e....e...', '.e........', '.e........', '.yyyyyyyy.', '.yyyyyyyy.', '.yyyNNyyy.', '.yyyNNyyy.', '.yyyyyyyy.', '.YYYYYYYY.'],
+  torii: ['rrrrrrrrrr', 'RrrrrrrrrR', '..r....r..', 'rrrrrrrrrr', '..r....r..', '..r....r..', '..r....r..', '..r....r..'],
+  coat: ['..n....n..', '.nnnyynnn.', 'nnnnyynnnn', 'nnnnyynnnn', 'n.nnyynn.n', 'n.nnnnnn.n', '..nnyynn..', '..nnnnnn..'],
+  lantern: ['...kk...', '..rrrr..', '.rryyrr.', '.ryyyyr.', '.ryyyyr.', '.rryyrr.', '..rrrr..', '...yy...'],
+  drops: ['..b.......', '.bbb...b..', '.bbb..bbb.', '..b...bbb.', '.......b..', '...b......', '..bbb.....', '...b......'],
+  question: ['..rrrr..', '.rr..rr.', '.....rr.', '....rr..', '...rr...', '...rr...', '........', '...rr...'],
+  tv: ['.k....k.', '..k..k..', 'eeeeeeee', 'ebbbbbbe', 'ebcbbbbe', 'ebbbbbbe', 'eeeeeeee', '.E....E.'],
+  diamondb: ['....b....', '...bcb...', '..bcccb..', '.bccbccb.', 'bccbwbccb', '.bccbccb.', '..bcccb..', '...bcb...', '....b....'],
+  wsquare: ['WWWWWWWW', 'WwwwwwwW', 'WwwwwwwW', 'WwwwwwwW', 'WwwwwwwW', 'WwwwwwwW', 'WwwwwwwW', 'WWWWWWWW'],
+  phoneoff: ['.EEEEE.', '.EkkkE.', '.EkkkE.', '.EkkkE.', '.EkkkE.', '.EEEEE.', '.EEeEE.'],
+  copyright: ['..oooo..', '.o....o.', 'o..oo..o', 'o.o....o', 'o.o....o', 'o..oo..o', '.o....o.', '..oooo..'],
+  wavy: ['..........', '.bb...bb..', 'b..b.b..b.', '....b....b', '..........'],
+  window: ['BBBBBBBBBB', 'BBBBBBwrwr', 'Bccccccccb', 'Bccccccccb', 'Bccccccccb', 'Bccccccccb', 'Bccccccccb', 'BBBBBBBBBB'],
+  sun: ['y...y...y', '.y.....y.', '...yyy...', '..yyyyy..', 'y.yyyyy.y', '..yyyyy..', '...yyy...', '.y.....y.', 'y...y...y']
+};
+// 同一張圖換顏色
+const PXVAR = {
+  bookr: ['bookb', { b: '#e04f3f', B: '#9c2a22' }], bookg: ['bookb', { b: '#6abe30', B: '#2f7a2a' }], booky: ['bookb', { b: '#ffd23f', B: '#c9952a' }],
+  pinkflower: ['tulip', { m: '#ffb3cf' }], potiong: ['potion', { r: '#6abe30' }],
+  doty: ['dotb', { b: '#ffd23f' }], doto: ['dotb', { b: '#f08a24' }], dotr: ['dotb', { b: '#e04f3f' }], medal1: ['medal', {}], medal2: ['medal', { y: '#d8dde6', Y: '#8a96a3' }], medal3: ['medal', { y: '#e09a5a', Y: '#9a5a2a' }], dotp: ['dotb', { b: '#9b6ad8' }], dotg: ['dotb', { b: '#6abe30' }], dropr: ['drop', { b: '#e04f3f' }], teacher: ['person', { b: '#ff7aa8', B: '#c43e6e', N: '#3a2418' }], kid: ['person', { b: '#6abe30', B: '#2f7a2a' }]
+};
+// emoji → 圖（emoji 不含 FE0F）
+const PXMAP = {
+  '\uE100': 'sling', '\uE101': 'xq', '\uE102': 'ac', '\uE103': 'jq', '\uE104': 'snake', '\uE105': 'bubm', '👟': 'shoe', '🥾': 'shoe', '🏐': 'vball', '🧱': 'brick', '🐉': 'dragon', '🐲': 'dragon', '🐇': 'rabbit', '↩': 'back', '🔙': 'back',
+  '🏁': 'flag', '⭐': 'star', '🌟': 'star', '★': 'star', '🎯': 'target', '🎨': 'palette', '✨': 'sparkle', '💫': 'sparkle', '⌨': 'keyboard', '✅': 'check', '✔': 'check',
+  '🎉': 'party', '🔑': 'key', '🗝': 'key', '🎵': 'note', '🎶': 'note', '🌿': 'herb', '🍀': 'herb', '🎬': 'clapper', '📦': 'box', '🏅': 'medal', '🎖': 'medal',
+  '🖱': 'mouse', '🛡': 'shield', '🎁': 'gift', '🐱': 'cat', '😺': 'cat', '💡': 'bulb', '🏫': 'school', '☁': 'cloud', '📚': 'books', '🖼': 'picture', '📜': 'scroll',
+  '🗡': 'sword', '⚔': 'swords', '🔥': 'fire', '🔍': 'magnifier', '🔎': 'magnifier', '🧐': 'magnifier', '💬': 'speech', '🗣': 'speech', '🔠': 'abc', '🔤': 'abc', '🔡': 'abc',
+  '🍃': 'leaf', '📖': 'bookopen', '🌀': 'swirl', '🪙': 'coin', '⚒': 'hammer', '🔨': 'hammer', '🌾': 'wheat', '🧩': 'puzzle', '🗑': 'trash', '🎓': 'gradcap',
+  '⚙': 'gear', '📐': 'ruler', '🧽': 'sponge', '👾': 'invader', '👑': 'crown', '❤': 'heart', '💚': 'heart', '🪧': 'sign', '🏠': 'house', '🔮': 'orb', '🎞': 'film',
+  '📷': 'camera', '📸': 'camera', '🎥': 'camera', '🪨': 'rock', '🍎': 'apple', '🪣': 'bucket', '📄': 'page', '📝': 'page', '🧾': 'page', '📰': 'page', '🗞': 'page', '📑': 'page',
+  '📊': 'chart', '✂': 'scissors', '🧪': 'potion', '⚽': 'ball', '👀': 'eyes', '🔢': 'digits', '🌱': 'sprout', '✏': 'pencil', '✍': 'pencil', '🤖': 'robot', '🏟': 'arena',
+  '💾': 'floppy', '🖨': 'printer', '💎': 'gem', '🔒': 'lock', '🔐': 'lock', '📘': 'bookb', '📕': 'bookr', '📗': 'bookg', '📒': 'booky', '🔁': 'repeat', '🔄': 'repeat', '🔀': 'repeat',
+  '💥': 'boom', '🎒': 'bag', '🏰': 'castle', '🏆': 'trophy', '📤': 'export', '❌': 'cross', '🔊': 'speaker', '🔉': 'speaker', '📢': 'megaphone', '📣': 'megaphone',
+  '🌲': 'pine', '🐶': 'dog', '🐛': 'bug', '🪑': 'chair', '🌳': 'tree', '💧': 'drop', '⚡': 'bolt', '⚠': 'warning', '🧰': 'toolbox', '❄': 'snow', '🧭': 'compass',
+  '🧹': 'broom', '🧸': 'bear', '⏳': 'hourglass', '⌛': 'hourglass', '🍌': 'banana', '🎂': 'cake', '🚀': 'rocket', '🍇': 'grapes', '🎮': 'gamepad', '🕹': 'gamepad',
+  '🎲': 'die', '🕸': 'web', '🧦': 'sock', '🍄': 'mushroom', '🐟': 'fish', '🐠': 'fish', '🥚': 'egg', '🐦': 'bird', '🌻': 'sunflower', '🌼': 'daisy', '🌷': 'tulip',
+  '🌸': 'pinkflower', '🦴': 'bone', '🍓': 'strawberry', '🍊': 'orange', '🍉': 'melon', '🥕': 'carrot', '🐌': 'snail', '🎩': 'tophat', '🚗': 'car', '🏖': 'beach',
+  '📋': 'clipboard', '🗒': 'clipboard', '🎤': 'mic', '🎙': 'mic', '👕': 'shirt', '⛄': 'snowman', '🔧': 'wrench', '🔩': 'wrench', '📌': 'pin', '📍': 'pin',
+  '🎈': 'balloon', '🐞': 'ladybug', '🏹': 'bow', '🪄': 'wand', '🪃': 'boomerang', '💣': 'bomb', '🍱': 'bento', '🗺': 'map', '🥋': 'gi', '💪': 'muscle', '🖤': 'ink',
+  '☀': 'sun', '🌞': 'sun',
+  '🔵': 'dotb', '🟡': 'doty', '🟠': 'doto', '🔴': 'dotr', '🔹': 'dotb', '😊': 'smile', '🙂': 'smile', '😄': 'grin', '😃': 'grin', '🤔': 'think', '😡': 'angry', '😠': 'angry', '😈': 'devil', '😵': 'dizzy', '👩‍🏫': 'teacher', '🧑‍🏫': 'teacher', '🧒': 'kid', '🏃': 'kid', '🚶': 'kid', '🧍': 'kid', '🙋': 'handopen', '✋': 'handopen', '🖐': 'handopen', '👋': 'handopen', '👆': 'point', '👉': 'point', '✊': 'fist', '👊': 'fist', '👍': 'thumb', '☄️': 'meteor', '☄': 'meteor', '✌': 'peace', '🛞': 'tire', '🗂': 'folder', '📂': 'folder', '📁': 'folder', '🖌': 'brush', '⏹': 'stop', '🏜': 'desert', '🏔': 'mountain', '⛰': 'mountain', '💤': 'zzz', '🐳': 'whale', '🌫': 'fog', '🧠': 'brain', '📽': 'camera', '🐘': 'elephant', '⏰': 'alarm', '⏱': 'alarm', '✉': 'envelope', '💌': 'envelope', '⏩': 'ffwd', '⏭': 'ffwd', '🏭': 'factory', '💻': 'laptop', '🖥': 'laptop', '➕': 'plus', '➖': 'minus', '🌗': 'halfmoon', '🫧': 'bubbles', '🪴': 'potplant', '🏷': 'tag', '❗': 'excl', '🥤': 'cup', '🧺': 'basket', '🏙': 'city', '📏': 'rulers', '🦇': 'bat', '🐙': 'octopus', '🚫': 'noentry', '⛔': 'noentry', '🚨': 'siren', '🌊': 'wave', '🏀': 'bball', '🎹': 'piano', '📅': 'calendar', '⛅': 'partcloud', '⚓': 'anchor', '🍽': 'plate', '🧮': 'abacus', '📥': 'inbox',
+  '🧚': 'fairy', '🐾': 'paw', '🐰': 'rabbit', '🌵': 'cactus', '🥬': 'lettuce', '🥦': 'broccoli', '🌽': 'corn', '🍆': 'eggplant', '🧅': 'onion', '🍐': 'pear', '🍑': 'peach', '🌑': 'darkmoon', '🕳': 'hole', '♻': 'recycle', '💍': 'ring', '🏺': 'vase', '🥫': 'can', '🧴': 'bottle', '🥛': 'milk', '🏞': 'park', '✈': 'plane', '🌙': 'moon', '🐄': 'cow', '🚲': 'bike', '🦈': 'shark', '🦋': 'butterfly', '🧼': 'soap', '🍪': 'cookie', '🔌': 'plug', '🪵': 'log', '🌹': 'rose', '🚒': 'firetruck', '🫐': 'blueberry', '🧢': 'capb', '🐥': 'chick', '🐤': 'chick', '🧙': 'wizard', '👻': 'ghost', '🦖': 'dino', '🧟': 'zombie', '🔺': 'triangle', '🌈': 'rainbow', '🚂': 'train', '🍜': 'noodles', '🌰': 'chestnut', '🫲': 'handopen', '🫱': 'handopen', '📳': 'phone', '📱': 'phone', '🙈': 'eyes', '👁': 'eyes', '🆓': 'freesign', '🪀': 'yoyo', '🪁': 'kite', '🥄': 'spoon', '🍵': 'tea', '🥢': 'chopsticks', '🔬': 'microscope', '🐷': 'pig', '🐢': 'turtle', '👸': 'princess', '🐺': 'wolf', '🦆': 'duck', '🦕': 'sauropod', '🪐': 'planet', '🐜': 'ant', '🧲': 'magnet', '🌋': 'volcano', '🛏': 'bed', '🕯': 'candle', '🔗': 'link', '🎄': 'xmastree', '🥝': 'kiwi', '🍍': 'pineapple', '🥭': 'mango', '🍒': 'cherry', '🤪': 'dizzy', '🙏': 'pray', '🦸': 'hero', '🌌': 'galaxy', '🌍': 'earth', '🌏': 'earth', '🔲': 'square', '🅿': 'parking', '🐔': 'hen', '🧘': 'meditate', '🔱': 'trident', '⛓': 'chain', '✦': 'fourstar', '🖋': 'pen', '🪟': 'window', '🥇': 'medal1', '🥈': 'medal2', '🥉': 'medal3',
+  '👩': 'woman', '🧑': 'kid', '▶': 'play', '◀': 'playl', '⬆': 'arrowu', '⬇': 'arrowd', '➡': 'arrowr', '⬅': 'arrowl', '↕': 'arrowud', '↔': 'arrowlr', '↗': 'arrowne', '↘': 'arrowse', '↙': 'arrowsw', '↖': 'arrownw', '⏸': 'pause', '⏪': 'rewind', '⏮': 'rewind', '🛠': 'tools', '🤧': 'sneeze', '💨': 'dash', '🌪': 'tornado', '☄': 'comet', '🩸': 'dropr', '🦘': 'kangaroo', '🚪': 'door', '🗼': 'tower', '🏛': 'temple', '⛺': 'tent', '🔦': 'flashlight', '🍕': 'pizza', '🎭': 'masks', '🏓': 'pingpong', '🐧': 'penguin', '🌐': 'globe', '💳': 'card', '🦉': 'owl', '🟣': 'dotp', '🟢': 'dotg', '🏝': 'island', '☔': 'umbrella', '☂': 'umbrella', '📡': 'satellite', '🔇': 'mute', '🏚': 'shack', '🔓': 'unlock', '⛩': 'torii', '🧥': 'coat', '👢': 'shoe', '🏮': 'lantern', '💦': 'drops', '❓': 'question', '❔': 'question', '📺': 'tv', '💠': 'diamondb', '⬜': 'wsquare', '📴': 'phoneoff', '©': 'copyright', '〰': 'wavy'
+};
+const PXIMG = {};
+// 旋轉／翻轉產生的箭頭
+const PXROT = { arrowd: ['arrowu', 2], arrowr: ['arrowu', 1], arrowl: ['arrowu', 3], arrowlr: ['arrowud', 1], arrowse: ['arrowne', 1], arrowsw: ['arrowne', 2], arrownw: ['arrowne', 3], playl: ['play', 2] };
+function pxRot(rows, n) { let r = rows; const w = Math.max(...r.map(x => x.length)); r = r.map(x => x.padEnd(w, '.')); for (let i = 0; i < n; i++) { const h = r.length, W = r[0].length, o = []; for (let x = 0; x < W; x++) { let line = ''; for (let y = h - 1; y >= 0; y--) line += r[y][x]; o.push(line); } r = o; } return r; }
+function pxCanvas(name) {
+  if (PXIMG[name]) return PXIMG[name];
+  const v = PXVAR[name], rt = PXROT[name], rows = rt ? pxRot(PXDEF[rt[0]], rt[1]) : PXDEF[v ? v[0] : name], pal = v ? Object.assign({}, PXPAL, v[1]) : PXPAL;
+  if (!rows) return null;
+  const w = Math.max(...rows.map(r => r.length)), h = rows.length, S = Math.max(w, h);
+  // 置中放進正方形，再自動加深色外框
+  const src = mk(S, S, P => P.map(rows, pal, Math.floor((S - w) / 2), Math.floor((S - h) / 2)));
+  const c = outlined(src);
+  PXIMG[name] = { c, url: c.toDataURL() };
+  return PXIMG[name];
+}
+const pxKey = e => e.replace(/️/g, '');
+// 節慶村用的圖示
+Object.assign(PXDEF, {
+  pumpkin: ['....GG....', '.....G....', '.oooOoooo.', 'oooOoOoooo', 'oyyoOoyyoo', 'oooooooooo', 'ooyyyyyyoo', 'oooyoyoyoo', '.oooooooo.', '..oooooo..'],
+  xtree: ['....y.....', '....G.....', '...GGG....', '..GrGGG...', '...GGG....', '..GGGyG...', '.GGGGGGG..', 'GGrGGGGyG.', '....nn....', '....nn....'],
+  firework: ['....y.....', '.m..y..b..', '..m.y.b...', '...myb....', 'yyyy.yyyy.', '...byr....', '..b.y.r...', '.b..y..r..', '....y.....', '..........'],
+  bouquet: ['.m..r..m..', 'mmmrrrmmm.', '.mrrmrrm..', '..mmmmm...', '...gGg....', '...gGg....', '..BBBBB...', '..BbBbB...', '...BBB....', '....B.....'],
+  zongzi: ['....G.....', '...GgG....', '...GgG....', '..GggGG...', '..GgggG...', '.GggyggG..', '.GgyyygG..', 'GggggggGG.', 'GGGGGGGGG.', '..........'],
+  mooncake: ['..........', '..oooooo..', '.oYYYYYYo.', 'oYyyyyyyYo', 'oYyYyyYyYo', 'oYyyYYyyYo', 'oYyYyyYyYo', 'oYyyyyyyYo', '.oYYYYYYo.', '..oooooo..'],
+  letter: ['..........', 'wwwwwwwwww', 'wEwwwwwwEw', 'wwEwwwwEww', 'wwwEmmEwww', 'wwwmmmmwww', 'wwwwmmwwww', 'wwwwwwwwww', 'EEEEEEEEEE', '..........']
+});
+Object.assign(PXDEF, {
+  feather: ['.......ww.', '.....wwWw.', '....wwWww.', '...wwWwww.', '..wwWwww..', '..wWwwww..', '..Wwwww...', '.EWwww....', '.E........', 'E.........'],
+  bell: ['....kk....', '...PppP...', '..PpppPP..', '..PpwpPP..', '..PpwpPP..', '..PppPPP..', '.PpppPPPP.', 'PPPPPPPPPP', '....yy....', '..........'],
+  storm: ['..EEEE....', '.EeeeeEE..', 'EeeeeeeeE.', 'EEEEEEEEEE', '...yy.yy..', '..yy.yy...', '.yyyyyyy..', '...yy.yy..', '..yy.yy...', '..y..y....'],
+  jelly: ['..........', '...oooo...', '..obbbbo..', '..bccbbb..', '..bcbbbb..', '.bbbbbbbb.', '.bbbbbbbb.', '.BbbbbbbB.', 'WWWWWWWWWW', '.WWWWWWWW.'],
+  onigiri: ['....ww....', '...wwww...', '...wwww...', '..wwwwww..', '..wwwwww..', '.wwwwwwww.', '.wwkkkkww.', 'wwwkkkkwww', 'wwwkkkkwww', '.wwkkkkww.'],
+  clover: ['..gg.gg...', '.gGgggGg..', '.ggggggg..', '..gggGg...', '.ggGgggg..', '.gGgggGg..', '..gg.Ggg..', '.....G....', '......G...', '......G...']
+});
+Object.assign(PXDEF, {
+  paw: ['..nn..nn..', '..nn..nn..', 'nn.nnnn.nn', 'nn.nnnn.nn', '..nnnnnn..', '.nnnnnnnn.', '.nnnnnnnn.', '.nnnnnnnn.', '..nn..nn..', '..........'],
+  tower: ['P.PP..PP.P', 'PPPPPPPPPP', '.WWWWWWWW.', '.WWkkkkWW.', '.WWWWWWWW.', '.WkWWWWkW.', '.WWWWWWWW.', '.WWWnnWWW.', '.WWnnnnWW.', '.WWnnnnWW.'],
+  arrup: ['....gg....', '...gggg...', '..gggggg..', '.gggggggg.', 'gggggggggg', '...gggg...', '...gggg...', '...gggg...', '...gggg...', '...gggg...']
+});
+Object.assign(PXDEF, {
+  panda: ['kk......kk', 'kkWWWWWWkk', '.WWWWWWWW.', '.WkkWWkkW.', '.WkkWWkkW.', '.WWWWWWWW.', '.WWWkkWWW.', '..WWWWWW..', '.kkkkkkkk.', '.kk....kk.'],
+  disk: ['kkkkkkkkkk', 'kWWWWWWWWk', 'kWPPPPPPWk', 'kWPPPPPPWk', 'kWPPPPPPWk', 'kWWWWWWWWk', 'kWWWWWgWWk', 'kkkkkkkkkk', '..........', '..........'],
+  eject: ['....kk....', '...kkkk...', '..kkkkkk..', '.kkkkkkkk.', 'kkkkkkkkkk', '..........', 'kkkkkkkkkk', 'kkkkkkkkkk', '..........', '..........'],
+  wifi: ['..........', '.gggggggg.', 'gg......gg', '..gggggg..', '.gg....gg.', '....gg....', '...gggg...', '....gg....', '..........', '..........'],
+  zip: ['..nnnnnn..', '..nPPPPn..', '.nnnkknnn.', '.nPPWkPPn.', '.nPPkWPPn.', '.nPPWkPPn.', '.nPPkWPPn.', '.nPPWkPPn.', '.nPPkkPPn.', '.nnnnnnnn.'],
+  phones: ['...kkkk...', '..k....k..', '.k......k.', '.k......k.', 'kk......kk', 'PP......PP', 'PP......PP', 'PP......PP', 'kk......kk', '..........']
+});
+Object.assign(PXDEF, {
+  mailbox: ['..........', '.rrrrrr...', 'rrrrrrrrgg', 'rWWWWWWrgg', 'rWkkkkWr..', 'rWWWWWWr..', 'rWkkkWWr..', 'rrrrrrrr..', '...nn.....', '...nn.....'],
+  gift: ['.rr....rr.', '..rr..rr..', 'PPPPrrPPPP', 'PPPPrrPPPP', '.WWWrrWWW.', '.WWWrrWWW.', '.rrrrrrrr.', '.WWWrrWWW.', '.WWWrrWWW.', '.WWWrrWWW.']
+});
+if (!PXMAP['🎁']) PXMAP['🎁'] = 'gift'; if (!PXMAP['📬']) PXMAP['📬'] = 'mailbox'; if (!PXMAP['📮']) PXMAP['📮'] = 'mailbox'; if (!PXMAP['📒']) PXMAP['📒'] = PXMAP['📖'];
+Object.assign(PXMAP, { '🐼': 'panda', '💽': 'disk', '⏏': 'eject', '📶': 'wifi', '🗜': 'zip', '🎧': 'phones', '🔆': PXMAP['💡'], '🎪': PXMAP['🎈'] || PXMAP['🎉'], '📧': PXMAP['✉'] || PXMAP['💌'] || PXMAP['📩'], '🐾': 'paw', '🗼': 'tower', '💗': 'heart', '⬆': 'arrup', '🪶': 'feather', '🔔': 'bell', '🌩': 'storm', '🍮': 'jelly', '🍘': 'onigiri', '🍀': 'clover', '🏮': 'lantern', '🎃': 'pumpkin', '🎄': 'xtree', '🎆': 'firework', '🎇': 'firework', '💐': 'bouquet', '🍙': 'zongzi', '🥮': 'mooncake', '💌': 'letter', '✉': 'letter' });
+Object.assign(PXDEF, { redpack: ['rrrrrrrr', 'rRRRRRRr', 'rrRyyRrr', 'rrryyrrr', 'rrryyrrr', 'rrrrrrrr', 'rrrrrrrr', 'rrrrrrrr', 'rrrrrrrr'], cracker: ['......y.', '.....y..', '..rr.n..', '..rrnrr.', '.nrrnrr.', '.rrnnrr.', '.rrn....', '..yn....'], drum: ['n........n', '.n......n.', '..nwwwwn..', '.wwwwwwww.', 'rwwwwwwwwr', 'ryrryrryrr', 'rrrrrrrrrr', 'ryrryrryrr', '.rrrrrrrr.'] });
+Object.assign(PXMAP, { '🧧': 'redpack', '🧨': 'cracker', '🥁': 'drum' });
+// ---------- 課堂遊戲新增的圖示（同一套調色盤）----------
+Object.assign(PXDEF, {
+  flagr: ['nrrr......', 'nrrrrrr...', 'nrrrrrrrr.', 'nrRrrrrrr.', 'nrRRrrr...', 'nrr.......', 'n.........', 'n.........', 'n.........', 'n.........'],
+  lion: ['.OOOOOOOO.', 'OOOyyyyOOO', 'OOyyyyyyOO', 'OykyyyykyO', 'OyyyyyyyyO', 'OyywkkwyyO', 'OOywwwwyOO', 'OOOyRRyOOO', '.OOOOOOOO.', '...OOOO...'],
+  frog: ['.gg....gg.', 'gwwg..gwwg', 'gwkggggkwg', 'gggggggggg', 'gggggggggg', 'gRggggggRg', 'ggRRRRRRgg', '.gggggggg.', '..gGGGGg..', '.gg....gg.'],
+  tiger: ['.o......o.', 'ooo.kk.ooo', '.oookkooo.', 'ookooooook', 'kokooookoo', 'ooowkkwook', 'kowwkkwwoo', '.owwwwwwo.', '..oowwoo..', '...oooo...'],
+  unicorn: ['.......y..', '......yy..', '..mm.ywww.', '.mpwwwwww.', '.mpwwwkww.', 'mpwwwwwwww', 'mpwwwwwwmm', '.mpwwwww..', '..pwwww...', '..wwwww...'],
+  koala: ['.ee....ee.', 'emme..emme', 'emeeeeeeme', '.eeeeeeee.', '.ekeeeeke.', '.eeekkeee.', '.eeekkeee.', '..eekkee..', '...eeee...', '..........'],
+  knot: ['Yn........', '.nY.......', '..nY.nYn..', '...nYn.nY.', '..nYnY.Yn.', '.nY.nYnY..', '.Yn..nY...', '..nYnY.nY.', '........nY', '.........n'],
+  crossr: ['rr......rr', 'rrr....rrr', '.rrr..rrr.', '..rrrrrr..', '...rrrr...', '...rrrr...', '..rrrrrr..', '.rrr..rrr.', 'rrr....rrr', 'rr......rr'],
+  scope: ['.......YY.', '......YbbY', '....yYYbbY', '...yyyYYY.', '..Yyyyy...', '.YYyy.....', '.nYn......', '.n.n......', 'n..n......', 'n...n.....'],
+  newb: ['.oooooooo.', 'oooooooooo', 'owooowowwo', 'owwoowowoo', 'owowowowwo', 'owoowwowoo', 'owooowowwo', 'oooooooooo', '.oooooooo.', '..........'],
+  chartup: ['k......rrr', 'k.......rr', 'k.....rr.r', 'k....r....', 'k.r.r.....', 'k.rr......', 'kr........', 'k.........', 'kkkkkkkkkk', '..........'],
+  shake: ['..........', '..........', 'bb......rr', 'bbbs..Srrr', 'bbsssSSSrr', 'bbssssSSrr', '.bsssSSSr.', '...ssSS...', '..........', '..........'],
+  wheel: ['...rrrr...', '.yyrwwrbb.', '.yywwwwbb.', 'gwwwkkwwwp', 'gwwkyykwwp', 'gwwkyykwwp', 'gwwwkkwwwp', '.oowwwwcc.', '.oomwwmcc.', '...mmmm...'],
+  moneybag: ['...nnnn...', '....YY....', '...nnnn...', '..nnyynn..', '.nnyyyynn.', '.nnynnnnn.', 'nnnyyyynnn', 'nnnnnnynnn', 'nnnyyyynnn', '.nnnyynnn.'],
+  pick: ['..eeeeee..', '.eWWWWWWe.', 'eWe.nn.eWe', 'ee..nn..ee', 'e...nn...e', '....nn....', '....nn....', '....nn....', '....nn....', '....NN....'],
+  people: ['..ss...ss.', '..ss...ss.', '.bbbb.rrrr', '.bbbb.rrrr', '.bssb.rssr', '..ss...ss.', '..BB...RR.', '..BB...RR.', '..........', '..........'],
+  shoot: ['...c....yy', '..c....yyy', '.c...cyyyy', '....c.yyy.', '...c.c.y..', '..c.c.....', '.c.c......', '..c.......', '.c........', '..........'],
+  scared: ['..cccccc..', '.cccccccc.', 'ccwwccwwcc', 'ccwkccwkcc', 'cyyccccyyc', 'yyyykkyyyy', 'yyykRRkyyy', 'yyykRRkyyy', '.yyykkyyy.', '..yyyyyy..'],
+  skull: ['..wwwwww..', '.wwwwwwww.', 'wwwwwwwwww', 'wkkwwwwkkw', 'wkkkwwkkkw', 'wwkwkkwkww', '.wwwkkwww.', '..wwwwww..', '..wkwkww..', '..wWwWww..'],
+  fencer: ['.........W', '...nn...W.', '..nssn.W..', '..ssss.W..', '...rr.yW..', '..rrrrs...', '..rr.y....', '..rr......', '..NN.N....', '.NN...N...'],
+  elf: ['..GGGG....', '.GGGGGG...', '.GyyyyG...', 'ssyssys...', '.sksks....', '.sssss....', '..ggg.....', '.ggggg....', '.sgggs....', '..N.N.....'],
+  mirror: ['..YYYY....', '.YccccY...', 'YcwwcccY..', 'YcwccccY..', 'YcccccwY..', 'YccccwcY..', '.YccccY...', '..YYYY....', '...YY.....', '...YY.....'],
+  vampire: ['.kkkkkkkk.', 'kkkkkkkkkk', 'kkwwkkwwkk', 'kwwwwwwwwk', 'kwrrwwrrwk', '.wwwwwwww.', '.wwRRRRww.', '..wwwwww..', '..wkwwkw..', 'RRrrrrrrRR'],
+  tengu: ['..kkkkkk..', '.rrrrrrrr.', 'rkkrrrrkkr', 'rrwkrrkwrr', 'rrrrRRrrrr', 'rrrrRRRRRR', 'rrrrRRrrrr', 'rrwkkkkwrr', '.rrrrrrrr.', '..rrrrrr..'],
+  eagle: ['...wwww...', '..wwwwww..', '..wkwwww..', 'yywwwwww..', 'yyywwwNN..', '...wwNNNN.', '..NNNNNNN.', '.NNNNNNNNN', '..NNNNNN..', '...yy.yy..'],
+  oni: ['w........w', 'ww.oooo.ww', '.wrrrrrrw.', '.rrrrrrrr.', 'rkkrrrrkkr', 'rrykrrkyrr', 'rrrrrrrrrr', 'rrwkkkkwrr', '.rwrrrrwr.', '..rrrrrr..'],
+  arrowsh: ['WW........', 'WWn.......', '..nn......', '...nn.....', '....nn.e..', '.....nnee.', '......nee.', '.....eeee.', '....eeeeee', '..........'],
+  raincl: ['...WWWW...', '.WWWWWWWW.', 'WWWWWWWWWW', 'eeeeeeeeee', '..........', '.b..b..b..', 'b..b..b...', '..b..b..b.', '.b..b..b..', '..........'],
+  fountain: ['....cc....', '..c.cc.c..', '.c.cccc.c.', '.c..cc..c.', '....cc....', 'eeeccccee.', '.eebbbbee.', '...eeee...', '...eeee...', '..EEEEEE..'],
+  relieved: ['..yyyyyy..', '.yyyyyyyy.', 'yyyyyyyyyy', 'ykkyyyykky', 'yyykyykyyy', 'ymyyyyyymy', 'yykyyyykyy', 'yyykkkkyyy', '.yyyyyyyy.', '..yyyyyy..'],
+  worried: ['..yyyyyy..', '.yyyyyyyy.', 'yykyyyykyy', 'ykkyyyykky', 'yykyyyykyy', 'yyyyyyyyyc', 'yyykkkkycc', 'yykyyyykcc', '.yyyyyyyy.', '..yyyyyy..'],
+  smug: ['..yyyyyy..', '.yyyyyyyy.', 'yyyyyyyyyy', 'ykkkyykkky', 'yywkyywkyy', 'yyyyyyyyyy', 'yyyyyyykyy', 'yykkkkkyyy', '.yyyyyyyy.', '..yyyyyy..'],
+  plusg: ['...gggg...', '...gwwg...', '...gwwg...', 'ggggwwgggg', 'gwwwwwwwwg', 'gwwwwwwwwg', 'ggggwwgggg', '...gwwg...', '...gwwg...', '...gggg...'],
+  flagw: ['nwwwwwww..', 'nwwwwwwww.', 'nwwwwwwww.', 'nwwwwwwww.', 'nwwwwwww..', 'n.........', 'n.........', 'n.........', 'n.........', 'n.........'],
+  squareb: ['bbbbbbbbbb', 'bccccccccB', 'bcbbbbbbbB', 'bcbbbbbbbB', 'bcbbbbbbbB', 'bcbbbbbbbB', 'bcbbbbbbbB', 'bcbbbbbbbB', 'bbbbbbbbbB', 'BBBBBBBBBB'],
+  bee: ['..cc.cc...', '.ccccccc..', '..ccccc.k.', '.yykyykyy.', 'yyykyykywk', 'yyykyykyyk', 'kyykyykyyy', '.yykyykyy.', '..........', '..........'],
+  hedge: ['..N.N.N...', '.NnNnNnN..', 'NnNnNnNnN.', 'nNnNnNnNss', 'NnNnNnNsks', 'nNnNnNssss', 'NnNnNsssk.', '.nnnnsss..', '..s...s...', '..........'],
+  axe: ['..WWW.nn..', '.WWWWWnn..', 'WWWWWWnn..', 'eWWWWWnnW.', '.eWWWWnnW.', '..eee.nn..', '......nn..', '......nn..', '......nn..', '......NN..'],
+  amulet: ['..BBBBBB..', '.BBBBBBBB.', 'BBwwwwwwBB', 'BwwccccwwB', 'BwccBBccwB', 'BwccBBccwB', 'BwwccccwwB', 'BBwwwwwwBB', '.BBBBBBBB.', '..BBBBBB..'],
+  beads: ['..nn.nn...', '.n.....n..', 'n.......n.', 'n.......n.', 'n.......n.', '.n.....n..', '..n...n...', '...nnn....', '....y.....', '...yyy....'],
+  pouch: ['..n....n..', '..nn..nn..', '...yyyy...', '..nnnnnn..', '.nnSSSnnn.', 'nnSnnnnnnn', 'nnnnnnnnnn', 'nnnnnnnnnn', '.nnnnnnnn.', '..NNNNNN..'],
+  crossy: ['....yy....', '....yy....', '.yyyyyyyy.', '.yyyyyyyy.', '....yy....', '....yy....', '....yy....', '....yy....', '....yy....', '..........'],
+  bandage: ['.......ss.', '......ssss', '.....sSsss', '....swwss.', '...swwSs..', '..sSwws...', '.ssswws...', 'sssSss....', 'ssss......', '.ss.......'],
+  cart: ['kk........', '.kbbbbbbbb', '.kbcbcbcb.', '.kbcbcbcb.', '..kbbbbbb.', '..k.......', '..kkkkkkk.', '..........', '..kk..kk..', '..kk..kk..'],
+  broken: ['.rrr..rrr.', 'rwrr.rrrrr', 'rrrr..rrrr', 'rrrrr.rrrr', 'rrrr.rrrrr', '.rrr..rrr.', '..rrr.rr..', '...r.rr...', '....r.....', '..........'],
+  coffin: ['..nnnnnn..', '.nNNNNNNn.', 'nNNNyyNNNn', 'nNNyyyyNNn', 'nNNNyyNNNn', '.nNNyyNNn.', '.nNNyyNNn.', '..nNNNNn..', '..nNNNNn..', '..nnnnnn..'],
+  sunrise: ['....y.....', '.y..y..y..', '..y...y...', '....oo....', '..oooooo..', '.oooooooo.', 'yyyyyyyyyy', 'bbbbbbbbbb', 'BBcBBBcBBB', '..........'],
+  sleepf: ['..yyyyyy.p', '.yyyyyypp.', 'yyyyyyyyyp', 'ykkyyyykky', 'yyyyyyyyyy', 'yyyyyyyyyy', 'yyyykkyyyy', 'yyyykkyyyy', '.yyyyyyyy.', '..yyyyyy..'],
+  wilt: ['..........', '.....GG...', '....G..G..', '....G..rr.', '....G.rRr.', '....G.rr..', '.nn.G.....', '..nnG.....', '....G..r..', '....G.....'],
+  horn: ['........yy', '......yyYy', '....yyyYYy', 'yyyyyyyYYy', 'YYyyyyyYYy', '....yyyYYy', '......yyYy', '........yy', '..........', '..........'],
+  ufo: ['...cccc...', '..cwcccc..', '..cwccgg..', '.cccccggc.', 'WWWWWWWWWW', 'eWWWWWWWWe', '.yeeyeeye.', '...y..y...', '..y....y..', '.y......y.'],
+  glove: ['..rrrrr...', '.rrrrrrrr.', 'rrrrrrrrrr', 'rrwrrrrrrr', 'rrrrrrrRRr', '.rrrrrrRrr', '.rRRRRrrr.', '..rrrrrr..', '..wwwwww..', '..wwwwww..'],
+  gorilla: ['..kkkkkk..', '.kEEEEEEk.', 'kEeeeeeeEk', 'kekeeeekek', 'keeeeeeeek', '.keekkeek.', '.keeeeeek.', '..kewwek..', '...kkkk...', '..........'],
+  ice: ['.cccccccc.', 'cwwccccccc', 'cwcccccccb', 'cccccccccb', 'cccccccccb', 'ccccccwccb', 'cccccwwccb', 'cccccccccb', 'cccccccccb', '.bbbbbbbb.'],
+  donut: ['..mmmmmm..', '.mmymmbmm.', 'mmmmmmmmmm', 'mbmm..mmym', 'mmm....mmm', 'nmy....mmn', 'nnmm..mmnn', 'nnnnnnnnnn', '.nnnnnnnn.', '..nnnnnn..'],
+  trap: ['..........', '...yyy....', '.WWWWWWWW.', 'WnnnnnnnnW', 'W.nnyynn.W', 'W.nnyynn.W', 'WnnnnnnnnW', 'NNNNNNNNNN', '..........', '..........'],
+  pie: ['..wwwwww..', '.wwwwwwww.', 'wwwwrrwwww', 'wwwwrrwwww', 'wwwwwwwwww', 'nYnYnYnYnY', '.YYYYYYYY.', '.WWWWWWWW.', '..........', '..........'],
+  chute: ['..rrwwrr..', '.rrrwwrrr.', 'rrrwwwwrrr', 'rrrwwwwrrr', 'k..k..k..k', '.k.k..k.k.', '..k.kk.k..', '...ssss...', '...bbbb...', '...bbbb...'],
+  moai: ['..eeeeee..', '..eeeeeee.', '..EEEEEEe.', '..kkeekke.', '..eeeeeee.', '..eeEEeee.', '..eeEEeee.', '..eEEEEee.', '..eeeeeee.', '.eeeeeeee.'],
+  slot: ['.rrrrrrrr.', 'rryyyyyyrr', 'rwwwwwwwrk', 'rwrwrwrwrk', 'rwrwrwrwrr', 'rwwwwwwwr.', 'rrrrrrrrr.', 'rrkkkkkrr.', 'rryyyyyrr.', 'rrrrrrrrr.'],
+  horse: ['......n.n.', '.....NnnN.', '....Nnnnn.', '...Nnnnknn', '...Nnnnnnn', '..Nnnnn.NN', '..Nnnnn...', '.Nnnnnn...', '.nnnnnn...', '..........'],
+  kart: ['..........', '....www...', '...wssw...', '...rrrr...', 'r.rrrrrrr.', 'rrryyrrrrr', 'rrryyrrrrr', 'kkk....kkk', 'kWk....kWk', 'kkk....kkk'],
+  magnet: ['WWWW..WWWW', 'WWWW..WWWW', 'rrrr..rrrr', 'rrrr..rrrr', 'rrrr..rrrr', 'rrrrrrrrrr', '.rrrrrrrr.', '..RRRRRR..', '..........', '..........'],
+  shieldx: ['bbbbbbbbbb', 'bccccccccb', 'bcwwccwwcb', 'bccwwwwccb', 'bcccwwcccb', 'bccwwwwccb', '.bwwccwwb.', '..bccccb..', '...bccb...', '....bb....'],
+  swap: ['....rr....', '....rrrr..', 'rrrrrrrrr.', 'rrrrrrrrr.', '....rrrr..', '..bbrr....', '.bbbb.....', '.bbbbbbbbb', '.bbbbbbbbb', '..bbbb....']
+});
+Object.assign(PXDEF, {
+  comet2: ['r...r.....', '.r..or..r.', '..orooo...', 'r.oryyoor.', '..ooyyyyo.', '.r.oyynnyo', '...oynNnny', '.r.oynnNny', '....oynnyo', '.....ooo..'],
+  wave2: ['...wwww...', '.wwccccw..', 'wcc...ccw.', 'cc.....cw.', 'cb....w...', 'bbb.......', 'bbbb...ww.', 'bBbbbbwwcc', 'bbBBbbbbbb', 'BBBBBBBBBB']
+});
+Object.assign(PXMAP, { '☄': 'comet2', '🌊': 'wave2' });
+Object.assign(PXMAP, { '🚩': 'flagr', '🦁': 'lion', '🐸': 'frog', '🐯': 'tiger', '🦄': 'unicorn', '🐨': 'koala', '🪢': 'knot', '✕': 'crossr', '✗': 'crossr', '✘': 'crossr', '✖': 'crossr', '✓': 'check',
+  '🔭': 'scope', '🆕': 'newb', '📈': 'chartup', '🤝': 'shake', '🎡': 'wheel', '💰': 'moneybag', '⛏': 'pick', '👥': 'people', '🌠': 'shoot', '😨': 'scared', '😱': 'scared', '💀': 'skull', '☠': 'skull', '🤺': 'fencer', '🧑‍🦰': 'fencer', '🧝': 'elf', '🪞': 'mirror',
+  '🧛': 'vampire', '👺': 'tengu', '🦅': 'eagle', '👹': 'oni', '➹': 'arrowsh', '🌧': 'raincl', '⛲': 'fountain', '😌': 'relieved', '😮‍💨': 'relieved', '😟': 'worried', '😏': 'smug', '✚': 'plusg', '🏳': 'flagw', '🟦': 'squareb', '🐝': 'bee', '🦔': 'hedge', '🪓': 'axe',
+  '🧿': 'amulet', '❤‍🔥': 'fire', '📿': 'beads', '👝': 'pouch', '✝': 'crossy', '🩹': 'bandage', '🛒': 'cart', '💔': 'broken', '⚰': 'coffin', '🌅': 'sunrise', '😴': 'sleepf', '🥀': 'wilt', '📯': 'horn', '🎺': 'horn', '🛸': 'ufo', '🥊': 'glove', '🦍': 'gorilla', '🧊': 'ice', '🍩': 'donut',
+  '🪤': 'trap', '🥧': 'pie', '🪂': 'chute', '🗿': 'moai', '🎰': 'slot', '🐴': 'horse', '🏎': 'kart', '🧲': 'magnet', '🔃': 'swap', '🤼': 'people' });
+const PX_RE = new RegExp('(' + Object.keys(PXMAP).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\uFE0F?').join('|') + ')', 'gu');
+const PX_TEST = new RegExp(PX_RE.source, 'u');
+
+// ---------- 網頁文字 ----------
+(() => {
+  const st = document.createElement('style');
+  st.textContent = `.pxe{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:center/contain no-repeat;image-rendering:pixelated;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;overflow:hidden;white-space:nowrap;line-height:1.15em;text-align:center;font-style:normal}
+  span.pxe,.pxe{display:inline-block!important;position:static!important;inset:auto!important;background-color:transparent!important;border:0!important;padding:0!important;margin:0 .04em!important;box-shadow:none!important;min-width:0!important;animation:none!important;font-size:inherit!important;text-decoration:none!important}`;
+  document.head.appendChild(st);
+})();
+const PX_SKIP = 'input,textarea,select,option,script,style,[contenteditable],.wdoc,.pxe,.nopx';
+function pxText(node) {
+  const t = node.nodeValue; if (!t || !PX_TEST.test(t)) return;
+  const par = node.parentNode; if (!par || (par.closest && par.closest(PX_SKIP))) return;
+  const frag = document.createDocumentFragment(); let last = 0;
+  t.replace(PX_RE, (m, _g, off) => {
+    const ic = pxCanvas(PXMAP[pxKey(m)]); if (!ic) return m;
+    if (off > last) frag.appendChild(document.createTextNode(t.slice(last, off)));
+    const sp = document.createElement('span'); sp.className = 'pxe'; sp.textContent = m; sp.style.backgroundImage = `url(${ic.url})`;
+    frag.appendChild(sp); last = off + m.length; return m;
+  });
+  if (!last) return;
+  if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+  par.replaceChild(frag, node);
+}
+function pxScan(root) {
+  if (!root) return;
+  if (root.nodeType === 3) return pxText(root);
+  if (root.nodeType !== 1 || (root.closest && root.closest(PX_SKIP))) return;
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+  let n; while ((n = tw.nextNode())) if (PX_TEST.test(n.nodeValue)) list.push(n);
+  list.forEach(pxText);
+}
+const pxSet = (e, url) => { const i = new Image(); i.src = url; PXIMG['@' + e] = { c: i, url }; PXMAP[pxKey(e)] = '@' + e; };
+const pxUrl = e => { const ic = pxCanvas(PXMAP[pxKey(e)] || e); return ic ? ic.url : ''; };
+(() => { const F = { 'volume-high': '🔊', 'volume-xmark': '🔇', expand: '🖥', compress: '⏏', 'chevron-down': '⬇', eye: '👁', 'eye-slash': '🙈', key: '🔑', plug: '🔌', 'file-pdf': '📄' }, st = document.createElement('style');
+  st.textContent = '.fa-solid{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em;background:center/contain no-repeat;image-rendering:pixelated}' + Object.entries(F).map(([k, e]) => `.fa-${k}{background-image:url(${pxUrl(e)})}`).join(''); document.head.appendChild(st); })();
+const pxObs = new MutationObserver(ms => {
+  for (const m of ms) {
+    if (m.type === 'characterData') pxText(m.target);
+    else m.addedNodes.forEach(pxScan);
+  }
+});
+pxObs.observe(document.body, { childList: true, subtree: true, characterData: true });
+pxScan(document.body);
+
+// ---------- 畫布 ----------
+(() => {
+  const C2 = CanvasRenderingContext2D.prototype, fill0 = C2.fillText;
+  C2.fillText = function (text, x, y, maxW) {
+    text = String(text);
+    if (!PX_TEST.test(text)) return fill0.call(this, text, x, y, maxW);
+    const size = parseFloat((/(\d+(?:\.\d+)?)px/.exec(this.font) || [0, 16])[1]);
+    const parts = []; let last = 0;
+    text.replace(PX_RE, (m, _g, off) => { if (off > last) parts.push(text.slice(last, off)); parts.push({ e: m }); last = off + m.length; return m; });
+    if (last < text.length) parts.push(text.slice(last));
+    const isz = size * 1.1, wOf = p => typeof p === 'string' ? this.measureText(p).width : isz;
+    const total = parts.reduce((s, p) => s + wOf(p), 0);
+    const al = this.textAlign, bl = this.textBaseline;
+    let cx = al === 'center' ? x - total / 2 : (al === 'right' || al === 'end') ? x - total : x;
+    const top = bl === 'middle' ? y - isz / 2 : (bl === 'top' || bl === 'hanging') ? y : y - isz * .85;
+    this.save(); this.textAlign = 'left';
+    parts.forEach(p => {
+      if (typeof p === 'string') { fill0.call(this, p, cx, y); cx += this.measureText(p).width; return; }
+      const ic = pxCanvas(PXMAP[pxKey(p.e)]);
+      if (ic) { const sm = this.imageSmoothingEnabled; this.imageSmoothingEnabled = false; this.drawImage(ic.c, Math.round(cx), Math.round(top), isz, isz); this.imageSmoothingEnabled = sm; }
+      else fill0.call(this, p.e, cx, y);
+      cx += isz;
+    });
+    this.restore();
+  };
+})();
+})();</script>
+<script>
+// 視窗比較矮時整頁縮小，下面的按鈕才不會被切到
+(() => { const a = document.getElementById('app'); let q = 0; const f = () => { q = 0; a.style.zoom = 1; if (document.body.dataset.mode === 'screen' && innerWidth > 900) a.style.zoom = Math.max(.6, Math.min(1, innerHeight / (a.offsetHeight + 24))); }, l = () => { if (!q) q = requestAnimationFrame(f); }; addEventListener('resize', l); addEventListener('beforeprint', () => { a.style.zoom = 1; }); addEventListener('afterprint', l); addEventListener('click', () => setTimeout(l, 60)); new MutationObserver(l).observe(document.body, { attributes: true, attributeFilter: ['data-has', 'data-mode', 'data-type', 'class'] }); l(); })();
+</script>
 </body>
 </html>
