@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 新的設定畫面排好之前先蓋住，不要讓人看到排到一半的樣子（整頁讀完一定會打開）
+        document.documentElement.classList.add('nlwait'); addEventListener('load', () => document.documentElement.classList.remove('nlwait'));
+    </script>
+    <style>html.nlwait{background:#fff6e5}html.nlwait body{opacity:0!important;pointer-events:none}html.nlwait::after{content:"準備中…";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#2b3a55;font:900 30px "Noto Sans TC","Microsoft JhengHei",sans-serif;opacity:0;animation:nlwaitIn .2s .5s forwards}@keyframes nlwaitIn{to{opacity:1}}</style>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
     <title>AI 智慧雙人拔河大對決</title>
@@ -1039,13 +1044,13 @@ ${JSON.stringify(list)}
                 <div><div class="font-black mb-2">公布答案後</div><div class="flex gap-2">${b(!TS.manual, 'manual', 0, '自動下一題')}${b(!!TS.manual, 'manual', 1, '等老師按')}</div></div></div>`;
         }
 
-        window.onload = function() {
+        document.addEventListener('DOMContentLoaded', () => {
             renderProviderUI();
             renderQuizSettings();
             NLX.setup({ menu: 'overlay', panel: 'setupSections', game: '', titleId: 'overlayTitle', descId: 'overlayDesc', title2: '怎麼玩', icon: `<svg viewBox="0 0 80 80" width="74" height="74" aria-hidden="true"><rect x="4" y="4" width="72" height="72" rx="18" fill="#cfe6ff" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M8 63h64" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 48h52" stroke="#c08a3e" stroke-width="5"/><g transform="translate(20,0) scale(1,1)"><circle cx="0" cy="36" r="7" fill="#ffd9b0" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M-7 34q7-9 14 0" fill="#6b3d1e" stroke="#2b3a55" stroke-width="3"/><path d="M-6 44h12l-3 15h-10z" fill="#ff7a8a" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 48l13 0" fill="none" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(60,0) scale(-1,1)"><circle cx="0" cy="36" r="7" fill="#ffd9b0" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M-7 34q7-9 14 0" fill="#6b3d1e" stroke="#2b3a55" stroke-width="3"/><path d="M-6 44h12l-3 15h-10z" fill="#4d96ff" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 48l13 0" fill="none" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M40 42v14" stroke="#e0453a" stroke-width="6"/></svg>`, start: () => startGame(true), useDemo: useDemoBank, demo: () => isDemoBank });
             document.getElementById('nlxGame').insertAdjacentHTML('afterbegin', '<div id="tugSet" class="nlxsub text-left"></div>'); renderTugSet();
             openMenuModal();
-        };
+        });
 
         function saveApiKeyFromModal() {
             // 去掉空白、換行、誤貼的引號
@@ -1953,7 +1958,8 @@ ${JSON.stringify(list)}
         }
     
         // 打開時：如果別的遊戲已經出好題庫，直接拿來用
-        window.addEventListener('load', () => setTimeout(() => {
+        document.addEventListener('DOMContentLoaded', () => { try { nlFirst(); } finally { document.documentElement.classList.remove('nlwait'); } });
+        function nlFirst() {
             if (lastSource || isQuestionActive) return;
             const s = NLB.load(); if (!s) return;
             lastSource = s.src; isDemoBank = false;
@@ -1962,7 +1968,7 @@ ${JSON.stringify(list)}
             currentQuestions = []; NLX.render();
             const tag = document.getElementById('topicTag'); if (tag) tag.innerText = s.src.type === 'pdf' ? `來源教冊：${s.src.name}` : `主題：${s.src.topic}`;
             regenMode = 'next';
-        }, 300));
+        }
     </script>
     <script>
     // =====================================================================

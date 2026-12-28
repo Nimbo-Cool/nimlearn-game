@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 新的設定畫面排好之前先蓋住，不要讓人看到排到一半的樣子（整頁讀完一定會打開）
+        document.documentElement.classList.add('nlwait'); addEventListener('load', () => document.documentElement.classList.remove('nlwait'));
+    </script>
+    <style>html.nlwait{background:#fff6e5}html.nlwait body{opacity:0!important;pointer-events:none}html.nlwait::after{content:"準備中…";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#2b3a55;font:900 30px "Noto Sans TC","Microsoft JhengHei",sans-serif;opacity:0;animation:nlwaitIn .2s .5s forwards}@keyframes nlwaitIn{to{opacity:1}}</style>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
     <title>AI 知識領土戰</title>
@@ -2286,14 +2291,14 @@ ${JSON.stringify(list)}
 
         window.addEventListener('resize', () => { if (game && !$('gameScreen').classList.contains('hidden')) renderBoard(); });
 
-        window.onload = function () {
+        document.addEventListener('DOMContentLoaded', () => {
             renderProviderUI();
             renderQuizSettings();
             renderGroupSettings();
             renderMute();
             showSetup();
             NLX.setup({ menu: 'menu', panel: 'setupPanel', game: 'groupCountBtns', titleId: 'menuTitle', descId: 'menuDesc', title2: '分組和比賽長度', icon: `<svg viewBox="0 0 80 80" width="74" height="74" aria-hidden="true"><rect x="4" y="4" width="72" height="72" rx="18" fill="#dff3d8" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="13" y="13" width="18" height="18" fill="#ff7a8a" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="31" y="13" width="18" height="18" fill="#ff7a8a" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="49" y="13" width="18" height="18" fill="#fff" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="13" y="31" width="18" height="18" fill="#fff" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="31" y="31" width="18" height="18" fill="#ffd25a" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="49" y="31" width="18" height="18" fill="#4d96ff" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="13" y="49" width="18" height="18" fill="#6bcb77" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="31" y="49" width="18" height="18" fill="#fff" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="49" y="49" width="18" height="18" fill="#4d96ff" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 8v18M58 9l12 5-12 5z" fill="#ff7a8a" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`, start: () => startGame('fresh'), useDemo: useDemoBank, demo: () => isDemoBank });
-        };
+        });
     </script>
 
     <script>
@@ -2339,12 +2344,13 @@ ${JSON.stringify(list)}
         }
     
         // 打開時：如果別的遊戲已經出好題庫，直接拿來用
-        window.addEventListener('load', () => setTimeout(() => {
+        document.addEventListener('DOMContentLoaded', () => { try { nlFirst(); } finally { document.documentElement.classList.remove('nlwait'); } });
+        function nlFirst() {
             if (bankSize() && !isDemoBank) return;
             const s = NLB.load(); if (!s) return;
             lastSource = s.src; isDemoBank = false;
             setBank(s.all);
-        }, 300));
+        }
     </script>
 </body>
 </html>

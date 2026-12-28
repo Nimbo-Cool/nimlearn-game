@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 新的設定畫面排好之前先蓋住，不要讓人看到排到一半的樣子（整頁讀完一定會打開）
+        document.documentElement.classList.add('nlwait'); addEventListener('load', () => document.documentElement.classList.remove('nlwait'));
+    </script>
+    <style>html.nlwait{background:#fff6e5}html.nlwait body{opacity:0!important;pointer-events:none}html.nlwait::after{content:"準備中…";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#2b3a55;font:900 30px "Noto Sans TC","Microsoft JhengHei",sans-serif;opacity:0;animation:nlwaitIn .2s .5s forwards}@keyframes nlwaitIn{to{opacity:1}}</style>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
     <title>AI 知識城堡戰</title>
@@ -3111,7 +3116,7 @@ ${JSON.stringify(list)}
         document.addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k) keys[k] = false; });
         window.addEventListener('blur', () => { clearInput(); if (gameVisible() && game.mode === 'play') togglePause(); });
 
-        window.onload = function () {
+        document.addEventListener('DOMContentLoaded', () => {
             renderProviderUI();
             renderQuizSettings();
             renderGroupSettings();
@@ -3119,7 +3124,7 @@ ${JSON.stringify(list)}
             bindPad();
             showSetup();
             NLX.setup({ menu: 'menu', panel: 'setupPanel', game: 'livesBtns', titleId: 'menuTitle', descId: 'menuDesc', title2: '闖關設定', icon: `<svg viewBox="0 0 80 80" width="74" height="74" aria-hidden="true"><rect x="4" y="4" width="72" height="72" rx="18" fill="#bfe8ff" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 62h68v2q0 11-12 11H18Q6 75 6 64z" fill="#6bcb77" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 62V34h6v5h5v-5h6v5h5v-5h6v28z" fill="#fff" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 62v-9q4-6 8 0v9" fill="#8a5a2b" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M54 34V17l12 5-12 5" fill="#ff7a8a" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="46" r="7" fill="#ffd9b0" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 43q8-12 16 0z" fill="#ff7a8a" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 54l-5 8M27 54l6 6" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="22" r="5" fill="#ffd25a" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`, start: () => startGame('fresh'), useDemo: useDemoBank, demo: () => isDemoBank });
-        };
+        });
     </script>
 
     <script>
@@ -3165,12 +3170,13 @@ ${JSON.stringify(list)}
         }
     
         // 打開時：如果別的遊戲已經出好題庫，直接拿來用
-        window.addEventListener('load', () => setTimeout(() => {
+        document.addEventListener('DOMContentLoaded', () => { try { nlFirst(); } finally { document.documentElement.classList.remove('nlwait'); } });
+        function nlFirst() {
             if (bankSize() && !isDemoBank) return;
             const s = NLB.load(); if (!s) return;
             lastSource = s.src; isDemoBank = false;
             setBank(s.all);
-        }, 300));
+        }
     </script>
 </body>
 </html>
