@@ -160,7 +160,7 @@ div:has(>#timePanel){position:relative}#timePanel:not(.hidden){position:absolute
 .kwide #nlxGame{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 26px;align-items:start}.kwide #nlxGame>*{margin:0!important}
 .kwide #nlxGame>*+*{border-left:3px dashed var(--line);padding-left:26px;align-self:stretch;align-content:start;gap:16px}
 .nlx .nlx-h [class*="text-"],.nlx #overlayDesc[class*="text-"]{color:#ffe3a3!important}
-.nlx #reviewList .text-white,.nlx #rankList .text-white{color:#fff!important}.nlx #reviewList .mx-2{color:var(--mut)!important}
+.nlx #reviewList .text-white,.nlx #rankList .text-white{color:#fff!important}.nlx #reviewList .mx-2{color:#6b5138!important}
 .nlx #nlxBank div[style*="5f6b84"]{color:#46536b!important;font-size:16.5px!important}
 .nlx .nlxbank .nlxrow{height:104px;overflow:hidden}.nlx .nlxbank .nlxrow>*{height:48px!important;min-height:0!important;display:flex!important;align-items:center;justify-content:center;font-size:16px!important}.nlx .nlxbank .nlxrow>#nlxSwap{display:none!important}
 .kwide{padding-top:6px!important;padding-bottom:4px!important}.kwide .nlcredit{margin-top:4px!important}
@@ -1183,13 +1183,13 @@ ${JSON.stringify(list)}
 let game = null, CUR = null, tierF = 0, editing = null;
 const TN = ['', '★', '★★', '★★★'], GNM = ['', '一', '二', '三', '四', '五', '六'], shelfGet = () => { try { return JSON.parse(localStorage.getItem('nl_shelf_v1')) || []; } catch (e) { return []; } }, shelfSet = v => localStorage.setItem('nl_shelf_v1', JSON.stringify(v));
 const labOf = s => s ? (s.src.name || s.src.topic) : '', cnt = a => [1, 2, 3].map(t => (a[t] || []).length), dlg = v => { $('newDlg').hidden = !v; if (v) { tab('pdf'); keyState(); } };
-const DEMO_BANK = { 1: [{"q": "水在一般情況下，溫度降到幾度會開始結冰？", "options": ["0℃", "10℃", "50℃", "100℃"], "answer": 0, "explanation": "水在 0℃ 開始結冰。", "point": "水的凝固"}, {"q": "太陽每天大約從哪個方向升起？", "options": ["東方", "西方", "南方", "北方"], "answer": 0, "explanation": "地球由西向東自轉，所以看起來太陽從東方升起。", "point": "太陽的方位"}, {"q": "人體用來呼吸、交換氣體的器官是？", "options": ["胃", "肺", "心臟", "腎臟"], "answer": 1, "explanation": "肺負責吸入氧氣、排出二氧化碳。", "point": "呼吸器官"}, {"q": "台灣最高的山是哪一座？", "options": ["玉山", "雪山", "阿里山", "合歡山"], "answer": 0, "explanation": "玉山是台灣最高峰。", "point": "台灣地理"}, {"q": "下列哪一種鳥「不會」飛？", "options": ["老鷹", "麻雀", "企鵝", "燕子"], "answer": 2, "explanation": "企鵝的翅膀像槳，用來游泳，不能飛。", "point": "動物特徵"}, {"q": "過馬路時，哪一個做法最安全？", "options": ["走斑馬線，看清楚左右再走", "邊走邊看手機", "從停著的車子中間衝出去", "跟同學賽跑過去"], "answer": 0, "explanation": "走斑馬線、停看聽，駕駛才看得到你。", "point": "交通安全"}, {"q": "「半信半疑」的意思最接近？", "options": ["有點相信，又有點懷疑", "完全相信", "完全不相信", "只聽了一半"], "answer": 0, "explanation": "一半相信、一半懷疑，就是還不太確定。", "point": "成語"}, {"q": "下列哪一個英文單字是「圖書館」？", "options": ["library", "kitchen", "hospital", "bakery"], "answer": 0, "explanation": "library 是圖書館，kitchen 是廚房。", "point": "英文單字"}, {"q": "飯前便後要洗手，最主要是為了？", "options": ["洗掉手上的細菌和髒東西", "讓手變白", "讓手變香", "節省時間"], "answer": 0, "explanation": "細菌會從手跑進嘴巴，洗手可以預防生病。", "point": "衛生習慣"}, {"q": "3 包餅乾，每包 8 片，一共有幾片？", "options": ["24 片", "11 片", "21 片", "32 片"], "answer": 0, "explanation": "3 × 8 = 24。", "point": "乘法應用"}, {"q": "下列哪一種垃圾可以回收？", "options": ["乾淨的寶特瓶", "用過的衛生紙", "吃剩的飯菜", "髒掉的紙尿褲"], "answer": 0, "explanation": "洗乾淨的寶特瓶可以回收再利用。", "point": "資源回收"}, {"q": "蝴蝶小時候是什麼樣子？", "options": ["毛毛蟲", "小蝴蝶", "蝌蚪", "小鳥"], "answer": 0, "explanation": "蝴蝶的一生：卵、幼蟲（毛毛蟲）、蛹、成蟲。", "point": "昆蟲的一生"}, {"q": "打雷閃電時，哪一個地方比較安全？", "options": ["堅固的室內", "大樹下", "空曠的操場", "游泳池裡"], "answer": 0, "explanation": "雷容易打到高的東西和空曠處的人，躲進室內最安全。", "point": "防災"}, {"q": "一個正方形有幾個直角？", "options": ["4 個", "3 個", "2 個", "1 個"], "answer": 0, "explanation": "正方形四個角都是直角。", "point": "圖形"}, {"q": "「I am hungry.」的意思是？", "options": ["我肚子餓了", "我很生氣", "我很高興", "我很累"], "answer": 0, "explanation": "hungry 是肚子餓；angry 才是生氣。", "point": "英文句子"}, {"q": "下列哪一個是「可再生」的能源？", "options": ["太陽能", "煤炭", "石油", "天然氣"], "answer": 0, "explanation": "太陽能用不完；煤、石油、天然氣用完就很難再有。", "point": "能源"}], 2: [{"q": "為什麼濕衣服晾在太陽下比較快乾？", "options": ["溫度高，水蒸發得比較快", "衣服會變輕", "風會停止", "水會變成冰"], "answer": 0, "explanation": "溫度越高，水蒸發得越快。", "point": "蒸發"}, {"q": "冰飲料的杯子外面出現小水珠，水珠是從哪裡來的？", "options": ["杯子裡的水滲出來", "空氣中的水蒸氣遇冷凝結", "冰塊直接跑出來", "杯子自己產生的"], "answer": 1, "explanation": "空氣中的水蒸氣碰到冰冷的杯壁，凝結成小水珠。", "point": "凝結"}, {"q": "下列哪一種材料最適合拿來做電線裡面的線？", "options": ["塑膠", "木頭", "銅", "橡皮"], "answer": 2, "explanation": "銅容易導電；外面包的塑膠不導電，用來保護人。", "point": "導電"}, {"q": "晚上看到月亮很亮，是因為？", "options": ["月亮自己會燃燒", "月亮反射太陽的光", "月亮反射地球的燈光", "月亮上有很多燈"], "answer": 1, "explanation": "月亮不會自己發光，是反射太陽光。", "point": "月亮的光"}, {"q": "仙人掌的葉子變成細細的針，最主要的好處是？", "options": ["減少水分散失", "讓它長得更快", "吸引蝴蝶", "讓它浮在水上"], "answer": 0, "explanation": "沙漠很乾，葉子變成針可以減少水分蒸發，也能保護自己。", "point": "植物的適應"}, {"q": "小明 7 點 40 分出門，走了 25 分鐘到學校，到校時是幾點幾分？", "options": ["8 點 5 分", "7 點 65 分", "8 點 15 分", "7 點 55 分"], "answer": 0, "explanation": "40 + 25 = 65 分，65 分＝1 小時 5 分，所以是 8 點 5 分。", "point": "時間計算"}, {"q": "「他做事總是虎頭蛇尾」，意思是他？", "options": ["一開始很認真，後來就隨便", "做事很勇敢", "很喜歡動物", "從頭到尾都認真"], "answer": 0, "explanation": "開頭像老虎一樣大，結尾像蛇尾巴一樣細，比喻有始無終。", "point": "成語"}, {"q": "同樣一杯糖，放進熱水和冷水，哪一杯通常溶得比較快？", "options": ["熱水", "冷水", "一樣快", "都不會溶解"], "answer": 0, "explanation": "水溫越高，糖通常溶解得越快。", "point": "溶解"}, {"q": "網路上有陌生人要你的電話和地址，怎麼做最好？", "options": ["不給，並告訴爸媽或老師", "給他，因為他很有禮貌", "只給電話就好", "反過來要他的"], "answer": 0, "explanation": "個人資料不要給陌生人，遇到了要告訴大人。", "point": "網路安全"}, {"q": "把長方形的長變成 2 倍、寬不變，面積會變成幾倍？", "options": ["2 倍", "4 倍", "不變", "3 倍"], "answer": 0, "explanation": "面積＝長 × 寬，只有長變 2 倍，面積就變 2 倍。", "point": "面積"}, {"q": "「She ___ to school every day.」空格應該填？", "options": ["goes", "go", "going", "gone"], "answer": 0, "explanation": "主詞 she 是第三人稱單數，現在式動詞要加 es。", "point": "英文文法"}, {"q": "為什麼冬天常看到有些植物的葉子掉光？", "options": ["減少水分蒸發，度過寒冷", "被動物全部吃掉", "葉子要去別的地方", "因為植物死掉了"], "answer": 0, "explanation": "落葉可以減少水分和養分的消耗，春天會再長出新葉。", "point": "植物過冬"}, {"q": "台灣夏天常有颱風，颱風來之前做什麼最好？", "options": ["把陽台的花盆收進來", "去海邊看大浪", "打開所有窗戶", "到河邊露營"], "answer": 0, "explanation": "強風會把花盆吹落砸傷人，要先收好。", "point": "防颱準備"}, {"q": "一張披薩平分成 8 片，吃了 2 片，吃掉的是整張的？", "options": ["四分之一", "二分之一", "八分之一", "三分之一"], "answer": 0, "explanation": "2/8 可以約成 1/4。", "point": "分數"}, {"q": "鐵門上常常要刷油漆，最主要是為了？", "options": ["不讓鐵碰到水和空氣，防止生鏽", "讓門變重", "讓門變涼", "讓鐵可以導電"], "answer": 0, "explanation": "鐵碰到水和氧氣容易生鏽，油漆能把它們隔開。", "point": "生鏽"}, {"q": "有人在走廊奔跑撞到你，你跌倒流血了，第一步應該？", "options": ["告訴老師並到健康中心處理", "追上去推回來", "當作沒事繼續玩", "用髒手摸傷口"], "answer": 0, "explanation": "先處理傷口、讓老師知道，最安全。", "point": "受傷處理"}], 3: [{"q": "同樣大小的木塊和鐵塊放進水裡，木塊浮、鐵塊沉，主要是因為？", "options": ["同樣大小時，木塊比較輕", "木塊的顏色比較淺", "鐵塊的形狀比較方", "水比較喜歡木頭"], "answer": 0, "explanation": "同樣體積下，木頭比水輕所以浮，鐵比水重所以沉。", "point": "浮與沉"}, {"q": "地震時躲在堅固的桌子底下，最主要是為了？", "options": ["保護頭部，避免被掉落物砸傷", "桌子下面比較涼", "比較容易被找到", "桌子可以讓地震停止"], "answer": 0, "explanation": "地震時掉落物很危險，要先保護頭頸部。", "point": "地震避難"}, {"q": "把一盆植物放在完全沒有光的櫃子裡兩個星期，最可能？", "options": ["長得更綠更壯", "葉子變黃、變得虛弱", "開出很多花", "完全沒有改變"], "answer": 1, "explanation": "植物需要光才能製造養分，長期沒光會變黃、虛弱。", "point": "光合作用"}, {"q": "冬天摸鐵欄杆比摸木頭椅子覺得更冰，主要原因是？", "options": ["鐵欄杆的溫度一定比較低", "鐵比木頭更快把手上的熱傳走", "木頭會自己發熱", "鐵欄杆上都有結冰"], "answer": 1, "explanation": "兩個溫度可能一樣，但金屬傳熱快，手的熱很快被帶走。", "point": "熱的傳導"}, {"q": "雨後的彩虹，是陽光經過什麼而分出不同顏色？", "options": ["空氣中的小水滴", "雲的影子", "吹過的風", "樹葉"], "answer": 0, "explanation": "陽光穿過小水滴時會轉彎（折射），分成不同顏色。", "point": "彩虹"}, {"q": "想知道「種子發芽需不需要水」，哪一種實驗最公平？", "options": ["兩杯相同種子，一杯加水、一杯不加，其他都一樣", "兩杯不同種子，都加水", "一杯放室內、一杯放室外，都不加水", "只種一杯，每天多加一點水"], "answer": 0, "explanation": "公平的實驗一次只改變一個條件，這裡只改變「有沒有水」。", "point": "實驗設計"}, {"q": "一件 400 元的衣服先打 8 折，再折 20 元，要付多少元？", "options": ["300 元", "320 元", "380 元", "304 元"], "answer": 0, "explanation": "400 × 0.8 = 320，再減 20 = 300。", "point": "折扣"}, {"q": "如果把水溝裡的青蛙全部抓走，最可能發生什麼事？", "options": ["蚊蟲變多", "蚊蟲變少", "水變乾淨", "什麼都不會改變"], "answer": 0, "explanation": "青蛙會吃蚊蟲，青蛙不見了，蚊蟲就少了天敵。", "point": "食物鏈"}, {"q": "看到一則「吃香蕉可以治百病」的網路文章，怎麼做最聰明？", "options": ["查查政府或醫院的網站怎麼說", "馬上轉傳給全家", "每天只吃香蕉", "因為有很多人按讚，所以相信"], "answer": 0, "explanation": "按讚多不代表是真的，要找可靠的來源查證。", "point": "假訊息查證"}, {"q": "甲比乙高，丙比乙矮，丁比甲高。誰最矮？", "options": ["丙", "甲", "乙", "丁"], "answer": 0, "explanation": "從高到矮：丁、甲、乙、丙，丙最矮。", "point": "邏輯推理"}, {"q": "「塞翁失馬，焉知非福」最適合拿來安慰哪一種人？", "options": ["比賽輸了，卻因此發現自己的弱點", "撿到錢想占為己有", "每天準時上學", "正在開心慶祝的人"], "answer": 0, "explanation": "這句話是說壞事有時候會帶來好結果。", "point": "成語運用"}, {"q": "房間裡有 3 盞燈，想省電又看得清楚寫功課，怎麼做最好？", "options": ["只開書桌的燈和一盞大燈", "三盞全開，再開窗簾", "全部關掉", "整天都開著，人出門也不關"], "answer": 0, "explanation": "需要的地方開燈，兼顧眼睛健康和省電。", "point": "節能"}, {"q": "影子在中午最短，主要是因為中午的太陽？", "options": ["位置最高", "離地球最近", "最熱", "最大"], "answer": 0, "explanation": "太陽越高，影子越短；早上和傍晚太陽低，影子長。", "point": "影子與太陽"}, {"q": "一個水龍頭每分鐘漏 5 滴水，一小時漏幾滴？", "options": ["300 滴", "60 滴", "65 滴", "500 滴"], "answer": 0, "explanation": "一小時 60 分鐘，5 × 60 = 300。", "point": "單位換算"}, {"q": "數列 2、5、11、23，下一個數最可能是？", "options": ["47", "46", "35", "34"], "answer": 0, "explanation": "規律是「前一個數 × 2 再加 1」：23 × 2 + 1 = 47。", "point": "找規律"}, {"q": "密碼怎麼設最安全？", "options": ["用不容易猜到的字母加數字，而且不告訴別人", "用自己的生日", "用 123456", "寫在便條紙貼在螢幕上"], "answer": 0, "explanation": "生日和連續數字最容易被猜到。", "point": "密碼安全"}] };
+const DEMO_BANK = { 1: [{"q": "一杯水放進冷凍庫，隔天最可能變成什麼？", "options": ["糖水", "水蒸氣", "冰塊", "還是水"], "answer": 2, "explanation": "溫度低到 0℃ 以下，水會結成冰。"}, {"q": "太陽早上從東邊升起，傍晚會從哪一邊落下？", "options": ["西邊", "東邊", "南邊", "北邊"], "answer": 0, "explanation": "地球自轉，讓太陽看起來從東邊移到西邊。"}, {"q": "跑步以後喘得很厲害，是哪個器官在忙著換氣？", "options": ["胃", "肺", "腎臟", "大腦"], "answer": 1, "explanation": "肺負責吸進氧氣、排出二氧化碳。"}, {"q": "下列哪一種鳥「不會」飛？", "options": ["燕子", "麻雀", "老鷹", "企鵝"], "answer": 3, "explanation": "企鵝的翅膀像槳，用來游泳，不能飛。"}, {"q": "過馬路時，哪一個做法最安全？", "options": ["走斑馬線並左右看", "邊看手機邊慢慢走", "從停著的車中間穿過", "看到沒車就直接衝"], "answer": 0, "explanation": "走斑馬線、停看聽，駕駛才看得到你。"}, {"q": "「半信半疑」的意思最接近哪一個？", "options": ["完全都相信", "一點也不信", "只聽了一半", "不太確定真假"], "answer": 3, "explanation": "一半相信、一半懷疑，就是還不確定。"}, {"q": "library 是什麼地方？", "options": ["廚房", "醫院", "圖書館", "麵包店"], "answer": 2, "explanation": "library 是圖書館，kitchen 是廚房。"}, {"q": "吃飯前為什麼要先洗手？", "options": ["讓手變得比較白", "洗掉手上的細菌", "讓手比較有力氣", "讓飯菜變得更香"], "answer": 1, "explanation": "細菌會從手跑進嘴巴，洗手可以預防生病。"}, {"q": "3 包餅乾，每包 8 片，一共有幾片？", "options": ["11 片", "21 片", "24 片", "32 片"], "answer": 2, "explanation": "3 × 8 = 24。"}, {"q": "下列哪一種垃圾可以回收？", "options": ["用過的衛生紙", "吃剩的便當菜", "沾滿油的紙巾", "洗乾淨的寶特瓶"], "answer": 3, "explanation": "洗乾淨的寶特瓶可以回收再利用。"}, {"q": "毛毛蟲結蛹以後，最可能變成什麼？", "options": ["蝴蝶", "青蛙", "蚯蚓", "蜘蛛"], "answer": 0, "explanation": "蝴蝶的一生：卵、幼蟲、蛹、成蟲。"}, {"q": "打雷的時候，躲在哪裡比較安全？", "options": ["高高的大樹下", "堅固的房子裡", "空曠的操場上", "戶外的游泳池"], "answer": 1, "explanation": "雷容易打到高的東西和空曠處的人，躲進室內最安全。"}, {"q": "一個正方形有幾個直角？", "options": ["3 個", "4 個", "2 個", "1 個"], "answer": 1, "explanation": "正方形的四個角都是直角。"}, {"q": "「I am hungry.」是什麼意思？", "options": ["我肚子餓了", "我很生氣", "我很高興", "我覺得很累"], "answer": 0, "explanation": "hungry 是肚子餓；angry 才是生氣。"}, {"q": "下列哪一種能源不怕用完？", "options": ["煤炭", "石油", "太陽能", "天然氣"], "answer": 2, "explanation": "太陽一直都在；煤、石油、天然氣用掉就很難再有。"}, {"q": "想知道今天外面有多熱，要用哪一種工具？", "options": ["直尺", "磅秤", "量角器", "溫度計"], "answer": 3, "explanation": "溫度計可以量冷熱的程度。"}, {"q": "1 公尺等於幾公分？", "options": ["10 公分", "1000 公分", "60 公分", "100 公分"], "answer": 3, "explanation": "1 公尺 = 100 公分。"}, {"q": "「弟弟的臉紅得像蘋果」，這句話用了哪一種寫法？", "options": ["設問", "譬喻", "對話", "倒數"], "answer": 1, "explanation": "用「像」把臉比成蘋果，就是譬喻。"}, {"q": "磁鐵可以吸住下列哪一樣東西？", "options": ["鐵釘", "木筷", "橡皮擦", "玻璃杯"], "answer": 0, "explanation": "磁鐵會吸鐵做的東西。"}, {"q": "一天有 24 小時，半天是幾小時？", "options": ["6 小時", "10 小時", "12 小時", "20 小時"], "answer": 2, "explanation": "24 ÷ 2 = 12。"}, {"q": "同學在操場跌倒了，哪一句話最體貼？", "options": ["走路怎麼不看路", "你還好嗎？我扶你", "快起來別擋路", "哈哈，好好笑"], "answer": 1, "explanation": "先關心對方有沒有受傷。"}, {"q": "植物的哪個部位，主要負責從土裡吸水？", "options": ["根", "葉子", "花", "果實"], "answer": 0, "explanation": "根長在土裡，會吸收水分和養分。"}, {"q": "下列哪一個數最大？", "options": ["0.35", "0.08", "0.6", "0.9"], "answer": 3, "explanation": "先比小數第一位：9 最大，所以 0.9 最大。"}, {"q": "家裡的電器冒煙了，小朋友第一步要做什麼？", "options": ["拿水潑上去降溫", "靠近看哪裡在冒煙", "離開並馬上叫大人", "用手摸看看燙不燙"], "answer": 2, "explanation": "電器碰水可能觸電，先離開危險的地方再找大人。"}], 2: [{"q": "為什麼濕衣服晾在太陽下比較快乾？", "options": ["溫度高，水蒸發快", "陽光把水推出去", "陽光讓衣服變輕", "陽光把水變成冰"], "answer": 0, "explanation": "溫度越高，水蒸發得越快。"}, {"q": "冰飲料的杯子外面有小水珠，水是從哪裡來的？", "options": ["杯子裡滲出的水", "冰塊噴出的碎屑", "空氣中的水蒸氣", "桌面流上來的水"], "answer": 2, "explanation": "空氣中的水蒸氣碰到冰冷的杯子，凝結成小水珠。"}, {"q": "電線裡面是銅，外面包一層塑膠。塑膠的用處是？", "options": ["讓電跑得更快", "讓電線比較重", "讓銅線會發光", "不讓電碰到人"], "answer": 3, "explanation": "塑膠不導電，包在外面可以保護人。"}, {"q": "晚上的月亮看起來很亮，主要是因為？", "options": ["自己會燃燒發光", "反射太陽的光", "反射城市的燈光", "離地球特別近"], "answer": 1, "explanation": "月亮自己不會發光，我們看到的是它反射的太陽光。"}, {"q": "仙人掌的葉子變成細針，在沙漠裡最大的好處是？", "options": ["讓它長得更快", "減少水分散失", "吸引蝴蝶來吃", "可以浮在水上"], "answer": 1, "explanation": "葉子越小，蒸發掉的水越少，也能保護自己。"}, {"q": "小明 7 點 40 分出門，走 25 分鐘到學校。到校是幾點？", "options": ["7 點 65 分", "8 點 15 分", "8 點 5 分", "7 點 55 分"], "answer": 2, "explanation": "40 + 25 = 65 分，就是 1 小時 5 分。"}, {"q": "「他做事常常虎頭蛇尾」，是說他怎麼樣？", "options": ["開始認真，後來隨便", "開始隨便，後來認真", "做事勇敢，不怕困難", "很喜歡老虎和蛇"], "answer": 0, "explanation": "開頭像老虎那麼大，結尾像蛇尾那麼細，有始無終。"}, {"q": "想讓糖快一點溶在水裡，哪個方法最有效？", "options": ["多加幾顆冰塊", "換成比較高的杯子", "放著完全不要動", "用熱水並攪拌"], "answer": 3, "explanation": "水溫高、再加上攪拌，糖溶得比較快。"}, {"q": "網友一直問你讀哪間學校，怎麼做最好？", "options": ["只說學校的第一個字", "先問他，再告訴他", "用私訊偷偷告訴他", "不說，並告訴大人"], "answer": 3, "explanation": "學校也是個人資料，不要給網路上的陌生人。"}, {"q": "長方形的長變成 2 倍、寬不變，面積會變成幾倍？", "options": ["2 倍", "4 倍", "3 倍", "沒有變"], "answer": 0, "explanation": "面積 = 長 × 寬，只有長變 2 倍，面積就變 2 倍。"}, {"q": "「She ___ to school every day.」空格要填哪一個？", "options": ["go", "going", "goes", "gone"], "answer": 2, "explanation": "She 是第三人稱單數，go 要變成 goes。"}, {"q": "颱風快來了，先做哪一件事最要緊？", "options": ["到海邊拍大浪照片", "把陽台的花盆收好", "把窗戶全部打開", "去河邊露營玩水"], "answer": 1, "explanation": "強風會把花盆吹落砸到人，要先收好。"}, {"q": "一張披薩平分成 8 片，吃了 2 片，是整張的幾分之幾？", "options": ["四分之一", "二分之一", "八分之一", "三分之一"], "answer": 0, "explanation": "2/8 可以約成 1/4。"}, {"q": "鐵門要刷上油漆，最主要是為了什麼？", "options": ["讓門變重，不怕風吹", "讓門變軟，比較好開", "隔開水和空氣，防鏽", "讓門變冷，夏天涼爽"], "answer": 2, "explanation": "鐵碰到水和空氣容易生鏽，油漆可以把它們隔開。"}, {"q": "小明說「重的東西一定會沉」。哪個例子可以說明他錯了？", "options": ["小石頭沉到水底", "鐵釘沉到水底", "硬幣沉到水底", "大木頭浮在水面上"], "answer": 3, "explanation": "只要有一個重的東西會浮，這句話就不對。"}, {"q": "兩盆一樣的豆苗，一盆放窗邊，一盆放櫃子裡。兩星期後？", "options": ["窗邊的變黃變弱", "櫃子裡的變黃變弱", "兩盆長得一模一樣", "櫃子裡的開出花來"], "answer": 1, "explanation": "植物需要光來製造養分，沒有光會變黃、變弱。"}, {"q": "手電筒離牆壁越遠，牆上的光圈會怎麼變？", "options": ["變小、變亮", "變大、變亮", "變大、變暗", "變小、變暗"], "answer": 2, "explanation": "光散得更開，照到的範圍變大，每個地方就變暗。"}, {"q": "「鳥」和「羽毛」的關係，就像「魚」和什麼？", "options": ["海水", "鱗片", "釣竿", "魚缸"], "answer": 1, "explanation": "羽毛長在鳥身上，鱗片長在魚身上。"}, {"q": "一本書 120 頁，已經看了一半又 10 頁，還剩幾頁？", "options": ["50 頁", "60 頁", "70 頁", "40 頁"], "answer": 0, "explanation": "看了 60 + 10 = 70 頁，120 - 70 = 50。"}, {"q": "公車每 15 分鐘一班，9 點 10 分剛開走一班。下一班大約幾點？", "options": ["9 點 15 分", "9 點 30 分", "10 點 10 分", "9 點 25 分"], "answer": 3, "explanation": "9 點 10 分再過 15 分鐘，就是 9 點 25 分。"}, {"q": "路面結冰時，車子容易打滑，主要是因為？", "options": ["摩擦力變小", "車子變重了", "輪子變大了", "空氣變少了"], "answer": 0, "explanation": "冰面很滑，輪子抓不住地面。"}, {"q": "房間裡在放音樂，把門關上以後聽起來變小聲，是因為？", "options": ["音樂自己變小聲了", "時間變得比較慢", "門擋住一部分聲音", "房間的空氣不見了"], "answer": 2, "explanation": "聲音碰到門會被擋住，傳出來的就變少。"}, {"q": "「雖然下大雨，＿＿他還是準時到了。」要填哪一個？", "options": ["所以", "但是", "因為", "而且"], "answer": 1, "explanation": "「雖然……但是……」表示前後相反。"}, {"q": "有人說「全班都愛吃辣」。要證明不對，只要找到什麼？", "options": ["一個愛吃辣的同學", "一包很辣的餅乾", "全班同學的名單", "一個不吃辣的同學"], "answer": 3, "explanation": "「全班都」只要有一個人不是，就不成立。"}], 3: [{"q": "同樣大的木塊和鐵塊放進水裡，木塊浮、鐵塊沉，是因為？", "options": ["木塊的顏色比較淺", "一樣大時木塊比較輕", "鐵塊的形狀比較方", "鐵塊摸起來比較冰"], "answer": 1, "explanation": "一樣大的木頭比水輕，會浮；鐵比水重，會沉。"}, {"q": "鐵欄杆和木椅的溫度一樣，摸起來鐵比較冰，為什麼？", "options": ["鐵很快把手的熱傳走", "木頭自己會發出熱", "鐵的裡面藏著冷氣", "木頭的顏色比較深"], "answer": 0, "explanation": "金屬傳熱快，手的熱很快被帶走，就覺得冰。"}, {"q": "想知道「種子發芽需不需要水」，怎麼做才公平？", "options": ["種子不同，水量一樣", "地點不同，水量也不同", "只有水不同，其他一樣", "只種一盆，每天多加水"], "answer": 2, "explanation": "公平的實驗，一次只改變一個條件。"}, {"q": "一件 400 元的衣服先打 8 折，再折 20 元，要付多少？", "options": ["320 元", "380 元", "304 元", "300 元"], "answer": 3, "explanation": "400 × 0.8 = 320，再減 20 = 300。"}, {"q": "水池裡的青蛙全部被抓走，最可能先發生什麼事？", "options": ["蚊蟲變少", "水變乾淨", "蚊蟲變多", "蛇變多了"], "answer": 2, "explanation": "青蛙會吃蚊蟲，青蛙不見了，蚊蟲就少了天敵。"}, {"q": "「吃香蕉能治百病」的貼文有一萬個讚，怎麼做最好？", "options": ["到醫院網站查查看", "馬上轉給全家人看", "相信它，因為讚很多", "每天只吃香蕉試試"], "answer": 0, "explanation": "按讚多不代表是真的，要找可靠的來源查證。"}, {"q": "甲比乙高，丙比乙矮，丁比甲高。誰最矮？", "options": ["甲", "乙", "丁", "丙"], "answer": 3, "explanation": "從高到矮是丁、甲、乙、丙。"}, {"q": "影子在中午最短，主要是因為中午的太陽？", "options": ["離地球最近", "位置最高", "溫度最高", "看起來最大"], "answer": 1, "explanation": "太陽越高，影子越短；早上和傍晚太陽低，影子就長。"}, {"q": "水龍頭每分鐘漏 5 滴水，2 小時一共漏幾滴？", "options": ["600 滴", "300 滴", "100 滴", "700 滴"], "answer": 0, "explanation": "2 小時是 120 分鐘，5 × 120 = 600。"}, {"q": "數列 2、5、11、23，下一個數最可能是？", "options": ["46", "35", "47", "34"], "answer": 2, "explanation": "規律是「前一個數 × 2 再加 1」，23 × 2 + 1 = 47。"}, {"q": "三杯一樣的熱水：甲沒蓋，乙蓋紙，丙蓋上蓋子再包毛巾。十分鐘後哪杯最熱？", "options": ["甲", "乙", "三杯一樣", "丙"], "answer": 3, "explanation": "蓋子和毛巾都能減少熱跑掉，丙保溫最好。"}, {"q": "斜坡高 10、20、30 公分，小車滑了 30、60、90 公分。高 40 公分時最可能滑多遠？", "options": ["90 公分", "120 公分", "100 公分", "150 公分"], "answer": 1, "explanation": "每高 10 公分就多滑 30 公分，90 + 30 = 120。"}, {"q": "同一張桌子量了三次：80、81、95 公分。哪一次最可能量錯？", "options": ["80 公分那次", "81 公分那次", "三次都沒量錯", "95 公分那次"], "answer": 3, "explanation": "80 和 81 很接近，95 差太多，最可能量錯。"}, {"q": "買 3 枝 25 元的筆，付 100 元，老闆找回 25 元。哪個說法對？", "options": ["少找 10 元", "多找 10 元", "剛好找對", "少找 25 元"], "answer": 2, "explanation": "3 × 25 = 75，100 - 75 = 25，沒有找錯。"}, {"q": "糖在其中一盒。紅盒寫「在這裡」，藍盒寫「不在這裡」，綠盒寫「不在紅盒」。只有一句是真的，糖在哪？", "options": ["紅盒", "藍盒", "綠盒", "都不可能"], "answer": 1, "explanation": "在藍盒時，只有綠盒說的是真的。在紅盒或綠盒，都會有兩句是真的。"}, {"q": "「塞翁失馬，焉知非福」最適合拿來安慰誰？", "options": ["比賽輸了很難過的人", "撿到錢想留下的人", "每天準時上學的人", "得第一名很開心的人"], "answer": 0, "explanation": "這句話是說，壞事以後也可能帶來好結果。"}, {"q": "28 個人要搭車，一台車最多坐 5 人，至少要幾台？", "options": ["5 台", "4 台", "6 台", "7 台"], "answer": 2, "explanation": "5 台只能坐 25 人，剩 3 人還要再一台。"}, {"q": "冰塊融化成水，放回冷凍庫又結成冰。這說明水的狀態改變以後？", "options": ["只能改變一次", "可以再變回來", "水會越變越多", "會變成別的東西"], "answer": 1, "explanation": "冰和水是同一種東西，溫度變了就能互相變換。"}, {"q": "圖書館平日開到 5 點，假日開到 4 點，星期一休館。星期六 4 點半能進去嗎？", "options": ["可以，開到 5 點", "可以，假日比較晚關", "不能，星期六休館", "不能，已經關門了"], "answer": 3, "explanation": "星期六是假日，只開到 4 點。"}, {"q": "正方形的邊長變成 2 倍，面積會變成幾倍？", "options": ["4 倍", "2 倍", "3 倍", "8 倍"], "answer": 0, "explanation": "長和寬都變 2 倍，2 × 2 = 4。"}, {"q": "新聞說「常喝牛奶的小孩比較高」。要相信以前，最該先問什麼？", "options": ["這篇新聞有多少人按讚", "記者自己喜不喜歡牛奶", "有沒有跟不喝的人比過", "照片裡的牛奶是哪一牌"], "answer": 2, "explanation": "要有比較，才知道是不是牛奶的關係。"}, {"q": "小美 10 歲，媽媽 36 歲。幾年後，媽媽的年齡剛好是小美的 3 倍？", "options": ["2 年後", "3 年後", "4 年後", "6 年後"], "answer": 1, "explanation": "3 年後小美 13 歲、媽媽 39 歲，13 × 3 = 39。"}, {"q": "小安排在小平前面，小平排在小宏前面。小宜排在小平後面，但不是最後一個。誰排第三？", "options": ["小宜", "小安", "小平", "小宏"], "answer": 0, "explanation": "順序是小安、小平、小宜、小宏。"}, {"q": "一圈操場 200 公尺。5 分鐘內，小明跑 4 圈，小華跑 2 圈。小明多跑幾公尺？", "options": ["200 公尺", "800 公尺", "1200 公尺", "400 公尺"], "answer": 3, "explanation": "多跑 4 - 2 = 2 圈，2 × 200 = 400 公尺。"}] };
 function curRead() { try { const s = JSON.parse(localStorage.getItem('nl_shared_bank_v1')); return s && s.src && s.all ? s : null; } catch (e) { return null; } }
 function saveCur() { NLB.save(CUR.src, CUR.all); CUR = curRead(); renderAll(); }
 function renderAll() { renderShelf(); renderEdit(); }
 function renderShelf() {
   let L = shelfGet(); if (CUR && !L.some(x => x.label === labOf(CUR))) { L.unshift({ label: labOf(CUR), grade: CUR.grade, at: CUR.at, src: CUR.src, all: CUR.all }); shelfSet(L.slice(0, 12)); }
-  $('shelf').innerHTML = L.length ? L.map((x, i) => { const on = CUR && x.label === labOf(CUR), c = cnt(x.all), d = new Date(x.at || 0); return `<div class="bk ${on ? 'on' : ''}">${on ? '<span class="tagon">今天用這份</span>' : ''}<div class="n">${escapeHtml(x.label)}</div><div class="i">${x.grade ? GNM[x.grade] + '年級　' : ''}${c[0] + c[1] + c[2]} 題　${d.getMonth() + 1}/${d.getDate()}</div><div class="r"><button type="button" class="sm ${on ? '' : 'y'}" ${on ? 'disabled style="opacity:.45"' : ''} onclick="useShelf(${i})">${on ? '使用中' : '今天用這份'}</button><button type="button" class="sm" onclick="delShelf(${i})">刪除</button></div></div>`; }).join('') : '<p style="color:var(--mut)">還沒有題庫。做一份新的，或先用內建的 48 題試玩。</p><button type="button" class="big b" style="margin-bottom:14px" onclick="useDemo()">放入內建 48 題</button>';
+  $('shelf').innerHTML = L.length ? L.map((x, i) => { const on = CUR && x.label === labOf(CUR), c = cnt(x.all), d = new Date(x.at || 0); return `<div class="bk ${on ? 'on' : ''}">${on ? '<span class="tagon">今天用這份</span>' : ''}<div class="n">${escapeHtml(x.label)}</div><div class="i">${x.grade ? GNM[x.grade] + '年級　' : ''}${c[0] + c[1] + c[2]} 題　${d.getMonth() + 1}/${d.getDate()}</div><div class="r"><button type="button" class="sm ${on ? '' : 'y'}" ${on ? 'disabled style="opacity:.45"' : ''} onclick="useShelf(${i})">${on ? '使用中' : '今天用這份'}</button><button type="button" class="sm" onclick="delShelf(${i})">刪除</button></div></div>`; }).join('') : '<p style="color:var(--mut)">還沒有題庫。做一份新的，或先用內建的 72 題試玩。</p><button type="button" class="big b" style="margin-bottom:14px" onclick="useDemo()">放入內建 48 題</button>';
 }
 function useShelf(i) { const x = shelfGet()[i]; NLB.save(x.src, x.all); CUR = curRead(); tierF = 0; renderAll(); toast(`換成「${x.label}」了`); }
 function delShelf(i) { const L = shelfGet(), x = L[i]; if (!confirm(`要刪除「${x.label}」嗎？刪掉就找不回來了。`)) return; L.splice(i, 1); shelfSet(L); if (CUR && labOf(CUR) === x.label) { localStorage.removeItem('nl_shared_bank_v1'); CUR = null; } renderAll(); }
@@ -1846,7 +1846,7 @@ pxScan(document.body);
 <script>
 // =====================================================================
 //  出題引擎（所有題庫遊戲共用）
-//  ‧出題先用最聰明的免費模型（Gemini 3.8 Flash → 4 Hydrogen → 3.6 Flash），免費次數用完才換 Flash-Lite，過了重算時間會自動換回來
+//  ‧出題用穩定的 Gemini 3.6 Flash；25 秒沒有動靜就同時請下一個模型一起出，誰先寫好用誰的（3.8 Flash 免費版常塞車，放在最後）
 //  ‧每一題先抽好「題型＋情境」再請 AI 寫，題目才不會每次都長得一樣
 //  ‧教材切段輪流出題；出過的知識點記在電腦裡，換一批題庫也不會再考一次
 //  ‧補題看的是「還沒出過的題目」剩幾題，補進來的新題會先出
@@ -1855,50 +1855,66 @@ pxScan(document.body);
   const RD = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, WR = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
   const NAME = { 'gemini-3.8-flash': 'Gemini 3.8 Flash', 'gemini-4-hydrogen': 'Gemini 4 Hydrogen', 'gemini-3.6-flash': 'Gemini 3.6 Flash', 'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite', 'gemini-3.1-flash-lite': 'Gemini 3.1 Flash-Lite', 'gemini-flash-latest': 'Gemini Flash（最新版）', 'gemini-flash-lite-latest': 'Gemini Flash-Lite（最新版）' };
   const ROLE = {
-    make: ['gemini-3.8-flash', 'gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest'],
-    check: ['gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash', 'gemini-flash-lite-latest'],
-    check2: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.6-flash', 'gemini-4-hydrogen']
-  };
-  const lite = m => /lite/.test(m), CK = 'nl_gm_cool_v1', noThink = new Set(); let role = 'make', used = '';
+    make: ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.8-flash'],
+    check: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash', 'gemini-flash-lite-latest'],
+    check2: ['gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-3.6-flash']
+  }, HEDGE = window.__nlHedge || 25000, LIMIT = { make: 75000, check: 45000, check2: 45000 };   // 換人一起出的時間、最多等多久
+  const lite = m => /lite/.test(m), CK = 'nl_gm_cool_v1', noThink = new Set(); let role = 'make', used = '', lv = 'medium';
   // 每日免費次數在美國太平洋時間半夜重算
   const toReset = () => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()), n = t => +p.find(x => x.type === t).value; return ((24 - n('hour')) * 60 - n('minute') + 2) * 60000; };
-  const cool = (m, ms, day) => { const C = RD(CK, {}); C[m] = [Date.now() + ms, day ? 1 : 0]; WR(CK, C); }, coolOf = m => { const c = RD(CK, {})[m]; return c && c[0] > Date.now() ? c : null; };
-  async function ask(model, text, level) {
-    const cfg = { responseMimeType: 'application/json' }; if (!noThink.has(model)) cfg.thinkingConfig = { thinkingLevel: level };
-    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 110000); let r;
-    try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify({ contents: [{ parts: [{ text }] }], generationConfig: cfg }) }); }
-    catch (e) { return e.name === 'AbortError' ? { status: 408, msg: `${NAME[model] || model} 太久沒回應` } : { status: 0, msg: '網路連不到 Gemini（可能被學校網路/防火牆擋住，或目前離線）' }; } finally { clearTimeout(tm); }
-    const d = await r.json().catch(() => ({})); if (r.ok) return { ok: 1, text: (d.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('') };
-    return { status: r.status, msg: d.error?.message || `HTTP ${r.status}`, why: JSON.stringify(d.error || {}) };
+  const cool = (m, ms, day) => { const C = RD(CK, {}); C[m] = [Date.now() + ms, day || 0]; WR(CK, C); }, coolOf = m => { const c = RD(CK, {})[m]; return c && c[0] > Date.now() ? c : null; };
+  async function ask(model, text, level, ac) {
+    const cfg = { responseMimeType: 'application/json' }; if (!noThink.has(model)) cfg.thinkingConfig = { thinkingLevel: level }; let r;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify({ contents: [{ parts: [{ text }] }], generationConfig: cfg }) });
+      const d = await r.json().catch(e => { if (e.name === 'AbortError') throw e; return {}; }); if (r.ok) return { ok: 1, text: (d.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('') };
+      return { status: r.status, msg: d.error?.message || `HTTP ${r.status}`, why: JSON.stringify(d.error || {}) };
+    } catch (e) { return e.name === 'AbortError' ? { status: 408, msg: `${NAME[model] || model} 太久沒回應` } : { status: 0, msg: '網路連不到 Gemini（可能被學校網路/防火牆擋住，或目前離線）' }; }
   }
-  const call0 = callGeminiRaw;
+  const call0 = callGeminiRaw, using = new Map(); let nid = 0;   // 現在正在用哪些模型，顯示在等待畫面
+  const note = (id, t) => { t ? using.set(id, t) : using.delete(id); window.__nlNote = using.size ? '\n' + [...new Set([...using.values()].flat())].join('、') : ''; };
+  // 一輪：先請第一個模型；它失敗就馬上換下一個，太久沒動靜就多請一個一起跑，第一個交卷的就用
+  const race = (L, text, R, level, until, st) => new Promise((ok, no) => {
+    const live = new Map(); let i = 0, over = false, tick = 0, near = 0;
+    const end = (f, v) => { if (over) return; over = true; clearTimeout(tick); clearTimeout(near); live.forEach(ac => ac.abort()); f(v); };
+    const next = () => { while (i < L.length) { const m = L[i++], c = coolOf(m); if (c && !(st.force && c[1] === 2)) { if (c[1] === 2) st.busy = true; else st.limited = true; if (c[1] === 1) st.daily = true; continue; } go(m); return true; } return false; };
+    const hedge = () => { clearTimeout(tick); tick = setTimeout(() => { if (!over && next()) hedge(); }, HEDGE); };
+    const go = async m => {
+      const ac = new AbortController(); live.set(m, ac); if (R === 'make') note(st.id, [...live.keys()].map(x => '正在用 ' + (NAME[x] || x)));
+      const res = await ask(m, text, lite(m) ? 'low' : level, ac); if (over) return; live.delete(m);
+      if (res.ok && res.text) { workingModel = m; if (R === 'make') used = m; return end(ok, res.text); }
+      if (res.ok) st.last = 'AI 沒有回傳內容（可能被安全過濾擋下），請換個主題或教材再試。';
+      else {
+        st.last = res.msg; const d = (res.why || '') + res.msg;
+        if (/API_KEY_INVALID|API key not valid/i.test(d) || res.status === 401) return end(no, new Error('API Key 無效：請重新複製完整的 Gemini Key（AIza 開頭）。'));
+        if (res.status === 403) return end(no, new Error('這把 API Key 沒有權限（可能被停用、限制了網域，或專案未開通）。原始訊息：' + res.msg));
+        if (res.status === 400 && /thinking/i.test(d) && !noThink.has(m)) { noThink.add(m); return go(m); }
+        if (res.status === 0) st.net = (st.net || 0) + 1; if (st.net >= 2) return end(no, new Error(res.msg));
+        if (res.status === 429) { st.limited = true; const day = /per ?day/i.test(d) || /limit: 0\b/.test(d); if (day) { st.daily = true; cool(m, toReset(), 1); } else { const s = /retryDelay\W+(\d+)/.exec(d); cool(m, Math.min(70, (s ? +s[1] : 30) + 2) * 1000); } }
+        else if (res.status === 404) cool(m, 3 * 864e5); else if (res.status >= 500 || res.status === 408) { st.busy = true; cool(m, 45000, 2); }
+      }
+      if (next()) hedge(); else if (!live.size) end(ok, null);
+    };
+    near = setTimeout(() => { st.slow = true; st.busy = true; live.forEach((ac, m) => cool(m, 60000, 2)); end(ok, null); }, Math.max(3000, until - Date.now()));
+    if (next()) hedge(); else end(ok, null);
+  });
   callGeminiRaw = async function (text, retries = 3, quiet = false, deep = false) {
     if (provider !== 'gemini') return call0(text, retries, quiet, deep); if (!apiKey) throw new Error('請先在上方框框中輸入或貼上 Gemini API Key！');
-    const R = role; role = 'make'; const L = ROLE[R], say = (a, b) => { if (!quiet && typeof showLoadingIfOpen === 'function') showLoadingIfOpen(a, b); }; let last = '', limited = false, daily = false;
-    for (let round = 0; round < 3; round++) {
-      for (const m of L) {
-        const c = coolOf(m); if (c) { limited = true; if (c[1]) daily = true; continue; }
-        for (let i = 0; i < 2; i++) {
-          const res = await ask(m, text, lite(m) ? 'low' : 'medium');
-          if (res.ok) { if (!res.text) { last = 'AI 沒有回傳內容（可能被安全過濾擋下），請換個主題或教材再試。'; break; } workingModel = m; if (R === 'make') used = m; return res.text; }
-          last = res.msg; const d = (res.why || '') + res.msg;
-          if (/API_KEY_INVALID|API key not valid/i.test(d) || res.status === 401) throw new Error('API Key 無效：請重新複製完整的 Gemini Key（AIza 開頭）。');
-          if (res.status === 403) throw new Error('這把 API Key 沒有權限（可能被停用、限制了網域，或專案未開通）。原始訊息：' + res.msg);
-          if (res.status === 0) throw new Error(res.msg);
-          if (res.status === 400 && /thinking/i.test(d) && !noThink.has(m)) { noThink.add(m); i--; continue; }
-          if (res.status === 429) { limited = true; const day = /per ?day/i.test(d) || /limit: 0\b/.test(d); if (day) { daily = true; cool(m, toReset(), 1); } else { const s = /retryDelay\W+(\d+)/.exec(d); cool(m, Math.min(70, (s ? +s[1] : 30) + 2) * 1000); } break; }
-          if (res.status === 404) { cool(m, 3 * 864e5); break; }
-          if (res.status >= 500 && i === 0) { say('伺服器忙碌中...', '等一下自動再試'); await new Promise(r => setTimeout(r, 2500)); continue; }
-          if (res.status >= 500 || res.status === 408) cool(m, 60000); break;
-        }
+    const R = role, level = lv; role = 'make'; lv = 'medium'; const L = ROLE[R], st = { last: '', id: ++nid }, until = Date.now() + LIMIT[R], nap = s => new Promise(r => setTimeout(r, s * 1000));
+    try {
+      for (let round = 0; round < 3; round++) {
+        const t = await race(L, text, R, level, until, st); if (t) return t; if (st.slow) break;
+        // 塞車：等 6 秒再全部試一次就好；一分鐘內用太多次：等到可以用；今天的次數都用完就不等
+        const C = L.map(coolOf).filter(Boolean); if (st.busy) { if (st.force) break; st.force = true; note(st.id, ['AI 現在很忙，等一下自動再試']); await nap(6); continue; }
+        const w = C.filter(c => !c[1] && c[0] < until - 8000).map(c => c[0] - Date.now()); if (!w.length) break; const s = Math.max(2, Math.ceil(Math.min(...w) / 1000) + 1); note(st.id, [`用得太快了，${s} 秒後自動再試`]); await nap(s);
       }
-      // 只是一分鐘內用太多次：等一下就好；今天的次數都用完就不等
-      const w = L.map(coolOf).filter(c => c && !c[1] && c[0] - Date.now() < 75000).map(c => c[0] - Date.now()); if (!w.length || round === 2 || round === 1 && retries < 2) break;
-      const s = Math.max(2, Math.ceil(Math.min(...w) / 1000) + 1); say('AI 額度暫時用完，等一下自動再試', `等待 ${s} 秒`); if (!quiet) window.__nlNote = '　額度暫時用完，等一下自動再試'; await new Promise(r => setTimeout(r, s * 1000)); window.__nlNote = '';
-    }
-    if (limited) throw new Error(`Gemini 的免費額度用完了（${daily && !L.some(m => { const c = coolOf(m); return c && !c[1]; }) ? '今天的次數到上限，台灣時間每天下午三、四點會重新計算' : '短時間內用太多次，等一兩分鐘再試'}）。\n\n急著用的話，可以先玩「內建題目」，或到題庫中心「貼上題目」，都不用 AI。`);
-    throw new Error('所有模型都連線失敗。最後的錯誤訊息：' + last);
+    } finally { note(st.id); }
+    const tip = '\n\n急著用的話，可以先玩「內建題目」，或到題庫中心「貼上題目」，都不用 AI。';
+    if (st.busy) throw new Error('Gemini 現在太多人用，暫時沒有回應（不是您的額度用完）。過幾分鐘再試一次就好。' + tip);
+    if (st.limited) throw new Error(`Gemini 的免費額度用完了（${st.daily && !L.some(m => { const c = coolOf(m); return c && c[1] !== 1; }) ? '今天的次數到上限，台灣時間每天下午三、四點會重新計算' : '短時間內用太多次，等一兩分鐘再試'}）。` + tip);
+    throw new Error('所有模型都連線失敗。最後的錯誤訊息：' + st.last);
   };
+  if (typeof showLoading === 'function') { const f = showLoading; showLoading = (a, b) => { const n = window.__nlNote || ''; f(a, n && String(b).includes(n) ? b : b + n); }; }
   // ---------- 出過的知識點：每份教材各記一本，換題庫也留著 ----------
   const HK = 'nl_hist_v1', labOf = s => s.name || s.topic || '';
   const histOf = s => (RD(HK, {})[labOf(s)] || { L: [] }).L;
@@ -1926,8 +1942,8 @@ pxScan(document.body);
 ${plan(tier, n)}
 
 【讓題目新鮮】
-- 每題考不同的知識點；同一個名詞最多當一次正確答案。題目的開頭和問法要有變化，「下列何者正確」這類問法整批最多 1 題。
-- 先想「學生最容易想錯的地方」，把它做成錯誤選項。三個錯誤選項都要像真的會有人選，長度和正確選項差不多，不能一看就知道是錯的。
+- 這一批裡，每題考不同的知識點；同一個名詞最多當一次正確答案。題目的開頭和問法要有變化，「下列何者正確」這類問法整批最多 1 題。
+- 先想「學生最容易想錯的地方」，把它做成錯誤選項。三個錯誤選項都要像真的會有人選，長度和正確選項差不多，不能一看就知道是錯的。整批題目裡，正確選項是四個裡面最長的，不要超過四分之一。
 - 題目不可以直接把答案講出來，也不可以從選項的長短、用字猜到答案。
 
 【考思考，不考死背】
@@ -1943,7 +1959,7 @@ ${plan(tier, n)}
 - 計算題自己先驗算一次，確定答案在選項裡。
 - explanation 用一句話說出「為什麼」，讓答錯的學生看得懂。
 - 每題加一個 "point" 欄位，用 15 字以內寫這題考的知識點。`;
-    const avoid = av.length ? `\n\n【以下知識點已經考過】請考別的知識點，或從完全不同的角度問，不可以換句話說再考一次：\n${av.join('、')}` : '';
+    const avoid = av.length ? `\n\n【以下知識點已經考過】這份題庫是複習用的，所以 ${n} 題裡大約 ${Math.round(n / 3)} 題，請從下面挑這個單元最重要的概念再考一次，但題型、情境、問法和正確選項的寫法都要換新，讓只背過答案的學生也得重新想；其他題目考還沒考過的知識點。不可以只是換句話說：\n${av.join('、')}` : '';
     if (src.type === 'pdf') return extend === 9 ? `以下是課本某個單元的內文。請先整理出這個單元的主題和重要概念（不用輸出），再依照這些主題，為${who}出 ${n} 道四選一的「課外延伸」選擇題。\n\n【課本單元內文（只用來確定主題範圍）】\n${src.text}${rule}${avoid}\n\n${JSON_FORMAT}` : `你是很會出題的國小老師，出的題目讓學生覺得有趣、需要動腦。請根據以下教材內文，為${who}出 ${n} 道四選一選擇題。\n\n【教材內文】\n${src.text}${focus(src)}${rule}${avoid}\n\n${JSON_FORMAT}`;
     return `你是很會出題的國小老師，出的題目讓學生覺得有趣、需要動腦。請針對主題「${src.topic}」，為${who}設計 ${n} 道四選一單選題。${rule}${avoid}\n\n${JSON_FORMAT}`;
   };
@@ -1959,7 +1975,7 @@ ${plan(tier, n)}
 - ok：true 代表事實正確、只有一個正確答案、沒有爭議；只要有任何疑慮（事實可能錯誤、兩個以上選項都說得通、題意不清、數字或單位有誤、超出${G}年級程度、用字太難）就填 false
 - rote：true 代表這題只能靠「背課本的特定細節」才答得出來（課文或實驗裡的數字、年份、名稱），用學過的概念和題目給的資訊想不出來；能用道理推出來的，填 false
 - think：1 代表看過就會、不用想；2 代表要理解後想一步；3 代表要讀資料或經過兩步推理
-- fix：只有在題目或選項有錯字、簡體字、標點錯誤、語句不通順時才給，格式 {"q":"修正後的題目","options":["…","…","…","…"]}，選項順序和意思都不能改；沒有問題就不要給
+- fix：只有在題目或選項有錯字、簡體字、標點錯誤、語句不通順時才給，格式 {"q":"修正後的題目","options":["…","…","…","…"]}，選項順序和意思都不能改；你選的 best 如果明顯比其他三個選項長（一看長短就猜得到），也要給 fix，把它改短成和其他選項差不多；沒有問題就不要給
 - 年級程度參考：${GRADE_GUIDE[grade]}
 
 題目：
@@ -1979,10 +1995,19 @@ ${JSON.stringify(list)}
     });
     return { kept, removed: questions.length - kept.length };
   };
+  // ---------- 程式把關：看長短就能猜到答案、選項重複、答案寫在題目裡的，都不要 ----------
+  const nz = x => String(x || '').replace(/[\s，。、；：？！「」『』（）()."'．·…-]/g, '').toLowerCase();
+  const flaw = q => {
+    const o = (q.options || []).map(nz), a = o[q.answer] || '', d = o.filter((_, i) => i !== q.answer), m = Math.max(...d.map(x => x.length)), s = nz(q.q);
+    if (o.length !== 4 || o.some(x => !x) && !q.options.every(x => String(x).trim()) || new Set(q.options.map(x => String(x).replace(/\s/g, ''))).size < 4) return 'same';
+    if (q.options.some(x => /以上(皆|都|全)|(皆|都)(是|非|對|錯)$|以上選項/.test(String(x)))) return 'all';
+    if (a.length >= 4 && !/\d/.test(a) && s.includes(a) && !d.some(x => x.length > 1 && s.includes(x))) return 'told';
+    return a.length - m >= 4 && a.length >= m * 1.4 || a.length - m >= 9 ? 'long' : '';
+  };
   makeTier = async function (src, tier, n, report, quiet) {
-    role = 'make'; const got = NLB.dedupe(normalizeQuestions(parseJsonLoose(await callGeminiRaw(buildTierPrompt(src, tier, n), 3, quiet))), typeof bankAll !== 'undefined' ? bankAll : null), raw = got.filter(q => !again(src, q));
+    role = 'make'; lv = tier === 1 ? 'low' : 'medium'; const got = NLB.dedupe(normalizeQuestions(parseJsonLoose(await callGeminiRaw(buildTierPrompt(src, tier, n), 3, quiet))), typeof bankAll !== 'undefined' ? bankAll : null), raw = got.filter(q => !again(src, q) && !/same|all|told/.test(flaw(q)));
     if (!raw.length) return { qs: [], removed: 0, checked: true }; previousQs.push(...raw.map(q => q.q)); remember(src, raw); report(tier, '審題中');
-    try { const { kept, removed } = await verifyQuestions(raw, quiet, tier); return { qs: kept, removed, checked: true }; } catch (e) { console.warn('審題失敗，保留原題', e); return { qs: raw, removed: 0, checked: false }; }
+    try { const { kept, removed } = await verifyQuestions(raw, quiet, tier), fair = kept.filter(q => !flaw(q)), qs = fair.length >= Math.min(5, kept.length) ? fair : kept; return { qs, removed: removed + kept.length - qs.length, checked: true }; } catch (e) { console.warn('審題失敗，保留原題', e); return { qs: raw, removed: 0, checked: false }; }
   };
   // ---------- 背景補題 ----------
   const demoNow = () => typeof isDemoBank !== 'undefined' && isDemoBank, unT = t => (bank[t] || []).filter(q => !NLB.seen(q)).length;
@@ -1998,11 +2023,11 @@ ${JSON.stringify(list)}
     } finally { busy = false; tell(); }
   };
   const tell = () => { try { if (typeof NLX !== 'undefined') NLX.render(); } catch (e) { } };
-  window.NLAI = { get busy() { return busy; }, used: () => NAME[used] || used, lite: () => lite(used), ROLE, coolOf, histOf, plan };
+  window.NLAI = { flaw, get busy() { return busy; }, used: () => NAME[used] || used, lite: () => lite(used), ROLE, coolOf, histOf, plan };
   // 需要思考的題目多給一點時間
   if (typeof timeFor === 'function') timeFor = v => QUESTION_TIME + (v === 3 ? 10 : v === 2 ? 5 : 0);
   // ---------- 畫面：用哪個模型出的、全部換新題、進來就補 ----------
-  const line = () => provider === 'gemini' && used ? `出題：${NAME[used] || used}${lite(used) ? '（今天較聰明的模型免費次數用完了，下午三、四點後會重算）' : ''}` : '';
+  const line = () => provider === 'gemini' && used ? `出題：${NAME[used] || used}${lite(used) ? '（3.6 Flash 正在忙或免費次數用完，先用備用模型）' : ''}` : '';
   if (typeof showReady === 'function') { const f = showReady; showReady = (a, b) => f(a, b + (line() ? `<br>${line()}` : '')); }
   if (typeof showSuccessPrompt === 'function') { const f = showSuccessPrompt; showSuccessPrompt = (a, b) => f(a, b + (line() ? `\n${line()}` : '')); }
   const hook = () => {

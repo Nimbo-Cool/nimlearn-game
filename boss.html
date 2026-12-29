@@ -257,7 +257,7 @@ div:has(>#timePanel){position:relative}#timePanel:not(.hidden){position:absolute
 .kwide #nlxGame{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 26px;align-items:start}.kwide #nlxGame>*{margin:0!important}
 .kwide #nlxGame>*+*{border-left:3px dashed var(--line);padding-left:26px;align-self:stretch;align-content:start;gap:16px}
 .nlx .nlx-h [class*="text-"],.nlx #overlayDesc[class*="text-"]{color:#ffe3a3!important}
-.nlx #reviewList .text-white,.nlx #rankList .text-white{color:#fff!important}.nlx #reviewList .mx-2{color:var(--mut)!important}
+.nlx #reviewList .text-white,.nlx #rankList .text-white{color:#fff!important}.nlx #reviewList .mx-2{color:#6b5138!important}
 .nlx #nlxBank div[style*="5f6b84"]{color:#46536b!important;font-size:16.5px!important}
 .nlx .nlxbank .nlxrow{height:104px;overflow:hidden}.nlx .nlxbank .nlxrow>*{height:48px!important;min-height:0!important;display:flex!important;align-items:center;justify-content:center;font-size:16px!important}.nlx .nlxbank .nlxrow>#nlxSwap{display:none!important}
 .kwide{padding-top:6px!important;padding-bottom:4px!important}.kwide .nlcredit{margin-top:4px!important}
@@ -270,6 +270,13 @@ div:has(>#timePanel){position:relative}#timePanel:not(.hidden){position:absolute
 .nlx #nlxBank .nm{-webkit-line-clamp:1!important;display:block!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kwide .nlxcols{grid-template-columns:minmax(0,1.16fr) minmax(0,2fr)!important}.kwide .nlxbank{grid-template-columns:minmax(0,1fr) 190px!important}.kwide #nlxGame{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important}
 .kwide .nlxbank .tiers>span{padding:2px 5px!important;font-size:13.5px!important}.kwide .nlxbank .tiers{gap:4px!important}.kwide .nlxbank .nlxrow>*{font-size:15px!important;padding:0 2px!important}
+#lvPick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#lvPick button{height:44px;font-size:15px!important;font-weight:900;padding:0 2px!important;white-space:nowrap;letter-spacing:-.4px}
+#lobby{z-index:60}#lobby .lbm{flex:1;min-height:0;display:grid;grid-template-columns:430px minmax(0,1fr);gap:16px;padding:16px}
+.lbq{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px}.lbq svg{width:360px;height:360px;display:block}.lbq .t{font-size:22px;font-weight:900}.lbq .c{font-size:26px;font-weight:900}.lbq .c b{font-size:64px;line-height:1;letter-spacing:8px;color:#a01f29}
+.lbr{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}.lbh{display:flex;align-items:center;gap:12px;height:48px;font-size:26px;color:#ffe3a3}.lbh .sp{flex:1}.lbh .kbtn{height:46px;font-size:18px;width:240px}
+#lbG{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:repeat(var(--k),minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}.lbt{border:4px solid;padding:8px 12px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow:hidden;color:#fff;box-shadow:inset 0 0 0 200px #0000004d}.lbt.in{box-shadow:inset 0 0 0 3px #ffffff55}.lbt .h{display:flex;align-items:center;gap:8px;font-size:23px;white-space:nowrap}.lbt .s{font-size:19px;font-weight:900;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start}.lbt .s i{font-style:normal;background:#fff8e6;color:#2b1d14;min-width:36px;text-align:center;padding:1px 5px;border:3px solid #0d0912}
+#lbGo{height:72px;font-size:30px}#lvChip.hidden{display:none!important}
+.lbt .s button{font:inherit;font-weight:900;background:#fff8e6;color:#2b1d14;min-width:36px;padding:1px 5px;border:3px solid #0d0912;cursor:pointer}
 #roundInfo{background:#0d0912;color:#ffe3a3;padding:4px 14px;font-size:15px;font-weight:900;margin-left:6px}
 #groupNames .grid{grid-template-columns:repeat(7,1fr)!important}#groupNames .grid button{padding:2px 0!important;font-size:13px!important}#groupNames img{height:38px!important;width:auto!important}
 #orderBar{flex:none;height:54px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#1a1220}
@@ -309,6 +316,10 @@ div:has(>#timePanel){position:relative}#timePanel:not(.hidden){position:absolute
 #qTimer{height:44px;line-height:44px}
 .sk.fresh{position:relative}.sk.fresh::after{content:"新招";position:absolute;right:0;top:0;background:#c9412f;color:#fff;font-size:13px;font-weight:900;padding:0 6px;line-height:20px}.sk .i span{font-size:14px;line-height:1.2}
 #groupNames button .spr+*,#groupNames button{letter-spacing:-.8px}.nlx #groupNames button[class*="text-xs"],.nlx #groupNames button{font-size:15px!important}
+/* 平板作答 */
+.lvb{grid-column:1/-1}.lvt{font-weight:900;color:#17602e;margin-bottom:6px}#lvPick{grid-template-columns:1fr!important;gap:7px!important}#lvPick button{height:52px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2}#lvPick button b{font-size:16px}#lvPick button small{font-size:14.5px;font-weight:800;letter-spacing:0}
+#lvp{width:230px;text-align:right;font-size:17px;color:#ffe3a3;white-space:nowrap}.ans-btn .lvc{flex:none;font-style:normal;font-size:20px;margin-left:auto;padding-right:6px}.lbt .h small{font-size:17px;color:#ffe3a3;margin-left:auto}.sayb small{font-size:.72em;color:#ffe3a3}
+.nlx #groupNames button.border{overflow:hidden}
 </style>
 </head>
 <body class="text-white">
@@ -326,7 +337,7 @@ div:has(>#timePanel){position:relative}#timePanel:not(.hidden){position:absolute
     <div id="rulesModal" class="hidden fixed inset-0 z-[70] bg-slate-950/90 backdrop-blur flex items-center justify-center p-4" onclick="closeRules()">
         <div class="max-w-2xl w-full bg-slate-800 border border-slate-600 rounded-2xl p-6 text-left space-y-3 text-base md:text-lg max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
             <h3 class="text-2xl font-black text-amber-300">📖 遊戲規則</h3>
-            <div class="krules"><p><b>1.</b> 1～4 位勇者組隊打魔王，照上面的順序<b>輪流作答</b>，每個人答自己的題目。</p><p><b>2.</b> 輪到你先選招式，再答題。<b>★ 越多招式越強、題目越難</b>。答對招式才會成功，答得快還會 +1。</p><p><b>3.</b> 每個職業有 <b>8 招</b>，手上會有 5 招。<b>用過的招式會換成一招新的</b>，每次輪到都有不同選擇。</p><p><b>4.</b> <b>站位</b>：越靠近魔王是第 1 排。有些招式要站前排或後排才能用，每次輪到可以免費移動一排。</p><p><b>5.</b> <b>恐懼值</b>滿 100 時，可能勇氣覺醒（攻擊 +2），也可能嚇壞（只剩 2 個選項，但效果減半）。</p><p><b>6.</b> 沒輪到的人可以按<b>打氣</b>：恐懼 −15，答題時按還能讓傷害 +1。</p><p><b>7.</b> 能量滿 100 就能放<b>大招</b>，不用答題，兩種大招輪流出現。全隊連續答對 4 題會發動<b>合體技</b>。</p><p><b>8.</b> 魔王每 4 次行動會蓄力攻擊全隊，記得補血、開護盾，或用冰封打斷。</p><p><b>9.</b> 倒地的人答對一題就能站起來。全隊都倒下就輸了。</p><p><b>10.</b> <b>道具</b>放在右上角背包，大家共用，輪到勇者行動時點一下就能用。</p><p><b>11.</b> 答錯的題目過幾題會回來，答對傷害 +3。每隻魔王都有自己的特性。</p><div class="kii" id="ruleItems"></div></div>
+            <div class="krules"><p><b>1.</b> 1～4 位勇者組隊打魔王，照上面的順序<b>輪流作答</b>，每個人答自己的題目。</p><p><b>2.</b> 輪到你先選招式，再答題。<b>★ 越多招式越強、題目越難</b>。答對招式才會成功，答得快還會 +1。</p><p><b>3.</b> 每個職業有 <b>8 招</b>，手上會有 5 招。<b>用過的招式會換成一招新的</b>，每次輪到都有不同選擇。</p><p><b>4.</b> <b>站位</b>：越靠近魔王是第 1 排。有些招式要站前排或後排才能用，每次輪到可以免費移動一排。</p><p><b>5.</b> <b>恐懼值</b>滿 100 時，可能勇氣覺醒（攻擊 +2），也可能嚇壞（只剩 2 個選項，但效果減半）。</p><p><b>6.</b> 沒輪到的人可以按<b>打氣</b>：恐懼 −15，答題時按還能讓傷害 +1。</p><p><b>7.</b> 能量滿 100 就能放<b>大招</b>，不用答題，兩種大招輪流出現。全隊連續答對 4 題會發動<b>合體技</b>。</p><p><b>8.</b> 魔王每 4 次行動會蓄力攻擊全隊，記得補血、開護盾，或用冰封打斷。</p><p><b>9.</b> 倒地的人答對一題就能站起來。全隊都倒下就輸了。</p><p><b>10.</b> <b>道具</b>放在右上角背包，大家共用，輪到勇者行動時點一下就能用。</p><p><b>11.</b> 答錯的題目過幾題會回來，答對傷害 +3。每隻魔王都有自己的特性。</p><p><b>12.</b> <b>平板作答</b>：設定選「一位勇者一台」或「每人一台」，掃 QR code 進來，招式和題目都在自己的平板上。每人一台時，輪流由一位隊員選招式，全隊過半答對就成功。</p><p><b>13.</b> <b>助攻</b>：平板作答時，沒輪到的隊伍也一起答，過半答對，傷害 +1；其他隊全部答對 +2。</p><div class="kii" id="ruleItems"></div></div>
             <div class="text-right"><button onclick="closeRules()" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-slate-900 font-black">知道了</button></div>
         </div>
     </div>
@@ -2017,7 +2028,7 @@ const NLX = (() => {
                         class="w-full bg-transparent text-sm font-bold focus:outline-none placeholder-slate-500 mb-1.5">
                     <div class="grid grid-cols-5 gap-1">${CLASS_KEYS.map(k => `
                         <button onclick="setClass(${i}, '${k}')" title="${CLASSES[k].desc}" class="rounded-lg py-1.5 text-xs font-black border ${k === cls ? 'border-white text-white' : 'border-slate-600 text-slate-400 bg-slate-900'}" style="${k === cls ? `background:${kDeep(s.color)}` : ''}">
-                            <img src="${PIXEL.hero(k)}" alt="" class="w-9 h-9 mx-auto" style="image-rendering:pixelated">${CLASSES[k].name}</button>`).join('')}
+                            <img src="${PIXEL.hero(k)}" alt="" class="w-9 h-9 mx-auto" style="image-rendering:pixelated">${({ healer: "治療", archer: "弓箭", summoner: "召喚" })[k] || CLASSES[k].name}</button>`).join('')}
                     </div>
                     <div class="text-[11px] text-slate-400 mt-1">${CLASSES[cls].icon} ${CLASSES[cls].name}：${CLASSES[cls].desc}</div>
                 </div>`;
@@ -2329,7 +2340,7 @@ ${JSON.stringify(list)}
         }
 
         // ===== 內建試玩題 =====
-        const DEMO_BANK = { 1: [{"q": "水在一般情況下，溫度降到幾度會開始結冰？", "options": ["0℃", "10℃", "50℃", "100℃"], "answer": 0, "explanation": "水在 0℃ 開始結冰。", "point": "水的凝固"}, {"q": "太陽每天大約從哪個方向升起？", "options": ["東方", "西方", "南方", "北方"], "answer": 0, "explanation": "地球由西向東自轉，所以看起來太陽從東方升起。", "point": "太陽的方位"}, {"q": "人體用來呼吸、交換氣體的器官是？", "options": ["胃", "肺", "心臟", "腎臟"], "answer": 1, "explanation": "肺負責吸入氧氣、排出二氧化碳。", "point": "呼吸器官"}, {"q": "台灣最高的山是哪一座？", "options": ["玉山", "雪山", "阿里山", "合歡山"], "answer": 0, "explanation": "玉山是台灣最高峰。", "point": "台灣地理"}, {"q": "下列哪一種鳥「不會」飛？", "options": ["老鷹", "麻雀", "企鵝", "燕子"], "answer": 2, "explanation": "企鵝的翅膀像槳，用來游泳，不能飛。", "point": "動物特徵"}, {"q": "過馬路時，哪一個做法最安全？", "options": ["走斑馬線，看清楚左右再走", "邊走邊看手機", "從停著的車子中間衝出去", "跟同學賽跑過去"], "answer": 0, "explanation": "走斑馬線、停看聽，駕駛才看得到你。", "point": "交通安全"}, {"q": "「半信半疑」的意思最接近？", "options": ["有點相信，又有點懷疑", "完全相信", "完全不相信", "只聽了一半"], "answer": 0, "explanation": "一半相信、一半懷疑，就是還不太確定。", "point": "成語"}, {"q": "下列哪一個英文單字是「圖書館」？", "options": ["library", "kitchen", "hospital", "bakery"], "answer": 0, "explanation": "library 是圖書館，kitchen 是廚房。", "point": "英文單字"}, {"q": "飯前便後要洗手，最主要是為了？", "options": ["洗掉手上的細菌和髒東西", "讓手變白", "讓手變香", "節省時間"], "answer": 0, "explanation": "細菌會從手跑進嘴巴，洗手可以預防生病。", "point": "衛生習慣"}, {"q": "3 包餅乾，每包 8 片，一共有幾片？", "options": ["24 片", "11 片", "21 片", "32 片"], "answer": 0, "explanation": "3 × 8 = 24。", "point": "乘法應用"}, {"q": "下列哪一種垃圾可以回收？", "options": ["乾淨的寶特瓶", "用過的衛生紙", "吃剩的飯菜", "髒掉的紙尿褲"], "answer": 0, "explanation": "洗乾淨的寶特瓶可以回收再利用。", "point": "資源回收"}, {"q": "蝴蝶小時候是什麼樣子？", "options": ["毛毛蟲", "小蝴蝶", "蝌蚪", "小鳥"], "answer": 0, "explanation": "蝴蝶的一生：卵、幼蟲（毛毛蟲）、蛹、成蟲。", "point": "昆蟲的一生"}, {"q": "打雷閃電時，哪一個地方比較安全？", "options": ["堅固的室內", "大樹下", "空曠的操場", "游泳池裡"], "answer": 0, "explanation": "雷容易打到高的東西和空曠處的人，躲進室內最安全。", "point": "防災"}, {"q": "一個正方形有幾個直角？", "options": ["4 個", "3 個", "2 個", "1 個"], "answer": 0, "explanation": "正方形四個角都是直角。", "point": "圖形"}, {"q": "「I am hungry.」的意思是？", "options": ["我肚子餓了", "我很生氣", "我很高興", "我很累"], "answer": 0, "explanation": "hungry 是肚子餓；angry 才是生氣。", "point": "英文句子"}, {"q": "下列哪一個是「可再生」的能源？", "options": ["太陽能", "煤炭", "石油", "天然氣"], "answer": 0, "explanation": "太陽能用不完；煤、石油、天然氣用完就很難再有。", "point": "能源"}], 2: [{"q": "為什麼濕衣服晾在太陽下比較快乾？", "options": ["溫度高，水蒸發得比較快", "衣服會變輕", "風會停止", "水會變成冰"], "answer": 0, "explanation": "溫度越高，水蒸發得越快。", "point": "蒸發"}, {"q": "冰飲料的杯子外面出現小水珠，水珠是從哪裡來的？", "options": ["杯子裡的水滲出來", "空氣中的水蒸氣遇冷凝結", "冰塊直接跑出來", "杯子自己產生的"], "answer": 1, "explanation": "空氣中的水蒸氣碰到冰冷的杯壁，凝結成小水珠。", "point": "凝結"}, {"q": "下列哪一種材料最適合拿來做電線裡面的線？", "options": ["塑膠", "木頭", "銅", "橡皮"], "answer": 2, "explanation": "銅容易導電；外面包的塑膠不導電，用來保護人。", "point": "導電"}, {"q": "晚上看到月亮很亮，是因為？", "options": ["月亮自己會燃燒", "月亮反射太陽的光", "月亮反射地球的燈光", "月亮上有很多燈"], "answer": 1, "explanation": "月亮不會自己發光，是反射太陽光。", "point": "月亮的光"}, {"q": "仙人掌的葉子變成細細的針，最主要的好處是？", "options": ["減少水分散失", "讓它長得更快", "吸引蝴蝶", "讓它浮在水上"], "answer": 0, "explanation": "沙漠很乾，葉子變成針可以減少水分蒸發，也能保護自己。", "point": "植物的適應"}, {"q": "小明 7 點 40 分出門，走了 25 分鐘到學校，到校時是幾點幾分？", "options": ["8 點 5 分", "7 點 65 分", "8 點 15 分", "7 點 55 分"], "answer": 0, "explanation": "40 + 25 = 65 分，65 分＝1 小時 5 分，所以是 8 點 5 分。", "point": "時間計算"}, {"q": "「他做事總是虎頭蛇尾」，意思是他？", "options": ["一開始很認真，後來就隨便", "做事很勇敢", "很喜歡動物", "從頭到尾都認真"], "answer": 0, "explanation": "開頭像老虎一樣大，結尾像蛇尾巴一樣細，比喻有始無終。", "point": "成語"}, {"q": "同樣一杯糖，放進熱水和冷水，哪一杯通常溶得比較快？", "options": ["熱水", "冷水", "一樣快", "都不會溶解"], "answer": 0, "explanation": "水溫越高，糖通常溶解得越快。", "point": "溶解"}, {"q": "網路上有陌生人要你的電話和地址，怎麼做最好？", "options": ["不給，並告訴爸媽或老師", "給他，因為他很有禮貌", "只給電話就好", "反過來要他的"], "answer": 0, "explanation": "個人資料不要給陌生人，遇到了要告訴大人。", "point": "網路安全"}, {"q": "把長方形的長變成 2 倍、寬不變，面積會變成幾倍？", "options": ["2 倍", "4 倍", "不變", "3 倍"], "answer": 0, "explanation": "面積＝長 × 寬，只有長變 2 倍，面積就變 2 倍。", "point": "面積"}, {"q": "「She ___ to school every day.」空格應該填？", "options": ["goes", "go", "going", "gone"], "answer": 0, "explanation": "主詞 she 是第三人稱單數，現在式動詞要加 es。", "point": "英文文法"}, {"q": "為什麼冬天常看到有些植物的葉子掉光？", "options": ["減少水分蒸發，度過寒冷", "被動物全部吃掉", "葉子要去別的地方", "因為植物死掉了"], "answer": 0, "explanation": "落葉可以減少水分和養分的消耗，春天會再長出新葉。", "point": "植物過冬"}, {"q": "台灣夏天常有颱風，颱風來之前做什麼最好？", "options": ["把陽台的花盆收進來", "去海邊看大浪", "打開所有窗戶", "到河邊露營"], "answer": 0, "explanation": "強風會把花盆吹落砸傷人，要先收好。", "point": "防颱準備"}, {"q": "一張披薩平分成 8 片，吃了 2 片，吃掉的是整張的？", "options": ["四分之一", "二分之一", "八分之一", "三分之一"], "answer": 0, "explanation": "2/8 可以約成 1/4。", "point": "分數"}, {"q": "鐵門上常常要刷油漆，最主要是為了？", "options": ["不讓鐵碰到水和空氣，防止生鏽", "讓門變重", "讓門變涼", "讓鐵可以導電"], "answer": 0, "explanation": "鐵碰到水和氧氣容易生鏽，油漆能把它們隔開。", "point": "生鏽"}, {"q": "有人在走廊奔跑撞到你，你跌倒流血了，第一步應該？", "options": ["告訴老師並到健康中心處理", "追上去推回來", "當作沒事繼續玩", "用髒手摸傷口"], "answer": 0, "explanation": "先處理傷口、讓老師知道，最安全。", "point": "受傷處理"}], 3: [{"q": "同樣大小的木塊和鐵塊放進水裡，木塊浮、鐵塊沉，主要是因為？", "options": ["同樣大小時，木塊比較輕", "木塊的顏色比較淺", "鐵塊的形狀比較方", "水比較喜歡木頭"], "answer": 0, "explanation": "同樣體積下，木頭比水輕所以浮，鐵比水重所以沉。", "point": "浮與沉"}, {"q": "地震時躲在堅固的桌子底下，最主要是為了？", "options": ["保護頭部，避免被掉落物砸傷", "桌子下面比較涼", "比較容易被找到", "桌子可以讓地震停止"], "answer": 0, "explanation": "地震時掉落物很危險，要先保護頭頸部。", "point": "地震避難"}, {"q": "把一盆植物放在完全沒有光的櫃子裡兩個星期，最可能？", "options": ["長得更綠更壯", "葉子變黃、變得虛弱", "開出很多花", "完全沒有改變"], "answer": 1, "explanation": "植物需要光才能製造養分，長期沒光會變黃、虛弱。", "point": "光合作用"}, {"q": "冬天摸鐵欄杆比摸木頭椅子覺得更冰，主要原因是？", "options": ["鐵欄杆的溫度一定比較低", "鐵比木頭更快把手上的熱傳走", "木頭會自己發熱", "鐵欄杆上都有結冰"], "answer": 1, "explanation": "兩個溫度可能一樣，但金屬傳熱快，手的熱很快被帶走。", "point": "熱的傳導"}, {"q": "雨後的彩虹，是陽光經過什麼而分出不同顏色？", "options": ["空氣中的小水滴", "雲的影子", "吹過的風", "樹葉"], "answer": 0, "explanation": "陽光穿過小水滴時會轉彎（折射），分成不同顏色。", "point": "彩虹"}, {"q": "想知道「種子發芽需不需要水」，哪一種實驗最公平？", "options": ["兩杯相同種子，一杯加水、一杯不加，其他都一樣", "兩杯不同種子，都加水", "一杯放室內、一杯放室外，都不加水", "只種一杯，每天多加一點水"], "answer": 0, "explanation": "公平的實驗一次只改變一個條件，這裡只改變「有沒有水」。", "point": "實驗設計"}, {"q": "一件 400 元的衣服先打 8 折，再折 20 元，要付多少元？", "options": ["300 元", "320 元", "380 元", "304 元"], "answer": 0, "explanation": "400 × 0.8 = 320，再減 20 = 300。", "point": "折扣"}, {"q": "如果把水溝裡的青蛙全部抓走，最可能發生什麼事？", "options": ["蚊蟲變多", "蚊蟲變少", "水變乾淨", "什麼都不會改變"], "answer": 0, "explanation": "青蛙會吃蚊蟲，青蛙不見了，蚊蟲就少了天敵。", "point": "食物鏈"}, {"q": "看到一則「吃香蕉可以治百病」的網路文章，怎麼做最聰明？", "options": ["查查政府或醫院的網站怎麼說", "馬上轉傳給全家", "每天只吃香蕉", "因為有很多人按讚，所以相信"], "answer": 0, "explanation": "按讚多不代表是真的，要找可靠的來源查證。", "point": "假訊息查證"}, {"q": "甲比乙高，丙比乙矮，丁比甲高。誰最矮？", "options": ["丙", "甲", "乙", "丁"], "answer": 0, "explanation": "從高到矮：丁、甲、乙、丙，丙最矮。", "point": "邏輯推理"}, {"q": "「塞翁失馬，焉知非福」最適合拿來安慰哪一種人？", "options": ["比賽輸了，卻因此發現自己的弱點", "撿到錢想占為己有", "每天準時上學", "正在開心慶祝的人"], "answer": 0, "explanation": "這句話是說壞事有時候會帶來好結果。", "point": "成語運用"}, {"q": "房間裡有 3 盞燈，想省電又看得清楚寫功課，怎麼做最好？", "options": ["只開書桌的燈和一盞大燈", "三盞全開，再開窗簾", "全部關掉", "整天都開著，人出門也不關"], "answer": 0, "explanation": "需要的地方開燈，兼顧眼睛健康和省電。", "point": "節能"}, {"q": "影子在中午最短，主要是因為中午的太陽？", "options": ["位置最高", "離地球最近", "最熱", "最大"], "answer": 0, "explanation": "太陽越高，影子越短；早上和傍晚太陽低，影子長。", "point": "影子與太陽"}, {"q": "一個水龍頭每分鐘漏 5 滴水，一小時漏幾滴？", "options": ["300 滴", "60 滴", "65 滴", "500 滴"], "answer": 0, "explanation": "一小時 60 分鐘，5 × 60 = 300。", "point": "單位換算"}, {"q": "數列 2、5、11、23，下一個數最可能是？", "options": ["47", "46", "35", "34"], "answer": 0, "explanation": "規律是「前一個數 × 2 再加 1」：23 × 2 + 1 = 47。", "point": "找規律"}, {"q": "密碼怎麼設最安全？", "options": ["用不容易猜到的字母加數字，而且不告訴別人", "用自己的生日", "用 123456", "寫在便條紙貼在螢幕上"], "answer": 0, "explanation": "生日和連續數字最容易被猜到。", "point": "密碼安全"}] };
+        const DEMO_BANK = { 1: [{"q": "一杯水放進冷凍庫，隔天最可能變成什麼？", "options": ["糖水", "水蒸氣", "冰塊", "還是水"], "answer": 2, "explanation": "溫度低到 0℃ 以下，水會結成冰。"}, {"q": "太陽早上從東邊升起，傍晚會從哪一邊落下？", "options": ["西邊", "東邊", "南邊", "北邊"], "answer": 0, "explanation": "地球自轉，讓太陽看起來從東邊移到西邊。"}, {"q": "跑步以後喘得很厲害，是哪個器官在忙著換氣？", "options": ["胃", "肺", "腎臟", "大腦"], "answer": 1, "explanation": "肺負責吸進氧氣、排出二氧化碳。"}, {"q": "下列哪一種鳥「不會」飛？", "options": ["燕子", "麻雀", "老鷹", "企鵝"], "answer": 3, "explanation": "企鵝的翅膀像槳，用來游泳，不能飛。"}, {"q": "過馬路時，哪一個做法最安全？", "options": ["走斑馬線並左右看", "邊看手機邊慢慢走", "從停著的車中間穿過", "看到沒車就直接衝"], "answer": 0, "explanation": "走斑馬線、停看聽，駕駛才看得到你。"}, {"q": "「半信半疑」的意思最接近哪一個？", "options": ["完全都相信", "一點也不信", "只聽了一半", "不太確定真假"], "answer": 3, "explanation": "一半相信、一半懷疑，就是還不確定。"}, {"q": "library 是什麼地方？", "options": ["廚房", "醫院", "圖書館", "麵包店"], "answer": 2, "explanation": "library 是圖書館，kitchen 是廚房。"}, {"q": "吃飯前為什麼要先洗手？", "options": ["讓手變得比較白", "洗掉手上的細菌", "讓手比較有力氣", "讓飯菜變得更香"], "answer": 1, "explanation": "細菌會從手跑進嘴巴，洗手可以預防生病。"}, {"q": "3 包餅乾，每包 8 片，一共有幾片？", "options": ["11 片", "21 片", "24 片", "32 片"], "answer": 2, "explanation": "3 × 8 = 24。"}, {"q": "下列哪一種垃圾可以回收？", "options": ["用過的衛生紙", "吃剩的便當菜", "沾滿油的紙巾", "洗乾淨的寶特瓶"], "answer": 3, "explanation": "洗乾淨的寶特瓶可以回收再利用。"}, {"q": "毛毛蟲結蛹以後，最可能變成什麼？", "options": ["蝴蝶", "青蛙", "蚯蚓", "蜘蛛"], "answer": 0, "explanation": "蝴蝶的一生：卵、幼蟲、蛹、成蟲。"}, {"q": "打雷的時候，躲在哪裡比較安全？", "options": ["高高的大樹下", "堅固的房子裡", "空曠的操場上", "戶外的游泳池"], "answer": 1, "explanation": "雷容易打到高的東西和空曠處的人，躲進室內最安全。"}, {"q": "一個正方形有幾個直角？", "options": ["3 個", "4 個", "2 個", "1 個"], "answer": 1, "explanation": "正方形的四個角都是直角。"}, {"q": "「I am hungry.」是什麼意思？", "options": ["我肚子餓了", "我很生氣", "我很高興", "我覺得很累"], "answer": 0, "explanation": "hungry 是肚子餓；angry 才是生氣。"}, {"q": "下列哪一種能源不怕用完？", "options": ["煤炭", "石油", "太陽能", "天然氣"], "answer": 2, "explanation": "太陽一直都在；煤、石油、天然氣用掉就很難再有。"}, {"q": "想知道今天外面有多熱，要用哪一種工具？", "options": ["直尺", "磅秤", "量角器", "溫度計"], "answer": 3, "explanation": "溫度計可以量冷熱的程度。"}, {"q": "1 公尺等於幾公分？", "options": ["10 公分", "1000 公分", "60 公分", "100 公分"], "answer": 3, "explanation": "1 公尺 = 100 公分。"}, {"q": "「弟弟的臉紅得像蘋果」，這句話用了哪一種寫法？", "options": ["設問", "譬喻", "對話", "倒數"], "answer": 1, "explanation": "用「像」把臉比成蘋果，就是譬喻。"}, {"q": "磁鐵可以吸住下列哪一樣東西？", "options": ["鐵釘", "木筷", "橡皮擦", "玻璃杯"], "answer": 0, "explanation": "磁鐵會吸鐵做的東西。"}, {"q": "一天有 24 小時，半天是幾小時？", "options": ["6 小時", "10 小時", "12 小時", "20 小時"], "answer": 2, "explanation": "24 ÷ 2 = 12。"}, {"q": "同學在操場跌倒了，哪一句話最體貼？", "options": ["走路怎麼不看路", "你還好嗎？我扶你", "快起來別擋路", "哈哈，好好笑"], "answer": 1, "explanation": "先關心對方有沒有受傷。"}, {"q": "植物的哪個部位，主要負責從土裡吸水？", "options": ["根", "葉子", "花", "果實"], "answer": 0, "explanation": "根長在土裡，會吸收水分和養分。"}, {"q": "下列哪一個數最大？", "options": ["0.35", "0.08", "0.6", "0.9"], "answer": 3, "explanation": "先比小數第一位：9 最大，所以 0.9 最大。"}, {"q": "家裡的電器冒煙了，小朋友第一步要做什麼？", "options": ["拿水潑上去降溫", "靠近看哪裡在冒煙", "離開並馬上叫大人", "用手摸看看燙不燙"], "answer": 2, "explanation": "電器碰水可能觸電，先離開危險的地方再找大人。"}], 2: [{"q": "為什麼濕衣服晾在太陽下比較快乾？", "options": ["溫度高，水蒸發快", "陽光把水推出去", "陽光讓衣服變輕", "陽光把水變成冰"], "answer": 0, "explanation": "溫度越高，水蒸發得越快。"}, {"q": "冰飲料的杯子外面有小水珠，水是從哪裡來的？", "options": ["杯子裡滲出的水", "冰塊噴出的碎屑", "空氣中的水蒸氣", "桌面流上來的水"], "answer": 2, "explanation": "空氣中的水蒸氣碰到冰冷的杯子，凝結成小水珠。"}, {"q": "電線裡面是銅，外面包一層塑膠。塑膠的用處是？", "options": ["讓電跑得更快", "讓電線比較重", "讓銅線會發光", "不讓電碰到人"], "answer": 3, "explanation": "塑膠不導電，包在外面可以保護人。"}, {"q": "晚上的月亮看起來很亮，主要是因為？", "options": ["自己會燃燒發光", "反射太陽的光", "反射城市的燈光", "離地球特別近"], "answer": 1, "explanation": "月亮自己不會發光，我們看到的是它反射的太陽光。"}, {"q": "仙人掌的葉子變成細針，在沙漠裡最大的好處是？", "options": ["讓它長得更快", "減少水分散失", "吸引蝴蝶來吃", "可以浮在水上"], "answer": 1, "explanation": "葉子越小，蒸發掉的水越少，也能保護自己。"}, {"q": "小明 7 點 40 分出門，走 25 分鐘到學校。到校是幾點？", "options": ["7 點 65 分", "8 點 15 分", "8 點 5 分", "7 點 55 分"], "answer": 2, "explanation": "40 + 25 = 65 分，就是 1 小時 5 分。"}, {"q": "「他做事常常虎頭蛇尾」，是說他怎麼樣？", "options": ["開始認真，後來隨便", "開始隨便，後來認真", "做事勇敢，不怕困難", "很喜歡老虎和蛇"], "answer": 0, "explanation": "開頭像老虎那麼大，結尾像蛇尾那麼細，有始無終。"}, {"q": "想讓糖快一點溶在水裡，哪個方法最有效？", "options": ["多加幾顆冰塊", "換成比較高的杯子", "放著完全不要動", "用熱水並攪拌"], "answer": 3, "explanation": "水溫高、再加上攪拌，糖溶得比較快。"}, {"q": "網友一直問你讀哪間學校，怎麼做最好？", "options": ["只說學校的第一個字", "先問他，再告訴他", "用私訊偷偷告訴他", "不說，並告訴大人"], "answer": 3, "explanation": "學校也是個人資料，不要給網路上的陌生人。"}, {"q": "長方形的長變成 2 倍、寬不變，面積會變成幾倍？", "options": ["2 倍", "4 倍", "3 倍", "沒有變"], "answer": 0, "explanation": "面積 = 長 × 寬，只有長變 2 倍，面積就變 2 倍。"}, {"q": "「She ___ to school every day.」空格要填哪一個？", "options": ["go", "going", "goes", "gone"], "answer": 2, "explanation": "She 是第三人稱單數，go 要變成 goes。"}, {"q": "颱風快來了，先做哪一件事最要緊？", "options": ["到海邊拍大浪照片", "把陽台的花盆收好", "把窗戶全部打開", "去河邊露營玩水"], "answer": 1, "explanation": "強風會把花盆吹落砸到人，要先收好。"}, {"q": "一張披薩平分成 8 片，吃了 2 片，是整張的幾分之幾？", "options": ["四分之一", "二分之一", "八分之一", "三分之一"], "answer": 0, "explanation": "2/8 可以約成 1/4。"}, {"q": "鐵門要刷上油漆，最主要是為了什麼？", "options": ["讓門變重，不怕風吹", "讓門變軟，比較好開", "隔開水和空氣，防鏽", "讓門變冷，夏天涼爽"], "answer": 2, "explanation": "鐵碰到水和空氣容易生鏽，油漆可以把它們隔開。"}, {"q": "小明說「重的東西一定會沉」。哪個例子可以說明他錯了？", "options": ["小石頭沉到水底", "鐵釘沉到水底", "硬幣沉到水底", "大木頭浮在水面上"], "answer": 3, "explanation": "只要有一個重的東西會浮，這句話就不對。"}, {"q": "兩盆一樣的豆苗，一盆放窗邊，一盆放櫃子裡。兩星期後？", "options": ["窗邊的變黃變弱", "櫃子裡的變黃變弱", "兩盆長得一模一樣", "櫃子裡的開出花來"], "answer": 1, "explanation": "植物需要光來製造養分，沒有光會變黃、變弱。"}, {"q": "手電筒離牆壁越遠，牆上的光圈會怎麼變？", "options": ["變小、變亮", "變大、變亮", "變大、變暗", "變小、變暗"], "answer": 2, "explanation": "光散得更開，照到的範圍變大，每個地方就變暗。"}, {"q": "「鳥」和「羽毛」的關係，就像「魚」和什麼？", "options": ["海水", "鱗片", "釣竿", "魚缸"], "answer": 1, "explanation": "羽毛長在鳥身上，鱗片長在魚身上。"}, {"q": "一本書 120 頁，已經看了一半又 10 頁，還剩幾頁？", "options": ["50 頁", "60 頁", "70 頁", "40 頁"], "answer": 0, "explanation": "看了 60 + 10 = 70 頁，120 - 70 = 50。"}, {"q": "公車每 15 分鐘一班，9 點 10 分剛開走一班。下一班大約幾點？", "options": ["9 點 15 分", "9 點 30 分", "10 點 10 分", "9 點 25 分"], "answer": 3, "explanation": "9 點 10 分再過 15 分鐘，就是 9 點 25 分。"}, {"q": "路面結冰時，車子容易打滑，主要是因為？", "options": ["摩擦力變小", "車子變重了", "輪子變大了", "空氣變少了"], "answer": 0, "explanation": "冰面很滑，輪子抓不住地面。"}, {"q": "房間裡在放音樂，把門關上以後聽起來變小聲，是因為？", "options": ["音樂自己變小聲了", "時間變得比較慢", "門擋住一部分聲音", "房間的空氣不見了"], "answer": 2, "explanation": "聲音碰到門會被擋住，傳出來的就變少。"}, {"q": "「雖然下大雨，＿＿他還是準時到了。」要填哪一個？", "options": ["所以", "但是", "因為", "而且"], "answer": 1, "explanation": "「雖然……但是……」表示前後相反。"}, {"q": "有人說「全班都愛吃辣」。要證明不對，只要找到什麼？", "options": ["一個愛吃辣的同學", "一包很辣的餅乾", "全班同學的名單", "一個不吃辣的同學"], "answer": 3, "explanation": "「全班都」只要有一個人不是，就不成立。"}], 3: [{"q": "同樣大的木塊和鐵塊放進水裡，木塊浮、鐵塊沉，是因為？", "options": ["木塊的顏色比較淺", "一樣大時木塊比較輕", "鐵塊的形狀比較方", "鐵塊摸起來比較冰"], "answer": 1, "explanation": "一樣大的木頭比水輕，會浮；鐵比水重，會沉。"}, {"q": "鐵欄杆和木椅的溫度一樣，摸起來鐵比較冰，為什麼？", "options": ["鐵很快把手的熱傳走", "木頭自己會發出熱", "鐵的裡面藏著冷氣", "木頭的顏色比較深"], "answer": 0, "explanation": "金屬傳熱快，手的熱很快被帶走，就覺得冰。"}, {"q": "想知道「種子發芽需不需要水」，怎麼做才公平？", "options": ["種子不同，水量一樣", "地點不同，水量也不同", "只有水不同，其他一樣", "只種一盆，每天多加水"], "answer": 2, "explanation": "公平的實驗，一次只改變一個條件。"}, {"q": "一件 400 元的衣服先打 8 折，再折 20 元，要付多少？", "options": ["320 元", "380 元", "304 元", "300 元"], "answer": 3, "explanation": "400 × 0.8 = 320，再減 20 = 300。"}, {"q": "水池裡的青蛙全部被抓走，最可能先發生什麼事？", "options": ["蚊蟲變少", "水變乾淨", "蚊蟲變多", "蛇變多了"], "answer": 2, "explanation": "青蛙會吃蚊蟲，青蛙不見了，蚊蟲就少了天敵。"}, {"q": "「吃香蕉能治百病」的貼文有一萬個讚，怎麼做最好？", "options": ["到醫院網站查查看", "馬上轉給全家人看", "相信它，因為讚很多", "每天只吃香蕉試試"], "answer": 0, "explanation": "按讚多不代表是真的，要找可靠的來源查證。"}, {"q": "甲比乙高，丙比乙矮，丁比甲高。誰最矮？", "options": ["甲", "乙", "丁", "丙"], "answer": 3, "explanation": "從高到矮是丁、甲、乙、丙。"}, {"q": "影子在中午最短，主要是因為中午的太陽？", "options": ["離地球最近", "位置最高", "溫度最高", "看起來最大"], "answer": 1, "explanation": "太陽越高，影子越短；早上和傍晚太陽低，影子就長。"}, {"q": "水龍頭每分鐘漏 5 滴水，2 小時一共漏幾滴？", "options": ["600 滴", "300 滴", "100 滴", "700 滴"], "answer": 0, "explanation": "2 小時是 120 分鐘，5 × 120 = 600。"}, {"q": "數列 2、5、11、23，下一個數最可能是？", "options": ["46", "35", "47", "34"], "answer": 2, "explanation": "規律是「前一個數 × 2 再加 1」，23 × 2 + 1 = 47。"}, {"q": "三杯一樣的熱水：甲沒蓋，乙蓋紙，丙蓋上蓋子再包毛巾。十分鐘後哪杯最熱？", "options": ["甲", "乙", "三杯一樣", "丙"], "answer": 3, "explanation": "蓋子和毛巾都能減少熱跑掉，丙保溫最好。"}, {"q": "斜坡高 10、20、30 公分，小車滑了 30、60、90 公分。高 40 公分時最可能滑多遠？", "options": ["90 公分", "120 公分", "100 公分", "150 公分"], "answer": 1, "explanation": "每高 10 公分就多滑 30 公分，90 + 30 = 120。"}, {"q": "同一張桌子量了三次：80、81、95 公分。哪一次最可能量錯？", "options": ["80 公分那次", "81 公分那次", "三次都沒量錯", "95 公分那次"], "answer": 3, "explanation": "80 和 81 很接近，95 差太多，最可能量錯。"}, {"q": "買 3 枝 25 元的筆，付 100 元，老闆找回 25 元。哪個說法對？", "options": ["少找 10 元", "多找 10 元", "剛好找對", "少找 25 元"], "answer": 2, "explanation": "3 × 25 = 75，100 - 75 = 25，沒有找錯。"}, {"q": "糖在其中一盒。紅盒寫「在這裡」，藍盒寫「不在這裡」，綠盒寫「不在紅盒」。只有一句是真的，糖在哪？", "options": ["紅盒", "藍盒", "綠盒", "都不可能"], "answer": 1, "explanation": "在藍盒時，只有綠盒說的是真的。在紅盒或綠盒，都會有兩句是真的。"}, {"q": "「塞翁失馬，焉知非福」最適合拿來安慰誰？", "options": ["比賽輸了很難過的人", "撿到錢想留下的人", "每天準時上學的人", "得第一名很開心的人"], "answer": 0, "explanation": "這句話是說，壞事以後也可能帶來好結果。"}, {"q": "28 個人要搭車，一台車最多坐 5 人，至少要幾台？", "options": ["5 台", "4 台", "6 台", "7 台"], "answer": 2, "explanation": "5 台只能坐 25 人，剩 3 人還要再一台。"}, {"q": "冰塊融化成水，放回冷凍庫又結成冰。這說明水的狀態改變以後？", "options": ["只能改變一次", "可以再變回來", "水會越變越多", "會變成別的東西"], "answer": 1, "explanation": "冰和水是同一種東西，溫度變了就能互相變換。"}, {"q": "圖書館平日開到 5 點，假日開到 4 點，星期一休館。星期六 4 點半能進去嗎？", "options": ["可以，開到 5 點", "可以，假日比較晚關", "不能，星期六休館", "不能，已經關門了"], "answer": 3, "explanation": "星期六是假日，只開到 4 點。"}, {"q": "正方形的邊長變成 2 倍，面積會變成幾倍？", "options": ["4 倍", "2 倍", "3 倍", "8 倍"], "answer": 0, "explanation": "長和寬都變 2 倍，2 × 2 = 4。"}, {"q": "新聞說「常喝牛奶的小孩比較高」。要相信以前，最該先問什麼？", "options": ["這篇新聞有多少人按讚", "記者自己喜不喜歡牛奶", "有沒有跟不喝的人比過", "照片裡的牛奶是哪一牌"], "answer": 2, "explanation": "要有比較，才知道是不是牛奶的關係。"}, {"q": "小美 10 歲，媽媽 36 歲。幾年後，媽媽的年齡剛好是小美的 3 倍？", "options": ["2 年後", "3 年後", "4 年後", "6 年後"], "answer": 1, "explanation": "3 年後小美 13 歲、媽媽 39 歲，13 × 3 = 39。"}, {"q": "小安排在小平前面，小平排在小宏前面。小宜排在小平後面，但不是最後一個。誰排第三？", "options": ["小宜", "小安", "小平", "小宏"], "answer": 0, "explanation": "順序是小安、小平、小宜、小宏。"}, {"q": "一圈操場 200 公尺。5 分鐘內，小明跑 4 圈，小華跑 2 圈。小明多跑幾公尺？", "options": ["200 公尺", "800 公尺", "1200 公尺", "400 公尺"], "answer": 3, "explanation": "多跑 4 - 2 = 2 圈，2 × 200 = 400 公尺。"}] };
         function useDemoBank() {
             saveGroupSettings();
             isDemoBank = true;
@@ -3846,7 +3857,12 @@ const SCN = ['bg_castle', 'bg_lava', 'bg_void', 'bg_cave', 'bg_forest', 'bg_snow
 window.spr = i => $('spr' + i); const heroEl = i => { const e = $('spr' + i); return e && e.querySelector('.spr-body'); };
 // ---------- 畫面 ----------
 bar = (p, c, _h, t = '') => `<div class="kb"><u style="width:${Math.max(0, Math.min(1, p)) * 100}%;background:${c}"></u>${t !== '' ? `<span>${t}</span>` : ''}</div>`;
-rankLeft = r => 47 - (r - 1) * 12.4;
+rankLeft = r => 44.5 - (r - 1) * 12.4;
+// 魔王站在第 1 排勇者和右上角血條中間，太寬（例如分裂成兩隻）就等比例縮小，不會壓到勇者
+const fitBoss = () => {
+  const sc = $('scene'), w = $('bossWrap'), I = [...document.querySelectorAll('#bossSpr img')]; if (!sc || !w || !I.length) return; const W = sc.clientWidth, L = W * rankLeft(1) / 100 + 80, bs = parseFloat(sc.style.getPropertyValue('--bs')) || 138, k = game.split ? .8 : 1, bi = $('bossInfo'), under = bi.offsetTop + bi.offsetHeight, room = sc.clientHeight - 14 - under;   // 兩種站法：血條左邊，或整隻在血條下面，挑比較大的
+  const tot = I.reduce((a, e) => a + bs * k * (e.naturalWidth ? e.naturalWidth / e.naturalHeight : 1), 0), zA = Math.min(1, (bi.offsetLeft - 12 - L) / tot), zB = Math.min(1, room / (bs * k), (W - 24 - L) / tot), z = Math.max(zA, zB), R = zB >= zA ? W - 24 : bi.offsetLeft - 12; I.forEach(e => { e.style.height = bs * k * z + 'px'; if (!e.naturalWidth) e.onload = fitBoss; }); w.style.right = 'auto'; w.style.left = L + (R - L - tot * z) / 2 + 'px';
+};
 buildScene = function () {
   const sc = $('scene'); sc.style.backgroundImage = `url(${SPRITES[kRnd(SCN)]})`;
   sc.innerHTML = game.heroes.map((h, i) => `<div id="spr${i}" class="hu" style="left:${rankLeft(rankOf(i))}%"><div class="tags"></div><img class="spr-body" src="${PIXEL.hero(h.cls)}" alt=""><div class="nf"></div></div>`).join('') + '<div id="bossInfo"></div><div id="bossWrap"><div id="bossSpr"></div></div><div id="fx" style="display:none"></div>';
@@ -3859,10 +3875,11 @@ renderOrder = function () {
   $('roundInfo').innerText = game.over ? '戰鬥結束' : `已答 ${game.log.length} 題`;
 };
 renderScene = function () {
-  game.heroes.forEach((h, i) => { const el = $('spr' + i); if (!el) return; const s = TEAM_STYLES[i]; el.style.left = rankLeft(rankOf(i)) + '%'; el.className = 'hu' + (game.active === i && !game.over ? ' act' : '') + (h.down ? ' dn' : ''); el.querySelector('.tags').innerHTML = [h.marked ? '👁' : '', h.guard ? '🏰' : '', h.shield ? `🛡️${h.shield}` : '', h.dodge ? '🌫️' : '', h.crisis ? '😱' : '', h.awaken ? '✨' : '', h.down ? '💤' : ''].filter(Boolean).join(' '); el.querySelector('.nf').innerHTML = `<div class="nm" style="background:${kDeep(s.color)}">${rankOf(i)}・${escapeHtml(teamName(i))}</div>${bar(h.hp / h.maxHp, h.hp / h.maxHp <= .3 ? '#e04f3f' : '#6abe30', '', `${h.hp} / ${h.maxHp}`)}`; });
+  game.heroes.forEach((h, i) => { const el = $('spr' + i); if (!el) return; const s = TEAM_STYLES[i]; el.style.left = rankLeft(rankOf(i)) + '%'; el.className = 'hu' + (game.active === i && !game.over ? ' act' : '') + (h.down ? ' dn' : ''); el.querySelector('.tags').innerHTML = [h.marked ? '👁' : '', h.guard ? '🏰' : '', h.shield ? `🛡️${h.shield}` : '', h.dodge ? '🌫️' : '', h.crisis ? '😱' : '', h.awaken ? '✨' : '', h.down ? '💤' : ''].filter(Boolean).join(' '); el.querySelector('.nf').innerHTML = `<div class="nm" style="background:${kDeep(s.color)}">${rankOf(i)}・${escapeHtml(teamName(i))}</div>${bar(h.hp / h.maxHp, h.hp / h.maxHp <= .3 ? '#e04f3f' : '#3c8420', '', `${h.hp} / ${h.maxHp}`)}`; });
   const b = game.boss, rk = RANKS[game.rank], be = $('bossSpr'); if (be && !be.classList.contains('boss-die')) { const key = game.split ? 'split' : 'one'; if (be.dataset.k !== key) { be.dataset.k = key; const one = k => `<img src="${PIXEL.boss(b.px)}" alt="" style="height:calc(var(--bs)*${k});width:auto">`; be.innerHTML = game.split ? one(.72) + one(.72) : one(1); } be.style.filter = (game.enraged ? 'drop-shadow(4px 0 0 #e04f3f) drop-shadow(-4px 0 0 #e04f3f) ' : '') + (game.frozen ? 'hue-rotate(180deg) brightness(1.4)' : ''); }
   const st = [game.charging ? '<span style="color:#ff9a8a">⚡ 蓄力中！</span>' : '', game.frozen ? '❄️ 冰封' : '', game.dazed ? '💫 頭暈' : '', game.poison ? `🧪 中毒 ${game.poison}` : '', hasT('armor') ? game.armorBroken ? `💥 破甲 ${game.armorBroken}` : `連對 ${game.armorStreak}/3 破甲` : '', game.curse ? `⏳ 詛咒 ${game.curse}` : ''].filter(Boolean);
   $('bossInfo').innerHTML = `<div class="r"><span>${rk.label ? `<span style="background:${rk.color};color:#0d0912;font-size:14px;padding:0 6px">${rk.label}</span> ` : ''}${game.enraged ? '🔥' : ''}${escapeHtml(bossName())}</span></div>${bar(hpRatio(), game.enraged ? '#e04f3f' : '#b48ae8', '', `${Math.max(0, game.bossHp)} / ${game.bossMax}`)}<div class="tr">${game.traits.map(t => `<span title="${TRAITS[t].desc}">${TRAITS[t].icon} ${TRAITS[t].name}</span>`).join('')}${st.map(x => `<span>${x}</span>`).join('')}</div>`;
+  if (be && !be.classList.contains('boss-die')) fitBoss();
 };
 skillBtn = (i, sk, ok) => `<button class="kbtn w sk ${game.heroes[i].fresh === sk.id ? 'fresh' : ''}" onclick="chooseSkill(${i},'${sk.id}')" ${ok ? '' : 'disabled'}>${sprTag(sk.icon.replace(/\uFE0F/g, ''), 34)}<span class="i"><b>${sk.name}</b><span>${ok ? sk.desc : `要站${reqText(sk.req)}才能用`}</span></span><span class="tt">${'★'.repeat(sk.tier)}</span></button>`;
 heroBox = function (i) {
@@ -3873,7 +3890,7 @@ heroBox = function (i) {
 };
 renderStage = function () {
   const st = $('stage'), ph = game.phase; let top; const boxes = `<div class="boxes ${ph === 'choose' ? 'ch' : 'qq'}">${game.heroes.map((_, i) => heroBox(i)).join('')}</div>`;
-  if (ph === 'intro') { st.innerHTML = `<div class="kpx intro"><div class="x"><h2>${game.boss.e} ${escapeHtml(game.boss.n)} 擋住了去路！</h2>${game.rank !== 'normal' ? `<p style="color:#b45a12">${game.rank === 'legend' ? '傳說魔王降臨！血更厚、有兩個特性' : '菁英魔王！血更厚、攻擊更強'}</p>` : ''}${game.traits.map(t => `<p><b style="color:#7a3fb0">${TRAITS[t].icon} ${TRAITS[t].name}</b>　${TRAITS[t].desc}</p>`).join('')}<p style="color:#6b5237">輪到的人選招式、回答自己的題目。其他人可以按「打氣」幫忙，背包裡的道具大家都能用。</p></div><button class="kbtn r" onclick="beginBattle()">⚔️ 開始戰鬥</button></div>`; return; }
+  if (ph === 'intro') { st.innerHTML = `<div class="kpx intro"><div class="x"><h2>${game.boss.e} ${escapeHtml(game.boss.n)} 擋住了去路！</h2>${game.rank !== 'normal' ? `<p style="color:#8a3f06">${game.rank === 'legend' ? '傳說魔王降臨！血更厚、有兩個特性' : '菁英魔王！血更厚、攻擊更強'}</p>` : ''}${game.traits.map(t => `<p><b style="color:#7a3fb0">${TRAITS[t].icon} ${TRAITS[t].name}</b>　${TRAITS[t].desc}</p>`).join('')}<p style="color:#6b5237">輪到的人選招式、回答自己的題目。其他人可以按「打氣」幫忙，背包裡的道具大家都能用。</p></div><button class="kbtn r" onclick="beginBattle()">⚔️ 開始戰鬥</button></div>`; return; }
   if (ph === 'question' || ph === 'result') {
     const c = game.cur, q = c.q, rv = ph === 'result', fog = !rv && c.fogUntil && performance.now() < c.fogUntil, s = TEAM_STYLES[c.i];
     st.innerHTML = `<div class="qh"><span class="w" style="background:${kDeep(s.color)}">${escapeHtml(teamName(c.i))}　${c.sk.icon} ${c.sk.name}</span><span style="font-size:20px">${'★'.repeat(c.tier)}</span>${NLR.tag(q)}<div class="bb"><div id="qBar" style="width:${rv ? 0 : 100}%"></div></div><span id="qTimer"></span></div><div id="qtb" class="kpx"><div id="qtt">${escapeHtml(q.q)}</div></div><div class="qops" style="--tc:${kDeep(s.color)}">${q.options.map((o, k) => `<button class="ans-btn ${rv && k === q.answer ? (c.ok ? 'opt-correct' : 'opt-reveal') : rv && k === c.pick ? 'opt-wrong' : rv || c.removed.has(k) ? 'gone' : ''}" data-o="${k}" ${rv || c.removed.has(k) ? 'disabled' : ''}><span class="no">${k + 1}</span><span class="tx ${fog ? 'fog-opt' : ''}">${escapeHtml(o)}</span></button>`).join('')}</div>${rv ? `<div class="rsb"><div class="t ${c.ok ? '' : 'ng'}"><span>${c.ok ? `✔ 答對了！${c.fast ? '⚡快攻 +1　' : ''}` : c.pick < 0 ? '⏰ 時間到！' : '✘ 答錯了，招式失手　'}正解：${escapeHtml(q.options[q.answer])}${q.explanation ? '<br>💡 ' + escapeHtml(q.explanation) : ''}</span></div>${c.ok ? '' : '<button class="kbtn g" onclick="proceed()">繼續 ▶</button>'}</div>` : boxes}`;
@@ -4023,6 +4040,2459 @@ const doUlt2 = doUlt; doUlt = async function (i) {
 };
 syncEmoji(); renderGroupSettings();
 
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+
+// =====================================================================
+//  平板連線（爆衝大賽跑、魔王戰共用）：開房、送畫面、收答案
+//  ‧不登入、不建立帳號；只存「第幾組、座號、選了哪個」，關房間就刪掉
+//  ‧即時連線偶爾會悄悄斷掉，所以每 4 秒再主動問一次，漏掉的會自己補上
+//  ‧開房時和伺服器對時，題目送的是「幾點幾分截止」，平板的倒數才會和大螢幕一樣
+// =====================================================================
+const LDB = 'https://transfetch-default-rtdb.asia-southeast1.firebasedatabase.app';
+const rTime = ms => AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined, rSort = o => o && typeof o === 'object' ? Object.fromEntries(Object.keys(o).sort().map(k => [k, rSort(o[k])])) : o, rKey = o => JSON.stringify(rSort(o));
+function liveRoom(O) {   // O：{ key 記房號用的名字, state 要送的畫面, data 收到平板的資料, hot 現在要不要緊盯 }
+  const L = { code: '', R: null, off: 0 }; let es = null, sending = false, again = false, lastS = '', bad = 0, shut = false, seen = 0, asking = false;
+  const U = p => `${LDB}/rooms/${L.code}${p}.json`, req = L.req = (p, m, b, x) => fetch(U(p), Object.assign({ method: m, body: b === undefined ? undefined : JSON.stringify(b), signal: rTime(8000) }, x || {}));
+  L.now = () => Date.now() + L.off;
+  L.push = async force => {
+    if (!L.code) return; const s = O.state(); if (!force && s === lastS) return; if (sending) { again = true; return; } sending = true; lastS = s;
+    try { const r = await req('/s', 'PUT', s); if (!r.ok) throw new Error(r.status); bad = 0; } catch (e) { lastS = ''; if (++bad === 3) toast('📡 平板連線不穩，正在重試', '#ff9a8a'); if (bad < 40 && !shut) setTimeout(() => L.push(), 1000); }
+    sending = false; if (again) { again = false; L.push(); }
+  };
+  const put = (o, path, v) => { const P = path.split('/').filter(Boolean); if (!P.length) return v || {}; let c = o; for (let i = 0; i < P.length - 1; i++) c = c[P[i]] && typeof c[P[i]] === 'object' ? c[P[i]] : (c[P[i]] = {}); if (v === null) delete c[P[P.length - 1]]; else c[P[P.length - 1]] = v; return o; };
+  let t = 0; const go = () => { if (!t) t = setTimeout(() => { t = 0; O.data(); }, 40); };
+  function listen() {
+    es && es.close(); es = new EventSource(U('')); const me = es, on = f => e => { if (me !== es) return; seen = performance.now(); f && f(JSON.parse(e.data)); };
+    es.addEventListener('put', on(m => { L.R = put(L.R || {}, m.path, m.data); go(); })); es.addEventListener('patch', on(m => { for (const k in m.data) L.R = put(L.R || {}, m.path + '/' + k, m.data[k]); go(); }));
+    es.addEventListener('cancel', () => { toast('房間被關掉了，請重新開房間', '#ff9a8a'); }); es.onerror = () => { if (me === es && es.readyState === 2 && !shut) setTimeout(() => L.code && me === es && listen(), 2500); };
+  }
+  setInterval(async () => {   // 備援：4 秒沒有新消息就主動問一次
+    if (!L.code || shut || asking || !O.hot() || performance.now() - seen < 3800) return; asking = true; const c = L.code, s0 = seen;
+    try { const d = await (await req('', 'GET')).json(); if (c === L.code && s0 === seen && d && d.t) { seen = performance.now(); if (rKey([d.j, d.a]) !== rKey([(L.R || {}).j, (L.R || {}).a])) { L.R = d; go(); listen(); } } } catch (e) { } asking = false;
+  }, 1000);
+  L.open = async () => {
+    if (!/^https?:$/.test(location.protocol)) { alert('平板作答要從課堂遊戲網站開啟才能用（平板才連得到）。\n\n現在是直接打開檔案，請改用網址開，或先用「大螢幕作答」。'); return false; }
+    toast('📡 正在開房間…', '#a8e4ff'); shut = false; const old = localStorage.getItem(O.key); if (old) { L.code = old; req('', 'DELETE').catch(() => { }); } let err = '';
+    for (let i = 0; i < 8; i++) {
+      L.code = String(1000 + Math.floor(Math.random() * 9000)); L.R = null; lastS = ''; O.reset();
+      try {
+        const a = Date.now(), r = await req('', 'PUT', { t: { '.sv': 'timestamp' }, s: O.state() }), b = Date.now();
+        if (r.ok) { let v = (await r.json().catch(() => ({}))).t; if (typeof v !== 'number') v = await (await req('/t', 'GET')).json().catch(() => 0); L.off = typeof v === 'number' && v ? Math.round(v - (a + b) / 2) : 0; localStorage.setItem(O.key, L.code); listen(); return true; }
+        err = r.status === 401 || r.status === 403 ? 'rule' : String(r.status);
+      } catch (e) { err = 'net'; break; }
+    }
+    L.code = ''; alert(err === 'net' ? '連不到房間伺服器（可能是學校網路擋住，或目前離線）。\n\n可以先用「大螢幕作答」。' : err === 'rule' ? '房間伺服器拒絕開房。請確認 Firebase 的 Realtime Database「規則」已經貼上並按「發布」。' : '開房間失敗（' + err + '），請再試一次。'); return false;
+  };
+  L.close = () => { if (!L.code) return; shut = true; es && es.close(); es = null; req('', 'DELETE', undefined, { keepalive: true, signal: undefined }).catch(() => { }); localStorage.removeItem(O.key); L.code = ''; L.R = null; };
+  addEventListener('pagehide', () => { if (L.code) req('', 'DELETE', undefined, { keepalive: true, signal: undefined }).catch(() => { }); });
+  L.qr = () => { const q = qrcode(0, 'M'); q.addData(new URL('pad.html?r=' + L.code, location.href).href); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`; return `<svg viewBox="-3 -3 ${n + 6} ${n + 6}" shape-rendering="crispEdges"><rect x="-3" y="-3" width="${n + 6}" height="${n + 6}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`; };
+  L.lobby = (title, go, seats, extra = '') => `<div class="kbar"><span class="kt">${title}</span><small>秉亨老師 × Claude 協同製作</small><span class="sp"></span><button id="lbFull">🖥️ 全螢幕</button><button id="lbX">⚙️ 關閉房間</button></div><div class="lbm"><div class="kpx lbq"><div id="lbQ">${L.qr()}</div><div class="t">用平板相機掃 QR code</div><div class="c">房號 <b>${L.code}</b></div></div><div class="lbr"><div class="lbh"><b id="lbN"></b><span class="sp"></span>${seats ? '<span id="lbS">座號 1～<button class="kbtn w" data-d="-1">−</button><b></b><button class="kbtn w" data-d="1">＋</button></span>' : ''}${extra}</div><div id="lbG"></div><button class="kbtn g" id="lbGo">${go}</button></div></div>`;
+  return L;
+}
+// =====================================================================
+//  知識魔王戰：平板作答
+//  ‧一位勇者一台：平板上選招式、看題目、答題、用道具、打氣
+//  ‧每人一台：每次輪一位隊員選招式，全隊一起答，過半答對招式就成功
+//  ‧沒輪到的隊伍也一起答同一題，過半答對算「助攻」，傷害 +1（其他隊全部答對 +2）
+// =====================================================================
+(() => {
+  const MODES = [['big', '大螢幕作答', '在大螢幕上按，不用平板'], ['team', '平板：一位勇者一台', '每一組一台，題目在平板上看'], ['solo', '平板：每人一台', '用座號加入，分成幾隊一起答']], CO = ['warrior', 'mage', 'knight', 'healer', 'archer', 'ninja', 'summoner'], EXTRA = 4;
+  let mode = localStorage.getItem('boss_ans') || 'big', auto = localStorage.getItem('race_auto') !== '0', seats = Math.min(36, Math.max(1, +localStorage.getItem('race_seats') || 29)), who = {}, asg = {}, seq = 0, ph = 'lobby', vis = false, pend = 'fresh', going = false, cp = '', cpT = 0, turns = [0, 0, 0, 0], tal = {}, acted = {}, finT = 0, finK = '', lastTurn = -1, lastQ = null, info = null, dying = null, endAt = 0;
+  if (!MODES.some(m => m[0] === mode)) mode = 'big';
+  const RM = liveRoom({ key: 'boss_room', state: () => state(), data: () => data(), hot: () => ['lobby', 'choose', 'q', 'show'].includes(ph), reset: () => { seq = 0; who = {}; asg = {}; acted = {}; ph = 'lobby'; } });
+  const on = () => mode !== 'big' && !!RM.code, J = () => (RM.R && RM.R.j) || {}, seat = p => (J()[p] || {}).n || 0, mem = g => Object.keys(who).filter(p => who[p] === g).sort((a, b) => seat(a) - seat(b) || (a < b ? -1 : 1)), Q = k => (RM.R && RM.R.a && RM.R.a['q' + k]) || {}, unit = () => mode === 'solo' ? '人' : '隊';
+  const inGame = () => game && !game.over && ph !== 'lobby', cnt = () => inGame() ? game.n : groupCount;
+  function assign() {
+    const n = cnt(), L = Object.entries(J()).sort((a, b) => a[1].a - b[1].a), key = {}, w = {}, id = j => mode === 'team' ? 'g' + j.g : 's' + j.n; L.forEach(([p, j]) => { key[id(j)] = p; }); const ok = L.filter(([p, j]) => key[id(j)] === p), c = Array(n).fill(0);
+    if (mode === 'team') ok.forEach(([p, j]) => { if (j.g >= 0 && j.g < n) w[p] = j.g; });
+    else { ok.forEach(([p, j]) => { const g = auto ? asg[p] : j.g >= 0 ? j.g : asg[p]; if (g >= 0 && g < n) { w[p] = g; c[g]++; } }); ok.forEach(([p]) => { if (p in w) return; const g = c.indexOf(Math.min(...c)); asg[p] = w[p] = g; c[g]++; }); }
+    who = w;
+  }
+  // ---------- 送畫面給平板 ----------
+  const plain = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return d.textContent.slice(0, 70); }, ic = s => s.replace(/\uFE0F/g, '');
+  const skills = i => { const h = game.heroes[i]; if (h.down) return [[ic(RISE.icon), RISE.name, RISE.desc, RISE.tier, 1, 0, 'rise']]; const u = ultOf(h); return handOf(h).map(k => { const ok = canUse(k, i); return [ic(k.icon), k.name, ok ? k.desc : `要站${reqText(k.req)}才能用`, k.tier, ok ? 1 : 0, 0, k.id]; }).concat([[ic(u.icon), '大招・' + u.name, h.energy >= 100 ? u.desc + '（免答題）' : `能量 ${h.energy} / 100`, 0, h.energy >= 100 ? 1 : 0, 1, 'ult']]); };
+  function state() {
+    const n = cnt(), s = { G: 'boss', k: seq, ph, m: mode, n, au: auto ? 1 : 0, nm: Array.from({ length: n }, (_, i) => String(teamName(i)).slice(0, 8)), cl: Array.from({ length: n }, (_, i) => inGame() || ph === 'end' && game ? game.heroes[i].cls : heroClass(i)), w: who, ac: -1 };
+    if (mode === 'solo') { s.hi = seats; s.st = Object.keys(who).map(seat); } if (!game || ph === 'lobby') return JSON.stringify(s);
+    s.ac = game.active; s.hp = game.heroes.map(h => [h.hp, h.maxHp, h.stress, h.energy]); if (n > 1) s.ch = game.heroes.map(h => h.cheers); const c = game.cur, bag = () => { s.bag = game.bag.map(k => [ic(ITEMS[k].icon), ITEMS[k].name, ITEMS[k].desc, k === 'feather' ? '-' : ['lens', 'change', 'clover'].includes(k) ? 'q' : '']); };
+    if (ph === 'choose') { s.cp = cp; s.cn = seat(cp); s.sk = skills(game.active); const h = game.heroes[game.active], r = rankOf(game.active); if (n > 1 && !h.down) s.mv = [h.moved || r >= n ? 0 : 1, h.moved || r <= 1 ? 0 : 1, r]; bag(); }
+    else if ((ph === 'q' || ph === 'show') && c) {
+      s.cp = cp; s.sn = c.sk.name; s.q = c.q.q; s.o = c.q.options; s.rm = [...c.removed]; s.sec = c.limit; s.e = Math.round(c.t0 + c.limit * 1000 + c.clk); if (c.fogUntil && performance.now() < c.fogUntil) s.fg = 1;
+      if (ph === 'show') { s.an = c.q.answer; s.ex = String(c.q.explanation || '').slice(0, 160); s.rt = info ? info.t : ''; if (!c.ok) s.nx = 1; } else bag();
+    } else if (ph === 'end') { s.win = (game.over ? game.win : game.bossHp <= 0) ? 1 : 0; s.cr = tal; if (endAt) s.at = endAt; } else s.say = game.phase === 'intro' ? `${game.boss.n} 擋住去路！老師按「開始戰鬥」就出發` : plain(game.say);
+    return JSON.stringify(s);
+  }
+  // ---------- 跟著戰鬥的進度走 ----------
+  function sync() {
+    if (!on() || !game) return; if (game.over || dying === game) ph = 'end'; else ph = { choose: 'choose', question: 'q', result: 'show', boss: 'boss' }[game.phase] || 'wait';
+    if (ph === 'choose' && game.turnNo !== lastTurn) { lastTurn = game.turnNo; next(); captain(); }
+    if (ph === 'q' && game.cur.q !== lastQ) { const c = game.cur; lastQ = c.q; if (!c.pad) { c.pad = 1; c.limit += EXTRA; } c.clk = RM.now() - performance.now(); next(); }
+    RM.push(); prog();
+  }
+  const next = () => { seq++; acted = {}; clearTimeout(finT); finK = ''; };
+  function captain() {   // 每人一台：每次換一位隊員選招式；15 秒沒選，全隊都可以選
+    const g = game.active, M = mem(g); clearTimeout(cpT); cp = M.length ? M[turns[g]++ % M.length] : ''; const k = seq; if (M.length > 1) cpT = setTimeout(() => { if (on() && ph === 'choose' && seq === k) { cp = '*'; RM.push(); } }, 15000);
+  }
+  function data() {
+    if (!on() || !RM.R) return; const w0 = JSON.stringify(who); assign(); if (vis) draw(); if (JSON.stringify(who) !== w0) { if (inGame() && game.active >= 0 && cp !== '*' && who[cp] !== game.active) { const M = mem(game.active); cp = M[0] || ''; } RM.push(); }
+    const V = Q(seq + 500); for (const p in who) { const v = V[p]; if (!v || acted[p] === v.t) continue; acted[p] = v.t; try { handle(p, who[p], v.t % 100); } catch (e) { console.warn(e); } }
+    collect();
+  }
+  function handle(p, g, c) {
+    if (ph === 'lobby') { if (c >= 60 && c < 67) { setClass(g, CO[c - 60]); draw(); RM.push(); } return; }
+    if (!inGame()) return; const mine = g === game.active, cap = mine && (cp === p || cp === '*');
+    if (c === 90) { if (!mine) cheer(g); return; } if (!cap) return;
+    if (ph === 'choose' && c >= 10 && c < 17) { const s = skills(g)[c - 10]; if (s && s[4]) chooseSkill(g, s[6]); }
+    else if (ph === 'choose' && (c === 20 || c === 21)) stepMove(g, c === 20 ? 1 : -1); else if (c >= 40 && c < 46 && (ph === 'choose' || ph === 'q')) askItem(c - 40); else if (c === 80 && ph === 'show' && !game.cur.ok) proceed();
+  }
+  // ---------- 收答案：輪到的隊全部選好，再等一下其他隊 ----------
+  function collect() {
+    if (ph !== 'q' || !game.cur || game.cur.done) return; prog(); const a = Q(seq), M = mem(game.active), all = Object.keys(who); if (!M.length || !M.every(p => a[p])) { clearTimeout(finT); finK = ''; return; }
+    const full = all.every(p => a[p]), k = seq + (full ? 'a' : 'b'); if (k === finK) return; finK = k; clearTimeout(finT); const s = seq; finT = setTimeout(() => { if (on() && seq === s && ph === 'q' && !game.cur.done) answerQ(game.active, -1); }, FAST() ? 0 : full ? 900 : 5000);
+  }
+  const rate = (g, a, an) => { const M = mem(g), r = M.filter(p => a[p] && a[p].p === an); return { M, r, ok: M.length && r.length / M.length >= .5 }; };
+  const ans0 = answerQ; answerQ = function (i, opt) {
+    const c = game && game.cur; if (!on() || !c || c.done || game.phase !== 'question' || opt >= 0 && c.removed.has(opt)) return ans0(i, opt);
+    const a = Q(seq), an = c.q.answer, R = rate(i, a, an); clearTimeout(finT);
+    if (opt < 0 && R.M.some(p => a[p])) {
+      if (R.ok) { opt = an; c.t0 = performance.now() - R.r.reduce((s, p) => s + a[p].t, 0) / R.r.length; }
+      else { const wr = R.M.filter(p => a[p] && a[p].p !== an && !c.removed.has(a[p].p)).map(p => a[p].p), left = [0, 1, 2, 3].filter(k => k !== an && !c.removed.has(k)); opt = wr.length ? wr.sort((x, y) => wr.filter(v => v === y).length - wr.filter(v => v === x).length)[0] : left.length ? left[0] : -1; }
+    }
+    const oth = game.heroes.map((_, g) => g).filter(g => g !== i && mem(g).length), help = oth.filter(g => rate(g, a, an).ok), N = [0, 0, 0, 0]; let tot = 0, right = 0;
+    Object.keys(who).forEach(p => { const v = a[p]; if (v) N[v.p]++; if (mode === 'solo') { tot++; if (v && v.p === an) right++; } if (v || who[p] === i) { const t = tal[p] || (tal[p] = [0, 0]); t[1]++; if (v && v.p === an) t[0]++; } });
+    if (mode === 'team') { tot = oth.length + 1; right = help.length + (opt === an ? 1 : 0); } info = { N, t: `全部 ${tot} ${unit()}有 ${right} ${unit()}答對` };
+    const plus = help.length ? help.length === oth.length && oth.length > 1 ? 2 : 1 : 0; if (plus && opt === an) { c.cheer += plus; setTimeout(() => toast(`🤝 ${help.map(teamName).join('、')} 助攻成功！傷害 +${plus}`, '#b8ffb0'), 250); }
+    ans0(i, opt);
+  };
+  // ---------- 大螢幕上多的資訊 ----------
+  function prog() { const e = document.getElementById('lvp'); if (!e) return; const a = Q(seq), P = Object.keys(who); e.textContent = ph === 'q' ? `📲 選好 ${P.filter(p => a[p]).length} / ${P.length} ${unit()}` : ph === 'show' && info ? info.t : ''; }
+  const stage0 = renderStage; renderStage = function () {
+    stage0(); if (!on()) return; const h = document.querySelector('#stage .qh'); if (h) { const b = h.querySelector('.bb'); b.insertAdjacentHTML('afterend', '<span id="lvp"></span>'); if (game.phase === 'result' && info) document.querySelectorAll('#stage .ans-btn').forEach((e, k) => e.insertAdjacentHTML('beforeend', `<em class="lvc">${info.N[k]} ${unit()}</em>`)); } sync();
+  };
+  const turn0 = startHeroTurn; startHeroTurn = function (i) { turn0(i); if (!on()) return; game.say += mem(i).length ? mode === 'solo' && cp ? `　<small>📲 由 ${seat(cp)} 號選招式</small>` : '　<small>📲 在平板上選</small>' : '　<small>這一隊沒有平板，請在這裡選</small>'; renderStage(); };
+  // 結算和大螢幕同一時間出現：分出勝負就先送結果，約好幾秒後一起顯示
+  const soon = ms => { if (on() && game && !game.over && dying !== game) { dying = game; endAt = Math.round(RM.now() + (FAST() ? 0 : ms)); } };
+  const die0 = bossDefeated; bossDefeated = function () { if (game && !game.over && game.phase !== 'dying') soon(1500); die0(); };
+  const chk0 = checkEnd; checkEnd = function () { const r = chk0(); if (r && on() && !game.over) { soon(1200); sync(); } return r; };
+  const end0 = endGame; endGame = function (w, r) { if (dying !== game) endAt = 0; end0(w, r); sync(); };
+  const setup0 = showSetup; showSetup = function () { setup0(); if (on()) { ph = 'lobby'; RM.push(); } };
+  // ---------- 房間 ----------
+  const el = document.createElement('div'); el.id = 'lobby'; el.className = 'hidden'; document.body.append(el);
+  function draw() {
+    const n = cnt(), mid = inGame(), g = el.querySelector('#lbG'), tot = Object.keys(who).length; if (!g) return; g.style.setProperty('--k', n > 1 ? 2 : 1);
+    g.innerHTML = Array.from({ length: n }, (_, i) => { const M = mem(i), S = TEAM_STYLES[i], c = mid ? game.heroes[i].cls : heroClass(i); return `<div class="lbt ${M.length ? 'in' : ''}" style="background:${S.dark};border-color:${S.color}"><div class="h"><img class="spr" src="${PIXEL.hero(c)}" alt="" style="height:64px"><b>${escapeHtml(teamName(i))}</b><small>${CLASSES[c].name}</small></div><div class="s">${mode === 'team' ? M.length ? '✔ 平板進來了' : '等平板…' : M.length ? M.map(p => `<button data-p="${p}" title="點一下，讓這個座號重選">${seat(p)}</button>`).join('') : '還沒有人'}</div></div>`; }).join('');
+    el.querySelector('#lbN').textContent = mode === 'team' ? `${tot} / ${n} 隊已經進來` : `${tot} 人已經進來`; const b = el.querySelector('#lbGo'); b.disabled = !mid && !tot; b.textContent = mid ? '回到戰鬥 ▶' : '出發！▶'; const hi = el.querySelector('#lbS b'); if (hi) hi.textContent = seats; const e = el.querySelector('#lbA'); if (e) e.textContent = auto ? '分隊：自動平均分' : '分隊：學生自己選';
+    g.querySelectorAll('[data-p]').forEach(x => { x.onclick = () => { if (confirm(`要讓 ${seat(x.dataset.p)} 號離開、重新選座號嗎？`)) RM.req('/j/' + x.dataset.p, 'DELETE').catch(() => toast('沒有連上，請再按一次', '#ff9a8a')); }; });
+  }
+  function show() {
+    vis = true; el.className = ''; el.innerHTML = RM.lobby('🐉 知識魔王戰', '出發！▶', mode === 'solo', mode === 'solo' ? '<button class="kbtn w" id="lbA"></button>' : '');
+    el.querySelector('#lbX').onclick = () => { if (!confirm('要關閉房間嗎？平板會全部離開。')) return; const mid = inGame(); close(); if (mid) { game.over = true; stopTimers(); } showSetup(); };
+    el.querySelectorAll('#lbS button').forEach(b => { let t = 0; b.onclick = () => { seats = Math.min(36, Math.max(1, seats + +b.dataset.d)); localStorage.setItem('race_seats', seats); draw(); clearTimeout(t); t = setTimeout(() => RM.push(), 250); }; }); el.querySelector('#lbFull').onclick = () => projFull(); el.querySelector('#lbGo').onclick = begin; const a = el.querySelector('#lbA'); if (a) a.onclick = () => { auto = !auto; localStorage.setItem('race_auto', auto ? '1' : '0'); asg = {}; assign(); draw(); RM.push(); };
+    KFIT.stage(el); draw(); KFIT.run();
+  }
+  const hide = () => { vis = false; el.className = 'hidden'; }, close = () => { RM.close(); who = {}; hide(); chip(); };
+  function begin() { hide(); if (inGame()) return; going = true; const g0 = game; startGame(pend); going = false; if (game === g0) show(); }
+  const bar = document.createElement('button'); bar.id = 'lvChip'; bar.className = 'hidden'; bar.onclick = show; $('roundInfo').after(bar); const chip = () => { bar.classList.toggle('hidden', !on()); bar.innerHTML = `📲 房號 ${RM.code}`; };
+  const start0 = startGame; startGame = function (m) {
+    if (mode === 'big' || going) { if (on()) { ph = 'wait'; turns = [0, 0, 0, 0]; tal = {}; lastTurn = -1; lastQ = null; info = null; } start0(m); if (on() && game) { const x = 1 + .04 * (game.n - 1); game.bossMax = Math.round(game.bossMax * x); game.bossHp = game.bossMax; chip(); renderAll(); } return; }
+    if (!bankSize()) return start0(m); saveGroupSettings(); pend = m; if (RM.code && seq > 380) RM.close(); ph = 'lobby'; const go = () => { assign(); show(); RM.push(true); }; RM.code ? go() : RM.open().then(ok => ok && go());
+  };
+  // ---------- 設定畫面 ----------
+  function pick() {
+    const L = document.querySelectorAll('#nlxGame .nlxsub'), G = L[L.length - 1]; if (!G || document.getElementById('lvPick')) return; const d = document.createElement('div'); d.className = 'lvb'; d.innerHTML = `<div class="lvt">📲 作答方式</div><div id="lvPick">${MODES.map(m => `<button type="button" data-m="${m[0]}"><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div>`; G.append(d);
+    const f = () => d.querySelectorAll('button').forEach(b => b.classList.toggle('nlxon', b.dataset.m === mode)); d.querySelectorAll('button').forEach(b => { b.onclick = () => { if (b.dataset.m === mode) return; if (RM.code) close(); mode = b.dataset.m; localStorage.setItem('boss_ans', mode); f(); }; }); f(); KFIT.later();
+  }
+  pick(); addEventListener('load', pick); setTimeout(pick, 500);
+  window.LB = { state: () => JSON.parse(state()), get code() { return RM.code; }, get who() { return who; }, get seq() { return seq; }, mem, RM };
+})();
+
 </script>
 <script>
 window.SLOTMAX = 4; window.SLOTUNIT = "\u4f4d\u52c7\u8005";
@@ -4047,7 +6517,7 @@ window.SLOTMAX = 4; window.SLOTUNIT = "\u4f4d\u52c7\u8005";
 <script>
 // =====================================================================
 //  出題引擎（所有題庫遊戲共用）
-//  ‧出題先用最聰明的免費模型（Gemini 3.8 Flash → 4 Hydrogen → 3.6 Flash），免費次數用完才換 Flash-Lite，過了重算時間會自動換回來
+//  ‧出題用穩定的 Gemini 3.6 Flash；25 秒沒有動靜就同時請下一個模型一起出，誰先寫好用誰的（3.8 Flash 免費版常塞車，放在最後）
 //  ‧每一題先抽好「題型＋情境」再請 AI 寫，題目才不會每次都長得一樣
 //  ‧教材切段輪流出題；出過的知識點記在電腦裡，換一批題庫也不會再考一次
 //  ‧補題看的是「還沒出過的題目」剩幾題，補進來的新題會先出
@@ -4056,50 +6526,66 @@ window.SLOTMAX = 4; window.SLOTUNIT = "\u4f4d\u52c7\u8005";
   const RD = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, WR = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
   const NAME = { 'gemini-3.8-flash': 'Gemini 3.8 Flash', 'gemini-4-hydrogen': 'Gemini 4 Hydrogen', 'gemini-3.6-flash': 'Gemini 3.6 Flash', 'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite', 'gemini-3.1-flash-lite': 'Gemini 3.1 Flash-Lite', 'gemini-flash-latest': 'Gemini Flash（最新版）', 'gemini-flash-lite-latest': 'Gemini Flash-Lite（最新版）' };
   const ROLE = {
-    make: ['gemini-3.8-flash', 'gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest'],
-    check: ['gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash', 'gemini-flash-lite-latest'],
-    check2: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.6-flash', 'gemini-4-hydrogen']
-  };
-  const lite = m => /lite/.test(m), CK = 'nl_gm_cool_v1', noThink = new Set(); let role = 'make', used = '';
+    make: ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.8-flash'],
+    check: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash', 'gemini-flash-lite-latest'],
+    check2: ['gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-3.6-flash']
+  }, HEDGE = window.__nlHedge || 25000, LIMIT = { make: 75000, check: 45000, check2: 45000 };   // 換人一起出的時間、最多等多久
+  const lite = m => /lite/.test(m), CK = 'nl_gm_cool_v1', noThink = new Set(); let role = 'make', used = '', lv = 'medium';
   // 每日免費次數在美國太平洋時間半夜重算
   const toReset = () => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()), n = t => +p.find(x => x.type === t).value; return ((24 - n('hour')) * 60 - n('minute') + 2) * 60000; };
-  const cool = (m, ms, day) => { const C = RD(CK, {}); C[m] = [Date.now() + ms, day ? 1 : 0]; WR(CK, C); }, coolOf = m => { const c = RD(CK, {})[m]; return c && c[0] > Date.now() ? c : null; };
-  async function ask(model, text, level) {
-    const cfg = { responseMimeType: 'application/json' }; if (!noThink.has(model)) cfg.thinkingConfig = { thinkingLevel: level };
-    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 110000); let r;
-    try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify({ contents: [{ parts: [{ text }] }], generationConfig: cfg }) }); }
-    catch (e) { return e.name === 'AbortError' ? { status: 408, msg: `${NAME[model] || model} 太久沒回應` } : { status: 0, msg: '網路連不到 Gemini（可能被學校網路/防火牆擋住，或目前離線）' }; } finally { clearTimeout(tm); }
-    const d = await r.json().catch(() => ({})); if (r.ok) return { ok: 1, text: (d.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('') };
-    return { status: r.status, msg: d.error?.message || `HTTP ${r.status}`, why: JSON.stringify(d.error || {}) };
+  const cool = (m, ms, day) => { const C = RD(CK, {}); C[m] = [Date.now() + ms, day || 0]; WR(CK, C); }, coolOf = m => { const c = RD(CK, {})[m]; return c && c[0] > Date.now() ? c : null; };
+  async function ask(model, text, level, ac) {
+    const cfg = { responseMimeType: 'application/json' }; if (!noThink.has(model)) cfg.thinkingConfig = { thinkingLevel: level }; let r;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify({ contents: [{ parts: [{ text }] }], generationConfig: cfg }) });
+      const d = await r.json().catch(e => { if (e.name === 'AbortError') throw e; return {}; }); if (r.ok) return { ok: 1, text: (d.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('') };
+      return { status: r.status, msg: d.error?.message || `HTTP ${r.status}`, why: JSON.stringify(d.error || {}) };
+    } catch (e) { return e.name === 'AbortError' ? { status: 408, msg: `${NAME[model] || model} 太久沒回應` } : { status: 0, msg: '網路連不到 Gemini（可能被學校網路/防火牆擋住，或目前離線）' }; }
   }
-  const call0 = callGeminiRaw;
+  const call0 = callGeminiRaw, using = new Map(); let nid = 0;   // 現在正在用哪些模型，顯示在等待畫面
+  const note = (id, t) => { t ? using.set(id, t) : using.delete(id); window.__nlNote = using.size ? '\n' + [...new Set([...using.values()].flat())].join('、') : ''; };
+  // 一輪：先請第一個模型；它失敗就馬上換下一個，太久沒動靜就多請一個一起跑，第一個交卷的就用
+  const race = (L, text, R, level, until, st) => new Promise((ok, no) => {
+    const live = new Map(); let i = 0, over = false, tick = 0, near = 0;
+    const end = (f, v) => { if (over) return; over = true; clearTimeout(tick); clearTimeout(near); live.forEach(ac => ac.abort()); f(v); };
+    const next = () => { while (i < L.length) { const m = L[i++], c = coolOf(m); if (c && !(st.force && c[1] === 2)) { if (c[1] === 2) st.busy = true; else st.limited = true; if (c[1] === 1) st.daily = true; continue; } go(m); return true; } return false; };
+    const hedge = () => { clearTimeout(tick); tick = setTimeout(() => { if (!over && next()) hedge(); }, HEDGE); };
+    const go = async m => {
+      const ac = new AbortController(); live.set(m, ac); if (R === 'make') note(st.id, [...live.keys()].map(x => '正在用 ' + (NAME[x] || x)));
+      const res = await ask(m, text, lite(m) ? 'low' : level, ac); if (over) return; live.delete(m);
+      if (res.ok && res.text) { workingModel = m; if (R === 'make') used = m; return end(ok, res.text); }
+      if (res.ok) st.last = 'AI 沒有回傳內容（可能被安全過濾擋下），請換個主題或教材再試。';
+      else {
+        st.last = res.msg; const d = (res.why || '') + res.msg;
+        if (/API_KEY_INVALID|API key not valid/i.test(d) || res.status === 401) return end(no, new Error('API Key 無效：請重新複製完整的 Gemini Key（AIza 開頭）。'));
+        if (res.status === 403) return end(no, new Error('這把 API Key 沒有權限（可能被停用、限制了網域，或專案未開通）。原始訊息：' + res.msg));
+        if (res.status === 400 && /thinking/i.test(d) && !noThink.has(m)) { noThink.add(m); return go(m); }
+        if (res.status === 0) st.net = (st.net || 0) + 1; if (st.net >= 2) return end(no, new Error(res.msg));
+        if (res.status === 429) { st.limited = true; const day = /per ?day/i.test(d) || /limit: 0\b/.test(d); if (day) { st.daily = true; cool(m, toReset(), 1); } else { const s = /retryDelay\W+(\d+)/.exec(d); cool(m, Math.min(70, (s ? +s[1] : 30) + 2) * 1000); } }
+        else if (res.status === 404) cool(m, 3 * 864e5); else if (res.status >= 500 || res.status === 408) { st.busy = true; cool(m, 45000, 2); }
+      }
+      if (next()) hedge(); else if (!live.size) end(ok, null);
+    };
+    near = setTimeout(() => { st.slow = true; st.busy = true; live.forEach((ac, m) => cool(m, 60000, 2)); end(ok, null); }, Math.max(3000, until - Date.now()));
+    if (next()) hedge(); else end(ok, null);
+  });
   callGeminiRaw = async function (text, retries = 3, quiet = false, deep = false) {
     if (provider !== 'gemini') return call0(text, retries, quiet, deep); if (!apiKey) throw new Error('請先在上方框框中輸入或貼上 Gemini API Key！');
-    const R = role; role = 'make'; const L = ROLE[R], say = (a, b) => { if (!quiet && typeof showLoadingIfOpen === 'function') showLoadingIfOpen(a, b); }; let last = '', limited = false, daily = false;
-    for (let round = 0; round < 3; round++) {
-      for (const m of L) {
-        const c = coolOf(m); if (c) { limited = true; if (c[1]) daily = true; continue; }
-        for (let i = 0; i < 2; i++) {
-          const res = await ask(m, text, lite(m) ? 'low' : 'medium');
-          if (res.ok) { if (!res.text) { last = 'AI 沒有回傳內容（可能被安全過濾擋下），請換個主題或教材再試。'; break; } workingModel = m; if (R === 'make') used = m; return res.text; }
-          last = res.msg; const d = (res.why || '') + res.msg;
-          if (/API_KEY_INVALID|API key not valid/i.test(d) || res.status === 401) throw new Error('API Key 無效：請重新複製完整的 Gemini Key（AIza 開頭）。');
-          if (res.status === 403) throw new Error('這把 API Key 沒有權限（可能被停用、限制了網域，或專案未開通）。原始訊息：' + res.msg);
-          if (res.status === 0) throw new Error(res.msg);
-          if (res.status === 400 && /thinking/i.test(d) && !noThink.has(m)) { noThink.add(m); i--; continue; }
-          if (res.status === 429) { limited = true; const day = /per ?day/i.test(d) || /limit: 0\b/.test(d); if (day) { daily = true; cool(m, toReset(), 1); } else { const s = /retryDelay\W+(\d+)/.exec(d); cool(m, Math.min(70, (s ? +s[1] : 30) + 2) * 1000); } break; }
-          if (res.status === 404) { cool(m, 3 * 864e5); break; }
-          if (res.status >= 500 && i === 0) { say('伺服器忙碌中...', '等一下自動再試'); await new Promise(r => setTimeout(r, 2500)); continue; }
-          if (res.status >= 500 || res.status === 408) cool(m, 60000); break;
-        }
+    const R = role, level = lv; role = 'make'; lv = 'medium'; const L = ROLE[R], st = { last: '', id: ++nid }, until = Date.now() + LIMIT[R], nap = s => new Promise(r => setTimeout(r, s * 1000));
+    try {
+      for (let round = 0; round < 3; round++) {
+        const t = await race(L, text, R, level, until, st); if (t) return t; if (st.slow) break;
+        // 塞車：等 6 秒再全部試一次就好；一分鐘內用太多次：等到可以用；今天的次數都用完就不等
+        const C = L.map(coolOf).filter(Boolean); if (st.busy) { if (st.force) break; st.force = true; note(st.id, ['AI 現在很忙，等一下自動再試']); await nap(6); continue; }
+        const w = C.filter(c => !c[1] && c[0] < until - 8000).map(c => c[0] - Date.now()); if (!w.length) break; const s = Math.max(2, Math.ceil(Math.min(...w) / 1000) + 1); note(st.id, [`用得太快了，${s} 秒後自動再試`]); await nap(s);
       }
-      // 只是一分鐘內用太多次：等一下就好；今天的次數都用完就不等
-      const w = L.map(coolOf).filter(c => c && !c[1] && c[0] - Date.now() < 75000).map(c => c[0] - Date.now()); if (!w.length || round === 2 || round === 1 && retries < 2) break;
-      const s = Math.max(2, Math.ceil(Math.min(...w) / 1000) + 1); say('AI 額度暫時用完，等一下自動再試', `等待 ${s} 秒`); if (!quiet) window.__nlNote = '　額度暫時用完，等一下自動再試'; await new Promise(r => setTimeout(r, s * 1000)); window.__nlNote = '';
-    }
-    if (limited) throw new Error(`Gemini 的免費額度用完了（${daily && !L.some(m => { const c = coolOf(m); return c && !c[1]; }) ? '今天的次數到上限，台灣時間每天下午三、四點會重新計算' : '短時間內用太多次，等一兩分鐘再試'}）。\n\n急著用的話，可以先玩「內建題目」，或到題庫中心「貼上題目」，都不用 AI。`);
-    throw new Error('所有模型都連線失敗。最後的錯誤訊息：' + last);
+    } finally { note(st.id); }
+    const tip = '\n\n急著用的話，可以先玩「內建題目」，或到題庫中心「貼上題目」，都不用 AI。';
+    if (st.busy) throw new Error('Gemini 現在太多人用，暫時沒有回應（不是您的額度用完）。過幾分鐘再試一次就好。' + tip);
+    if (st.limited) throw new Error(`Gemini 的免費額度用完了（${st.daily && !L.some(m => { const c = coolOf(m); return c && c[1] !== 1; }) ? '今天的次數到上限，台灣時間每天下午三、四點會重新計算' : '短時間內用太多次，等一兩分鐘再試'}）。` + tip);
+    throw new Error('所有模型都連線失敗。最後的錯誤訊息：' + st.last);
   };
+  if (typeof showLoading === 'function') { const f = showLoading; showLoading = (a, b) => { const n = window.__nlNote || ''; f(a, n && String(b).includes(n) ? b : b + n); }; }
   // ---------- 出過的知識點：每份教材各記一本，換題庫也留著 ----------
   const HK = 'nl_hist_v1', labOf = s => s.name || s.topic || '';
   const histOf = s => (RD(HK, {})[labOf(s)] || { L: [] }).L;
@@ -4127,8 +6613,8 @@ window.SLOTMAX = 4; window.SLOTUNIT = "\u4f4d\u52c7\u8005";
 ${plan(tier, n)}
 
 【讓題目新鮮】
-- 每題考不同的知識點；同一個名詞最多當一次正確答案。題目的開頭和問法要有變化，「下列何者正確」這類問法整批最多 1 題。
-- 先想「學生最容易想錯的地方」，把它做成錯誤選項。三個錯誤選項都要像真的會有人選，長度和正確選項差不多，不能一看就知道是錯的。
+- 這一批裡，每題考不同的知識點；同一個名詞最多當一次正確答案。題目的開頭和問法要有變化，「下列何者正確」這類問法整批最多 1 題。
+- 先想「學生最容易想錯的地方」，把它做成錯誤選項。三個錯誤選項都要像真的會有人選，長度和正確選項差不多，不能一看就知道是錯的。整批題目裡，正確選項是四個裡面最長的，不要超過四分之一。
 - 題目不可以直接把答案講出來，也不可以從選項的長短、用字猜到答案。
 
 【考思考，不考死背】
@@ -4144,7 +6630,7 @@ ${plan(tier, n)}
 - 計算題自己先驗算一次，確定答案在選項裡。
 - explanation 用一句話說出「為什麼」，讓答錯的學生看得懂。
 - 每題加一個 "point" 欄位，用 15 字以內寫這題考的知識點。`;
-    const avoid = av.length ? `\n\n【以下知識點已經考過】請考別的知識點，或從完全不同的角度問，不可以換句話說再考一次：\n${av.join('、')}` : '';
+    const avoid = av.length ? `\n\n【以下知識點已經考過】這份題庫是複習用的，所以 ${n} 題裡大約 ${Math.round(n / 3)} 題，請從下面挑這個單元最重要的概念再考一次，但題型、情境、問法和正確選項的寫法都要換新，讓只背過答案的學生也得重新想；其他題目考還沒考過的知識點。不可以只是換句話說：\n${av.join('、')}` : '';
     if (src.type === 'pdf') return extend === 9 ? `以下是課本某個單元的內文。請先整理出這個單元的主題和重要概念（不用輸出），再依照這些主題，為${who}出 ${n} 道四選一的「課外延伸」選擇題。\n\n【課本單元內文（只用來確定主題範圍）】\n${src.text}${rule}${avoid}\n\n${JSON_FORMAT}` : `你是很會出題的國小老師，出的題目讓學生覺得有趣、需要動腦。請根據以下教材內文，為${who}出 ${n} 道四選一選擇題。\n\n【教材內文】\n${src.text}${focus(src)}${rule}${avoid}\n\n${JSON_FORMAT}`;
     return `你是很會出題的國小老師，出的題目讓學生覺得有趣、需要動腦。請針對主題「${src.topic}」，為${who}設計 ${n} 道四選一單選題。${rule}${avoid}\n\n${JSON_FORMAT}`;
   };
@@ -4160,7 +6646,7 @@ ${plan(tier, n)}
 - ok：true 代表事實正確、只有一個正確答案、沒有爭議；只要有任何疑慮（事實可能錯誤、兩個以上選項都說得通、題意不清、數字或單位有誤、超出${G}年級程度、用字太難）就填 false
 - rote：true 代表這題只能靠「背課本的特定細節」才答得出來（課文或實驗裡的數字、年份、名稱），用學過的概念和題目給的資訊想不出來；能用道理推出來的，填 false
 - think：1 代表看過就會、不用想；2 代表要理解後想一步；3 代表要讀資料或經過兩步推理
-- fix：只有在題目或選項有錯字、簡體字、標點錯誤、語句不通順時才給，格式 {"q":"修正後的題目","options":["…","…","…","…"]}，選項順序和意思都不能改；沒有問題就不要給
+- fix：只有在題目或選項有錯字、簡體字、標點錯誤、語句不通順時才給，格式 {"q":"修正後的題目","options":["…","…","…","…"]}，選項順序和意思都不能改；你選的 best 如果明顯比其他三個選項長（一看長短就猜得到），也要給 fix，把它改短成和其他選項差不多；沒有問題就不要給
 - 年級程度參考：${GRADE_GUIDE[grade]}
 
 題目：
@@ -4180,10 +6666,19 @@ ${JSON.stringify(list)}
     });
     return { kept, removed: questions.length - kept.length };
   };
+  // ---------- 程式把關：看長短就能猜到答案、選項重複、答案寫在題目裡的，都不要 ----------
+  const nz = x => String(x || '').replace(/[\s，。、；：？！「」『』（）()."'．·…-]/g, '').toLowerCase();
+  const flaw = q => {
+    const o = (q.options || []).map(nz), a = o[q.answer] || '', d = o.filter((_, i) => i !== q.answer), m = Math.max(...d.map(x => x.length)), s = nz(q.q);
+    if (o.length !== 4 || o.some(x => !x) && !q.options.every(x => String(x).trim()) || new Set(q.options.map(x => String(x).replace(/\s/g, ''))).size < 4) return 'same';
+    if (q.options.some(x => /以上(皆|都|全)|(皆|都)(是|非|對|錯)$|以上選項/.test(String(x)))) return 'all';
+    if (a.length >= 4 && !/\d/.test(a) && s.includes(a) && !d.some(x => x.length > 1 && s.includes(x))) return 'told';
+    return a.length - m >= 4 && a.length >= m * 1.4 || a.length - m >= 9 ? 'long' : '';
+  };
   makeTier = async function (src, tier, n, report, quiet) {
-    role = 'make'; const got = NLB.dedupe(normalizeQuestions(parseJsonLoose(await callGeminiRaw(buildTierPrompt(src, tier, n), 3, quiet))), typeof bankAll !== 'undefined' ? bankAll : null), raw = got.filter(q => !again(src, q));
+    role = 'make'; lv = tier === 1 ? 'low' : 'medium'; const got = NLB.dedupe(normalizeQuestions(parseJsonLoose(await callGeminiRaw(buildTierPrompt(src, tier, n), 3, quiet))), typeof bankAll !== 'undefined' ? bankAll : null), raw = got.filter(q => !again(src, q) && !/same|all|told/.test(flaw(q)));
     if (!raw.length) return { qs: [], removed: 0, checked: true }; previousQs.push(...raw.map(q => q.q)); remember(src, raw); report(tier, '審題中');
-    try { const { kept, removed } = await verifyQuestions(raw, quiet, tier); return { qs: kept, removed, checked: true }; } catch (e) { console.warn('審題失敗，保留原題', e); return { qs: raw, removed: 0, checked: false }; }
+    try { const { kept, removed } = await verifyQuestions(raw, quiet, tier), fair = kept.filter(q => !flaw(q)), qs = fair.length >= Math.min(5, kept.length) ? fair : kept; return { qs, removed: removed + kept.length - qs.length, checked: true }; } catch (e) { console.warn('審題失敗，保留原題', e); return { qs: raw, removed: 0, checked: false }; }
   };
   // ---------- 背景補題 ----------
   const demoNow = () => typeof isDemoBank !== 'undefined' && isDemoBank, unT = t => (bank[t] || []).filter(q => !NLB.seen(q)).length;
@@ -4199,11 +6694,11 @@ ${JSON.stringify(list)}
     } finally { busy = false; tell(); }
   };
   const tell = () => { try { if (typeof NLX !== 'undefined') NLX.render(); } catch (e) { } };
-  window.NLAI = { get busy() { return busy; }, used: () => NAME[used] || used, lite: () => lite(used), ROLE, coolOf, histOf, plan };
+  window.NLAI = { flaw, get busy() { return busy; }, used: () => NAME[used] || used, lite: () => lite(used), ROLE, coolOf, histOf, plan };
   // 需要思考的題目多給一點時間
   if (typeof timeFor === 'function') timeFor = v => QUESTION_TIME + (v === 3 ? 10 : v === 2 ? 5 : 0);
   // ---------- 畫面：用哪個模型出的、全部換新題、進來就補 ----------
-  const line = () => provider === 'gemini' && used ? `出題：${NAME[used] || used}${lite(used) ? '（今天較聰明的模型免費次數用完了，下午三、四點後會重算）' : ''}` : '';
+  const line = () => provider === 'gemini' && used ? `出題：${NAME[used] || used}${lite(used) ? '（3.6 Flash 正在忙或免費次數用完，先用備用模型）' : ''}` : '';
   if (typeof showReady === 'function') { const f = showReady; showReady = (a, b) => f(a, b + (line() ? `<br>${line()}` : '')); }
   if (typeof showSuccessPrompt === 'function') { const f = showSuccessPrompt; showSuccessPrompt = (a, b) => f(a, b + (line() ? `\n${line()}` : '')); }
   const hook = () => {
