@@ -128,7 +128,7 @@
     </style>
 <style>
 /* ===== 課堂遊戲像素介面（和鍵盤勇者同一套） ===== */
-:root{--ink:#2b1d14;--paper:#f4e4c1;--paper2:#dcc193;--hi:#fff8e6;--card:#f4e4c1;--line:#cbb48e;--yel:#e8b04a;--grn:#7cc456;--blu:#5aa7e0;--pink:#e0675a;--mut:#6b5237;--night:#1a1220}
+:root{--ink:#2b1d14;--paper:#f4e4c1;--paper2:#dcc193;--hi:#fff8e6;--card:#f4e4c1;--line:#cbb48e;--yel:#e8b04a;--grn:#7cc456;--blu:#5aa7e0;--pink:#c9412f;--mut:#574030;--night:#1a1220}
 html{background:#1a1220}
 body,button,input,select,textarea{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Heiti TC",sans-serif!important}
 .spr{image-rendering:pixelated;display:inline-block;width:auto;flex:none}
@@ -137,7 +137,7 @@ body,button,input,select,textarea{font-family:"Microsoft JhengHei","PingFang TC"
 .kbtn{font-weight:900;color:var(--ink);background:#e8b04a;border:4px solid var(--ink);box-shadow:inset -4px -4px 0 #b47d26,inset 4px 4px 0 #ffe3a3;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:0;padding:0 16px;white-space:nowrap;user-select:none}
 .kbtn:hover:not(:disabled){filter:brightness(1.07)}.kbtn:active:not(:disabled){transform:translateY(2px)}
 .kbtn.g{background:#7cc456;box-shadow:inset -4px -4px 0 #4e8a31,inset 4px 4px 0 #b8ef90}
-.kbtn.r{background:#e0675a;box-shadow:inset -4px -4px 0 #a8433a,inset 4px 4px 0 #ffa79c;color:#fff}
+.kbtn.r{background:#c9412f;box-shadow:inset -4px -4px 0 #872618,inset 4px 4px 0 #ff9483;color:#fff}
 .kbtn.b{background:#5aa7e0;box-shadow:inset -4px -4px 0 #3a77a8,inset 4px 4px 0 #a9d8ff}
 .kbtn.p{background:#b48ae8;box-shadow:inset -4px -4px 0 #7a55b0,inset 4px 4px 0 #dcc4ff}
 .kbtn.w{background:#fff8e6;box-shadow:inset -4px -4px 0 #dcc193,inset 4px 4px 0 #fff}
@@ -151,10 +151,11 @@ body,button,input,select,textarea{font-family:"Microsoft JhengHei","PingFang TC"
 .kbar small{font-size:12px;color:#a8947a;font-weight:800;white-space:nowrap}
 .kbar .sp{flex:1}
 .kbar button,.kbar a{height:40px;min-width:44px;font-size:15px;font-weight:900;padding:0 10px;color:var(--ink)!important;background:#f4e4c1;border:3px solid #0d0912;box-shadow:inset -3px -3px 0 #dcc193,inset 3px 3px 0 #fff8e6;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;white-space:nowrap;border-radius:0;cursor:pointer}
-.kbar button:active,.kbar a:active{transform:translateY(2px)}.kbar .end{background:#e0675a;box-shadow:inset -3px -3px 0 #a8433a,inset 3px 3px 0 #ffa79c;color:#fff!important}
+.kbar button:active,.kbar a:active{transform:translateY(2px)}.kbar .end{background:#c9412f;box-shadow:inset -3px -3px 0 #872618,inset 3px 3px 0 #ff9483;color:#fff!important}
 .kbar .hidden{display:none!important}.kbar .zl{width:52px;text-align:center;font-size:14px;color:#f4e4c1}
 /* 特效層 */
 .kfx{position:fixed;inset:0;width:100vw;height:100vh;z-index:9000;pointer-events:none;image-rendering:pixelated}
+.kedge{position:fixed;inset:0;z-index:8985;pointer-events:none;box-shadow:inset 0 0 0 10px var(--c),inset 0 0 0 22px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 90px 20px color-mix(in srgb,var(--c) 55%,transparent)}
 .kflash{position:fixed;inset:0;z-index:8990;pointer-events:none}
 .kftxt{position:fixed;z-index:9010;pointer-events:none;font-weight:900;white-space:nowrap;text-shadow:3px 3px 0 #1a1020,-3px 3px 0 #1a1020,3px -3px 0 #1a1020,-3px -3px 0 #1a1020,0 5px 0 #1a1020;transform:translate(-50%,-50%);line-height:1.15;text-align:center}
 .kcut{position:fixed;inset:0;z-index:8995;pointer-events:none;display:flex;align-items:center;overflow:hidden;animation:kcF .12s}
@@ -219,10 +220,60 @@ body,button,input,select,textarea{font-family:"Microsoft JhengHei","PingFang TC"
 
 /* 提示框只釘在上面，高度跟著文字 */
 #toast{bottom:auto!important;height:auto!important}
+
+/* ===== 版面固定：展開、換人數、公布答案都不會推動別的東西 ===== */
+/* 金鑰、答題時間：浮在上面的小視窗，不撐開紙板 */
+.nlx .nlxkey{position:relative}.nlx .nlxkey[open]>div{position:absolute;left:-6px;right:-6px;bottom:100%;margin:0 0 8px!important;z-index:40;background:#fff8e6;border:4px solid var(--ink);box-shadow:0 0 0 4px #e8b04a,0 10px 0 4px #0005;padding:14px 16px}
+div:has(>#timePanel){position:relative}#timePanel:not(.hidden){position:absolute;left:0;right:0;bottom:100%;margin:0 0 8px!important;z-index:40;background:#fff8e6;border:4px solid var(--ink);box-shadow:0 0 0 4px #e8b04a,0 10px 0 4px #0005;padding:12px 14px}
+.nlx .nlxcard{position:relative}.nlx .nlxcard:has(.nlxkey[open]),.nlx .nlxcard:has(#timePanel:not(.hidden)){z-index:30}
+.nlx .nlxbank #nlxBank{height:104px;min-height:0!important;overflow:hidden}#keyLabel{display:block;min-height:20px}
+/* 還沒加入的組：留一個虛線空位，點一下就加到這一組 */
+.nlx #groupNames .slot{width:100%;border:3px dashed var(--line)!important;background:none!important;box-shadow:none!important;color:var(--mut)!important;font-weight:900;font-size:14px;display:flex!important;align-items:center;justify-content:center;cursor:pointer;padding:0!important;min-height:0}
+.nlx #groupNames .slot:hover{background:#fff8e6!important}.nlx #timeEstimate{min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbar #roundInfo{min-width:104px;text-align:center}#projLabel{flex:none}
+#openBtn.hidden,#nextBtn.hidden{display:inline-flex!important;visibility:hidden}
+
+/* ===== 清晰度：每一塊字和底色至少 4.5 倍對比，最小的字也放大 ===== */
+.nlx [class*="text-emerald-"]:not(button),.nlx [class*="text-green-"]:not(button){color:#17602e!important}
+.nlx [class*="text-amber-"]:not(button),.nlx [class*="text-yellow-"]:not(button),.nlx [class*="text-orange-"]:not(button){color:#7d4700!important}
+.nlx [class*="text-red-"]:not(button),.nlx [class*="text-rose-"]:not(button){color:#a01f29!important}
+.nlx [class*="text-sky-"]:not(button),.nlx [class*="text-indigo-"]:not(button),.nlx [class*="text-blue-"]:not(button){color:#1b519f!important}
+.nlx [class*="text-fuchsia-"]:not(button),.nlx [class*="text-purple-"]:not(button){color:#67309a!important}
+.nlx [class*="text-slate-6"]{color:var(--mut)!important}
+.nlx #nlxKeySt.no2{color:#a01f29!important}.nlx #nlxKeySt{font-size:15px}.nlx #nlxBank .d,.nlx #nlxBank p,.nlx #nlxBank small{color:#46536b}
+.nlx .nlxcard .text-xs{font-size:16px!important;line-height:1.35}.nlx .nlxcard .text-\[11px\],.nlx .nlxcard .text-\[10px\]{font-size:15px!important;line-height:1.35}.nlx .nlxcard .text-sm{font-size:17px!important}.nlx .nlxcard .opacity-70,.nlx .nlxcard .opacity-80{opacity:1!important}
+.nlx .nlxcard p,.nlx .nlxcard label{opacity:1!important}.nlx .nlxcard button.text-xs{font-size:17px!important}
+.nlx .nlcredit,.nlx .kfoot,.nlx .nlcredit *{font-size:15px!important;color:#e2cfa8!important}.kbar small{color:#d3bf9a;font-size:13px}
+.nlx #rankList .text-xs{font-size:15px!important}.nlx #rankList .text-sm{font-size:16px!important}.nlx #reviewList .text-\[10px\],.nlx #reviewList .text-\[11px\],.nlx #reviewList .text-xs{font-size:15px!important}
+.nlx #resultExtra .text-sm{font-size:17px!important}.nlx input::placeholder{color:#6f6553!important;opacity:1}
+#reviewList>.text-center,#reviewList>p{background:var(--paper);border:4px solid var(--ink);padding:36px 20px!important;color:var(--ink)!important}
+/* 不能按、已經排除的選項：改用淡底深字，不再整塊變透明 */
+.kbtn:disabled{filter:none;opacity:1;background:#c4b8a4;color:#4b3e30;box-shadow:inset -4px -4px 0 #a3967f,inset 4px 4px 0 #ddd3c2}
+.opt-out:not(.opt-reveal),.opt-dim:not(.opt-reveal):not(.opt-wrong),.qops .gone:not(.opt-reveal),#qOpts .opacity-40,.ro.dim{opacity:1!important;filter:none!important;background:#cbbfa8!important;color:#4b3e30!important;box-shadow:none!important}
+.opt-out:not(.opt-reveal) .no,.opt-dim:not(.opt-reveal):not(.opt-wrong) .no,.qops .gone:not(.opt-reveal) .no{background:#6b5d4a!important;color:#fff1d6!important}
+.nlx .nlxcols{align-items:stretch}
+/* 寬螢幕：設定分成三欄，字才能放大 */
+.kwide .nlxcols{grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important}
+.kwide #nlxGame{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 26px;align-items:start}.kwide #nlxGame>*{margin:0!important}
+.kwide #nlxGame>*+*{border-left:3px dashed var(--line);padding-left:26px;align-self:stretch;align-content:start;gap:16px}
+.nlx .nlx-h [class*="text-"],.nlx #overlayDesc[class*="text-"]{color:#ffe3a3!important}
+.nlx #reviewList .text-white,.nlx #rankList .text-white{color:#fff!important}.nlx #reviewList .mx-2{color:var(--mut)!important}
+.nlx #nlxBank div[style*="5f6b84"]{color:#46536b!important;font-size:16.5px!important}
+.nlx .nlxbank .nlxrow{height:104px;overflow:hidden}.nlx .nlxbank .nlxrow>*{height:48px!important;min-height:0!important;display:flex!important;align-items:center;justify-content:center;font-size:16px!important}.nlx .nlxbank .nlxrow>#nlxSwap{display:none!important}
+.kwide{padding-top:6px!important;padding-bottom:4px!important}.kwide .nlcredit{margin-top:4px!important}
+.kwide #nlxGame>*+* label,.kwide #nlxGame>*+* .text-xs,.kwide #nlxGame>*+* select{font-size:18px!important}.kwide #nlxGame>*+* .text-\[11px\]{font-size:17px!important;line-height:1.5!important}
+.nlx .nlxcard .text-xs.font-bold.text-indigo-200,.nlx .nlxdr .font-bold[class*="text-indigo"]{font-size:17px!important}
+.nlx #rankList .text-xs,.nlx #rankList .text-\[11px\]{font-size:16px!important}.nlx #resultPanel .text-sm,.nlx #resultArea .text-xs,.nlx #resultArea .text-sm{font-size:16px!important}
+#stealBtns .spin-chip.opacity-40{opacity:.8!important}#stealBtns .spin-chip{transition:none}
+.nlx .nlx-h h2,.nlx .nlx-h p,.nlx .nlx-h div{color:#ffe3a3!important}.nlx #overlayDesc,.nlx #menuDesc,.nlx .winner-line{color:#ffe3a3!important;font-size:19px!important}
+.nlx button:has(#timeSummary) span:not(#timeSummary),.nlx [style*="1c7a3a"]{color:#17602e!important}
+.nlx #nlxBank .nm{-webkit-line-clamp:1!important;display:block!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kwide .nlxcols{grid-template-columns:minmax(0,1.16fr) minmax(0,2fr)!important}.kwide .nlxbank{grid-template-columns:minmax(0,1fr) 190px!important}.kwide #nlxGame{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important}
+.kwide .nlxbank .tiers>span{padding:2px 5px!important;font-size:13.5px!important}.kwide .nlxbank .tiers{gap:4px!important}.kwide .nlxbank .nlxrow>*{font-size:15px!important;padding:0 2px!important}
 #roundInfo{background:#0d0912;color:#ffe3a3;padding:4px 14px;font-size:15px;font-weight:900;margin-left:6px}
 #groupNames .grid{grid-template-columns:repeat(7,1fr)!important}#groupNames .grid button{padding:2px 0!important;font-size:13px!important}#groupNames img{height:38px!important;width:auto!important}
 #orderBar{flex:none;height:54px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#1a1220}
-.oc{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 9px;border:3px solid #0d0912;font-size:15px;font-weight:900;color:#fff;white-space:nowrap;opacity:.8}.oc.now{outline:3px solid #ffe14a;opacity:1}.oc.dn{filter:grayscale(1)}
+.oc{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 9px;border:3px solid #0d0912;font-size:15px;font-weight:900;color:#fff;white-space:nowrap}.oc.now{outline:3px solid #ffe14a}.oc.dn{filter:grayscale(1)}
 .chain{display:flex;align-items:center;gap:5px;border:3px solid #e8b04a;background:#0d0912;padding:3px 10px;font-size:14px;font-weight:900;color:#ffe3a3;white-space:nowrap}.chain i{width:16px;height:16px;border:3px solid #ffe14a}.chain i.on{background:#ffe14a}
 .bag{display:flex;gap:5px;align-items:center}.bag button,.bag div{width:46px;height:44px;padding:0!important}.bag div{border:3px dashed #ffffff33}.bag button .spr{height:30px}
 #scene{flex:none;position:relative;overflow:hidden;border-top:4px solid #0d0912;border-bottom:4px solid #0d0912;background-size:cover;background-position:50% 100%;image-rendering:pixelated}#scene{transition:none!important}#scene.low #bossWrap{right:450px}
@@ -245,12 +296,19 @@ body,button,input,select,textarea{font-family:"Microsoft JhengHei","PingFang TC"
 #qtb{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 20px;overflow:hidden}#qtt{font-weight:900;line-height:1.32;text-align:center}
 .qops{flex:none;height:148px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:8px}.qops button{display:flex;align-items:center;gap:12px;padding:2px 12px;text-align:left;font-weight:900;color:var(--ink);background:#f4e4c1;border:4px solid var(--tc);box-shadow:inset -4px -4px 0 #dcc193,inset 4px 4px 0 #fff8e6;cursor:pointer;min-width:0;overflow:hidden}.qops .no{flex:none;width:44px;height:44px;background:var(--tc);border:3px solid #0d0912;color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center}.qops .tx{flex:1;min-width:0;line-height:1.2;overflow-wrap:anywhere}
 .qops .opt-correct,.qops .opt-reveal{background:#8ae05a!important;box-shadow:inset -4px -4px 0 #4e8a31,inset 4px 4px 0 #d0ffb0!important}.qops .opt-wrong{background:#ff8a7a!important;box-shadow:inset -4px -4px 0 #a8433a,inset 4px 4px 0 #ffc4ba!important}.qops .gone{opacity:.25}.qops .fog-opt{filter:blur(9px)}
-.rsb{flex:none;height:84px;display:flex;gap:10px;align-items:stretch}.rsb .t{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;border:4px solid #6abe30;background:#dff0c4;color:#1f4a1a;padding:2px 14px;font-weight:800;overflow:hidden;line-height:1.35}.rsb .t.ng{border-color:#e0675a;background:#ffe2dc;color:#6a1f16}.rsb .kbtn{font-size:26px;padding:0 28px}
+.rsb{flex:none;height:84px;display:flex;gap:10px;align-items:stretch}.rsb .t{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;border:4px solid #6abe30;background:#dff0c4;color:#1f4a1a;padding:2px 14px;font-weight:800;overflow:hidden;line-height:1.35}.rsb .t.ng{border-color:#c9412f;background:#ffe2dc;color:#6a1f16}.rsb .kbtn{font-size:26px;padding:0 28px}
 #groupNames>div{display:grid!important;grid-template-columns:150px minmax(0,1fr);gap:4px 10px;align-items:center;padding:5px 8px!important}#groupNames>div>div:last-child{grid-column:1/-1;margin:0!important}#groupNames:has(>div:nth-child(3))>div>div:last-child{display:none}#groupNames input{margin:0!important}
 .nlx #groupNames .grid{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px!important}.nlx #groupNames .grid button{font-size:13px!important;white-space:nowrap;border-width:3px!important;min-width:0;height:64px}
 
 .nlx #groupNames .grid button.border-white{background:#e8b04a!important;box-shadow:inset -3px -3px 0 #b47d26,inset 3px 3px 0 #ffe3a3!important;border-color:var(--ink)!important;color:var(--ink)!important}
 .nlx #groupNames .grid button:not(.border-white){border-color:var(--line)!important}
+
+#groupNames>div:not(.slot)>div:last-child:not(.grid){display:none!important}
+.boxes.qq{height:78px}.rsb{height:78px}.qops{height:140px}#qTimer{flex:none}.qh .w{max-width:46%;overflow:hidden;text-overflow:ellipsis}
+
+#qTimer{height:44px;line-height:44px}
+.sk.fresh{position:relative}.sk.fresh::after{content:"新招";position:absolute;right:0;top:0;background:#c9412f;color:#fff;font-size:13px;font-weight:900;padding:0 6px;line-height:20px}.sk .i span{font-size:14px;line-height:1.2}
+#groupNames button .spr+*,#groupNames button{letter-spacing:-.8px}.nlx #groupNames button[class*="text-xs"],.nlx #groupNames button{font-size:15px!important}
 </style>
 </head>
 <body class="text-white">
@@ -268,7 +326,7 @@ body,button,input,select,textarea{font-family:"Microsoft JhengHei","PingFang TC"
     <div id="rulesModal" class="hidden fixed inset-0 z-[70] bg-slate-950/90 backdrop-blur flex items-center justify-center p-4" onclick="closeRules()">
         <div class="max-w-2xl w-full bg-slate-800 border border-slate-600 rounded-2xl p-6 text-left space-y-3 text-base md:text-lg max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
             <h3 class="text-2xl font-black text-amber-300">📖 遊戲規則</h3>
-            <div class="krules"><p><b>1.</b> 1～4 位勇者組隊打魔王，照上面的順序<b>輪流作答</b>，每個人答自己的題目。</p><p><b>2.</b> 輪到你先選招式，再答題。<b>★ 越多招式越強、題目越難</b>。答對招式才會成功，答得快還會 +1。</p><p><b>3.</b> <b>站位</b>：越靠近魔王是第 1 排。有些招式要站前排或後排才能用，每次輪到可以免費移動一排。</p><p><b>4.</b> <b>恐懼值</b>滿 100 時，可能勇氣覺醒（攻擊 +2），也可能嚇壞（只剩 2 個選項，但效果減半）。</p><p><b>5.</b> 沒輪到的人可以按<b>打氣</b>：恐懼 −15，答題時按還能讓傷害 +1。</p><p><b>6.</b> 能量滿 100 就能放<b>大招</b>，不用答題。全隊連續答對 4 題會發動<b>合體技</b>。</p><p><b>7.</b> 魔王每 4 次行動會蓄力攻擊全隊，記得補血、開護盾，或用冰封打斷。</p><p><b>8.</b> 倒地的人答對一題就能站起來。全隊都倒下就輸了。</p><p><b>9.</b> <b>道具</b>放在右上角背包，大家共用，輪到勇者行動時點一下就能用。</p><p><b>10.</b> 答錯的題目過幾題會回來，答對傷害 +3。每隻魔王都有自己的特性。</p><div class="kii" id="ruleItems"></div></div>
+            <div class="krules"><p><b>1.</b> 1～4 位勇者組隊打魔王，照上面的順序<b>輪流作答</b>，每個人答自己的題目。</p><p><b>2.</b> 輪到你先選招式，再答題。<b>★ 越多招式越強、題目越難</b>。答對招式才會成功，答得快還會 +1。</p><p><b>3.</b> 每個職業有 <b>8 招</b>，手上會有 5 招。<b>用過的招式會換成一招新的</b>，每次輪到都有不同選擇。</p><p><b>4.</b> <b>站位</b>：越靠近魔王是第 1 排。有些招式要站前排或後排才能用，每次輪到可以免費移動一排。</p><p><b>5.</b> <b>恐懼值</b>滿 100 時，可能勇氣覺醒（攻擊 +2），也可能嚇壞（只剩 2 個選項，但效果減半）。</p><p><b>6.</b> 沒輪到的人可以按<b>打氣</b>：恐懼 −15，答題時按還能讓傷害 +1。</p><p><b>7.</b> 能量滿 100 就能放<b>大招</b>，不用答題，兩種大招輪流出現。全隊連續答對 4 題會發動<b>合體技</b>。</p><p><b>8.</b> 魔王每 4 次行動會蓄力攻擊全隊，記得補血、開護盾，或用冰封打斷。</p><p><b>9.</b> 倒地的人答對一題就能站起來。全隊都倒下就輸了。</p><p><b>10.</b> <b>道具</b>放在右上角背包，大家共用，輪到勇者行動時點一下就能用。</p><p><b>11.</b> 答錯的題目過幾題會回來，答對傷害 +3。每隻魔王都有自己的特性。</p><div class="kii" id="ruleItems"></div></div>
             <div class="text-right"><button onclick="closeRules()" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-slate-900 font-black">知道了</button></div>
         </div>
     </div>
@@ -1082,6 +1140,12 @@ const kWait = ms => new Promise(r => setTimeout(r, window.__fast ? Math.min(ms, 
 const kRnd = a => a[Math.floor(Math.random() * a.length)];
 
 // ---------- 自動縮放：任何視窗大小都看得到完整畫面 ----------
+// ---------- 顏色 ----------
+// lite：放在深底上的字（混白到夠亮）；deep：當底色、上面放白字（混黑到夠深）
+const kLum = c => { const n = parseInt(c.slice(1), 16), f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(n >> 16) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255); };
+const kMix = (c, t, k) => { const n = parseInt(c.slice(1), 16); return '#' + [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(v + (t - v) * k).toString(16).padStart(2, '0')).join(''); };
+const kLite = c => { if (!/^#[0-9a-f]{6}$/i.test(c)) return c; let k = 0, o = c; while (kLum(o) < .36 && k < .9) o = kMix(c, 255, k += .08); return o; };
+const kDeep = c => { if (!/^#[0-9a-f]{6}$/i.test(c)) return c; let k = 0, o = c; while (kLum(o) > .165 && k < .9) o = kMix(c, 0, k += .06); return o; };
 const KFIT = (() => {
   const S = [], P = [], T = [];
   // 遊戲畫面：先照固定大小排版，再整個縮放到視窗大小
@@ -1094,7 +1158,7 @@ const KFIT = (() => {
   function run() {
     const W = innerWidth, H = innerHeight;
     S.forEach(o => { const z = Math.min(W / o.w, H / o.h); o.z = z; o.el.style.cssText += `;position:fixed;left:0;top:0;transform-origin:0 0;transform:scale(${z});width:${W / z}px;height:${H / z}px`; });
-    P.forEach(o => { if (!o.box.offsetParent && getComputedStyle(o.box).position !== 'fixed' || !o.box.clientHeight) return; const top = o.box.scrollTop; o.inner.style.zoom = 1; o.inner.style.width = o.w + 'px'; o.inner.style.maxWidth = 'none'; const cs = getComputedStyle(o.box), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), h = o.inner.offsetHeight; const z = Math.max(Math.min(o.min, (W - 16) / o.w), Math.min(o.max, (W - 24) / o.w, (H - pad - 4) / h)); o.inner.style.zoom = z; o.box.scrollTop = top; });
+    P.forEach(o => { if (!o.box.offsetParent && getComputedStyle(o.box).position !== 'fixed' || !o.box.clientHeight) return; const top = o.box.scrollTop, wide = !!o.inner.querySelector('#nlxCols') && W / H > 1.5, ow = wide ? 1500 : o.w; o.inner.classList.toggle('kwide', wide); o.inner.style.zoom = 1; o.inner.style.width = ow + 'px'; o.inner.style.maxWidth = 'none'; const cs = getComputedStyle(o.box), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), h = o.inner.offsetHeight; const z = Math.max(Math.min(o.min, (W - 16) / ow), Math.min(o.max, (W - 24) / ow, (H - pad - 4) / h)); o.inner.style.zoom = z; o.box.scrollTop = top; });
     T.filter(o => o.el.isConnected).forEach(fitText);
   }
   let q = 0; const later = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; run(); }); };
@@ -1126,11 +1190,26 @@ const KFX = (() => {
   function loop(now) { const dt = Math.min(.04, (now - last) / 1000); last = now; g.clearRect(0, 0, W, H); for (let i = 0; i < L.length; i++) { const o = L[i]; o.t += dt; if (o.t < 0) continue; if (o.t >= o.life) { L.splice(i--, 1); if (o.end) o.end(); continue; } g.globalAlpha = 1; try { o.draw(g, o.t, o.t / o.life, dt); } catch (e) { console.warn(e); L.splice(i--, 1); if (o.end) o.end(); } } g.globalAlpha = 1; if (L.length) requestAnimationFrame(loop); else { on = false; g.clearRect(0, 0, W, H); } }
   const at = el => { if (!el) return [innerWidth / 2, innerHeight / 2]; if (Array.isArray(el)) return el; const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   const FIRE = ['#fff3b0', '#ffd23f', '#f08a24', '#e04f3f', '#9c2a22'], ICE = ['#ffffff', '#a8e4ff', '#5aa7e0', '#2f5fa8'], STAR = ['#ffd23f', '#ff7aa8', '#5aa7e0', '#6abe30', '#ffffff'];
-  function burst(x, y, o = {}) { const { n = 30, cols = FIRE, spd = 260, grav = 400, life = .8, size = 3, up = 0, delay = 0 } = o; x /= Q; y /= Q; const A = [...Array(Math.round(calm() ? n / 3 : n))].map(() => { const a = Math.random() * 6.283, v = spd / Q * (.3 + Math.random() * .8); return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - up / Q, c: kRnd(cols), s: 1 + Math.random() * size | 0, l: life * (.5 + Math.random() * .5) }; }); add({ life, delay, draw(g, t, k, dt) { A.forEach(p => { if (t > p.l) return; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += grav / Q * dt; g.fillStyle = p.c; g.fillRect(p.x | 0, p.y | 0, p.s, p.s); }); } }); }
+  let live = 0; const CAP = 1500;
+  function burst(x, y, o = {}) {
+    const { n = 30, cols = FIRE, spd = 260, grav = 400, life = .8, size = 3, up = 0, delay = 0 } = o; x /= Q; y /= Q;
+    const N = calm() ? Math.round(n / 3) : Math.max(4, Math.min(Math.round(n * 1.8), CAP - live)); live += N;
+    const A = [...Array(N)].map((_, i) => { const a = Math.random() * 6.283, v = spd * 1.12 / Q * (.25 + Math.random() * .95), big = i % 7 === 0; return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - up / Q, c: kRnd(cols), s: (1 + Math.random() * size | 0) + (big ? 2 : 0), l: life * (.55 + Math.random() * .65), tr: i % 4 === 0 }; });
+    add({ life: life * 1.2, delay, end() { live -= N; }, draw(g, t, k, dt) { A.forEach(p => { if (t > p.l) return; const px = p.x, py = p.y; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += grav / Q * dt; p.vx *= 1 - .9 * dt; const q = 1 - t / p.l, s = q < .35 ? Math.max(1, p.s - 1) : p.s; if (p.tr) { g.globalAlpha = .45; g.fillStyle = p.c; g.fillRect(px - p.vx * dt * 2 | 0, py - p.vy * dt * 2 | 0, s, s); g.globalAlpha = 1; } g.fillStyle = q > .82 || (q < .4 && (t * 24 + p.x | 0) % 3 === 0) ? '#fff' : p.c; g.fillRect(p.x | 0, p.y | 0, s, s); }); } });
+  }
   function ring(x, y, col = '#fff', r = 160, life = .4, delay = 0) { x /= Q; y /= Q; r /= Q; add({ life, delay, draw(g, t, k) { const R = r * (1 - (1 - k) * (1 - k)), n = Math.max(20, R * 5 | 0); g.globalAlpha = 1 - k; g.fillStyle = col; const w = Math.max(1, 5 * (1 - k)); for (let i = 0; i < n; i++) { const a = i / n * 6.283; g.fillRect(x + Math.cos(a) * R | 0, y + Math.sin(a) * R | 0, w, w); } } }); }
-  function boom(x, y, s = 1, cols = FIRE) { KSFX.boom(); ring(x, y, cols[0], 200 * s); ring(x, y, cols[2] || cols[0], 130 * s, .5, .06); const B = [...Array(9)].map(() => ({ x: x / Q + (Math.random() - .5) * 60 * s, y: y / Q + (Math.random() - .5) * 46 * s, r: (8 + Math.random() * 14) * s, d: Math.random() * .16 })); add({ life: .6, draw(g, t) { B.forEach(b => { const k = (t - b.d) / .4; if (k < 0 || k > 1) return; const r = b.r * (k < .3 ? k / .3 : 1); cols.forEach((c, i) => { const q = r * (1 - i * .19) * (1 - k * .5); if (k * cols.length > cols.length - i) return; dot(g, b.x, b.y, q, cols[Math.min(cols.length - 1, cols.length - 1 - i)]); }); }); } }); burst(x, y, { n: 46 * s, cols, spd: 520 * s, life: 1 }); }
+  // 放射光芒：從中心射出去的長條
+  function rays(x, y, col = '#fff', r = 260, life = .42, n = 14) { if (calm()) return; x /= Q; y /= Q; r /= Q; const A = [...Array(n)].map((_, i) => [i / n * 6.283 + Math.random() * .3, .55 + Math.random() * .45, 1 + Math.random() * 3]); add({ life, draw(g, t, k) { g.fillStyle = col; A.forEach(([a, m, w]) => { const e = r * m * Math.min(1, k * 2.6), b = e * Math.max(0, k * 1.5 - .4), c = Math.cos(a), d = Math.sin(a); for (let i = b; i < e; i += 2) { const q = Math.max(1, w * (1 - i / e) * (1 - k) * 2 | 0); g.fillRect(x + c * i | 0, y + d * i | 0, q + 1, q + 1); } }); } }); }
+  // 往上冒的煙
+  function puff(x, y, s = 1, col = ['#6b5a6e', '#4a3d52', '#8a7a8c'], delay = .12) { if (calm()) return; const A = [...Array(8)].map(() => ({ x: x / Q + (Math.random() - .5) * 40 * s, y: y / Q + (Math.random() - .3) * 22 * s, v: 14 + Math.random() * 24, r: (4 + Math.random() * 7) * s, c: kRnd(col), d: Math.random() * .2 })); add({ life: 1.1, delay, draw(g, t) { A.forEach(p => { const k = (t - p.d) / .85; if (k < 0 || k > 1) return; g.globalAlpha = .55 * (1 - k); dot(g, p.x, p.y - p.v * k, p.r * (.6 + k * .7), p.c); }); g.globalAlpha = 1; } }); }
+  // 煙火：升空、炸開、再落下
+  function firework(x, y, cols = STAR, delay = 0) { const X = x / Q, Y = y / Q; add({ life: .5, delay, end() { KSFX.n(.35, .16, 2600, 0, 200); ring(x, y, '#fff', 150, .4); rays(x, y, cols[0], 210, .4, 12); burst(x, y, { cols, n: 60, spd: 420, grav: 210, life: 1.25, size: 3 }); }, draw(g, t, k) { const yy = H - (H - Y) * (1 - (1 - k) * (1 - k)); for (let i = 0; i < 6; i++) { g.fillStyle = i ? '#ffb347' : '#fff'; g.fillRect(X + Math.sin(k * 20 + i) | 0, yy + i * 4 | 0, 2, 3); } } }); }
+  function fireworks(n = 7) { const C = [STAR, FIRE, ICE, ['#dcc4ff', '#b48ae8', '#fff'], ['#d0ffb0', '#6abe30', '#fff']]; for (let i = 0; i < (calm() ? 1 : n); i++) firework(innerWidth * (.12 + Math.random() * .76), innerHeight * (.12 + Math.random() * .34), C[i % C.length], i * .26); }
+  // 四邊亮一圈：答對綠、答錯紅，不擋題目
+  function edge(col = '#8ae05a', ms = 520) { init(); const d = kEl('kedge'); d.style.setProperty('--c', col); d.animate([{ opacity: 0 }, { opacity: calm() ? .4 : 1, offset: .2 }, { opacity: 0 }], { duration: ms }).onfinish = () => d.remove(); }
+  function boom(x, y, s = 1, cols = FIRE) { KSFX.boom(); add({ life: .09, draw(g) { dot(g, x / Q, y / Q, 26 * s, '#fff'); } }); rays(x, y, cols[0], 300 * s); puff(x, y, s); ring(x, y, cols[0], 240 * s); ring(x, y, cols[2] || cols[0], 160 * s, .5, .06); ring(x, y, '#fff', 90 * s, .3); const B = [...Array(9)].map(() => ({ x: x / Q + (Math.random() - .5) * 60 * s, y: y / Q + (Math.random() - .5) * 46 * s, r: (8 + Math.random() * 14) * s, d: Math.random() * .16 })); add({ life: .6, draw(g, t) { B.forEach(b => { const k = (t - b.d) / .4; if (k < 0 || k > 1) return; const r = b.r * (k < .3 ? k / .3 : 1); cols.forEach((c, i) => { const q = r * (1 - i * .19) * (1 - k * .5); if (k * cols.length > cols.length - i) return; dot(g, b.x, b.y, q, cols[Math.min(cols.length - 1, cols.length - 1 - i)]); }); }); } }); burst(x, y, { n: 46 * s, cols, spd: 520 * s, life: 1 }); }
   function dot(g, x, y, r, c) { g.fillStyle = c; for (let j = -r | 0; j <= r; j++) { const w = Math.sqrt(Math.max(0, r * r - j * j)) | 0; g.fillRect((x - w) | 0, (y + j) | 0, w * 2, 1); } }
-  function bolt(x, y, col = '#ffe14a', w = 3, delay = 0) { x /= Q; y /= Q; setTimeout(KSFX.zap, delay * 1000); const mk = () => { const P = [[x + (Math.random() - .5) * 60, 0]]; for (let i = 1; i < 9; i++) P.push([x + (Math.random() - .5) * 34 * (1 - i / 10), y * i / 9]); P.push([x, y]); return P; }; let P = mk(), n = 0; add({ life: .34, delay, draw(g, t) { if (t * 22 > n) { n++; P = mk(); } [[w * 2.2, col], [w * .8, '#fff']].forEach(([ww, c]) => { g.strokeStyle = c; g.lineWidth = ww; g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }); } }); ring(x * Q, y * Q, col, 120, .35, delay); burst(x * Q, y * Q, { n: 18, cols: [col, '#fff'], life: .5, delay }); }
+  function bolt(x, y, col = '#ffe14a', w = 3, delay = 0) { x /= Q; y /= Q; setTimeout(KSFX.zap, delay * 1000); const mk = () => { const P = [[x + (Math.random() - .5) * 60, 0]]; for (let i = 1; i < 9; i++) P.push([x + (Math.random() - .5) * 34 * (1 - i / 10), y * i / 9]); P.push([x, y]); return P; }; let P = mk(), n = 0; add({ life: .34, delay, draw(g, t) { if (t * 22 > n) { n++; P = mk(); } [[w * 2.2, col], [w * .8, '#fff']].forEach(([ww, c]) => { g.strokeStyle = c; g.lineWidth = ww; g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }); } }); ring(x * Q, y * Q, col, 150, .35, delay); setTimeout(() => rays(x * Q, y * Q, col, 170, .3, 10), delay * 1000); burst(x * Q, y * Q, { n: 26, cols: [col, '#fff'], life: .5, delay }); }
   function beam(x1, y1, x2, y2, cols = ['#a8e4ff', '#5aa7e0', '#fff'], w = 40, life = .8) { KSFX.charge(); [x1, y1, x2, y2, w].forEach(() => 0); const a = Math.atan2(y2 - y1, x2 - x1), d = Math.hypot(x2 - x1, y2 - y1) / Q; x1 /= Q; y1 /= Q; w /= Q; add({ life, draw(g, t, k) { const len = d * Math.min(1, k * 4), ww = w * (k > .75 ? (1 - k) * 4 : 1) * (.85 + Math.sin(t * 60) * .15); g.save(); g.translate(x1, y1); g.rotate(a); [[1, cols[1]], [.68, cols[0]], [.32, cols[2]]].forEach(([q, c]) => { g.fillStyle = c; g.fillRect(0, -ww * q / 2, len, ww * q); }); g.restore(); } }); burst(x2, y2, { n: 40, cols, spd: 500, life: .8, delay: .2 }); }
   // 丟東西：角色圖、武器、圖示都可以丟
   function fly(what, from, to, o = {}) { const { size = 60, arc = 120, spin = 0, dur = .5, trail = null, delay = 0, flip = 0, grow = 1 } = o, [x1, y1] = at(from), [x2, y2] = at(to), im = kSpr(what); KSFX.whoosh(); return new Promise(res => { const T = []; add({ life: window.__fast ? .01 : dur, delay: window.__fast ? 0 : delay, end: res, draw(g, t, k, dt) { const x = (x1 + (x2 - x1) * k) / Q, y = (y1 + (y2 - y1) * k - Math.sin(k * 3.1416) * arc) / Q; if (trail) { T.push([x, y, t, kRnd(trail)]); T.forEach(p => { const q = 1 - (t - p[2]) / .3; if (q > 0) dot(g, p[0], p[1], q * size / Q * .28, p[3]); }); } if (!im.naturalWidth) return; const h = size / Q * (1 + (grow - 1) * k), w = h * im.naturalWidth / im.naturalHeight; g.save(); g.translate(x | 0, y | 0); if (spin) g.rotate(t * spin); if (flip) g.scale(-1, 1); g.drawImage(im, -w / 2, -h / 2, w, h); g.restore(); } }); }); }
@@ -1140,13 +1219,15 @@ const KFX = (() => {
   function tornado(from, to, dur = 1.1, cols = ['#d8dde6', '#9aa6b2', '#ffffff']) { const [x1, y1] = at(from), [x2] = at(to); KSFX.n(dur, .25, 700, 0, 300); return new Promise(res => add({ life: dur, end: res, draw(g, t, k) { const x = (x1 + (x2 - x1) * k) / Q, y = (y1 + 60) / Q; for (let i = 0; i < 44; i++) { const h = i * 2.2, r = 3 + i * .75, a = t * 16 + i * .55; g.fillStyle = cols[i % 3]; g.fillRect(x + Math.cos(a) * r + Math.sin(t * 5 + i * .12) * 4 | 0, y - h | 0, 5, 2); g.fillRect(x - Math.cos(a) * r * .8 | 0, y - h | 0, 4, 2); } } })); }
   function slash(el, n = 3, col = '#fff') { const [x, y] = at(el); for (let i = 0; i < n; i++) { const a = -.8 + (i % 2) * 1.6 + (Math.random() - .5) * .5, r = 150 / Q; setTimeout(KSFX.slash, i * 90); add({ life: .24, delay: i * .09, draw(g, t, k) { g.save(); g.translate(x / Q, y / Q); g.rotate(a); const w = 9 * (1 - k); g.fillStyle = col; const L0 = -r + 2 * r * Math.min(1, k * 2.4); for (let j = -r; j < L0; j += 2) { const q = w * (1 - Math.abs(j / r)); g.fillRect(j, -q / 2, 2, q); } g.restore(); } }); } burst(x, y, { n: 14 * n, cols: [col, '#ffd23f'], spd: 380, life: .5 }); }
   function rain(what, n = 26, size = 44, dur = 1.6) { const im = kSpr(what), A = [...Array(n)].map(() => ({ x: Math.random() * innerWidth / Q, d: Math.random() * dur * .6, v: 180 + Math.random() * 120, r: Math.random() * 6, s: size * (.6 + Math.random() * .7) / Q })); add({ life: dur + 1, draw(g, t) { if (!im.naturalWidth) return; A.forEach(p => { const y = (t - p.d) * p.v - 20; if (y < -20 || y > H + 20) return; g.save(); g.translate(p.x, y); g.rotate(p.r + t * 3); g.drawImage(im, -p.s / 2, -p.s / 2, p.s, p.s); g.restore(); }); } }); }
-  function confetti(n = 130) { init(); const A = [...Array(calm() ? 30 : n)].map((_, i) => ({ x: i % 2 ? 0 : W, y: H * .75, vx: (i % 2 ? 1 : -1) * (60 + Math.random() * 190), vy: -120 - Math.random() * 190, c: kRnd(STAR), w: 2 + Math.random() * 3 | 0, r: Math.random() * 6 })); add({ life: 2.6, draw(g, t, k, dt) { A.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 190 * dt; p.vx *= .985; g.fillStyle = p.c; g.fillRect(p.x | 0, p.y | 0, Math.abs(Math.cos(t * 8 + p.r)) * p.w + 1, p.w); }); } }); }
+  function confetti(n = 130) { init(); const A = [...Array(calm() ? 30 : Math.round(n * 1.6))].map((_, i) => ({ x: i % 2 ? 0 : W, y: H * .75, vx: (i % 2 ? 1 : -1) * (60 + Math.random() * 190), vy: -120 - Math.random() * 190, c: kRnd(STAR), w: 2 + Math.random() * 3 | 0, r: Math.random() * 6 })); add({ life: 2.6, draw(g, t, k, dt) { A.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 190 * dt; p.vx *= .985; g.fillStyle = p.c; g.fillRect(p.x | 0, p.y | 0, Math.abs(Math.cos(t * 8 + p.r)) * p.w + 1, p.w); }); } }); }
   function flash(col = '#fff', a = .5) { init(); const d = kEl('kflash'); d.style.background = col; d.animate([{ opacity: calm() ? a / 3 : a }, { opacity: 0 }], { duration: 320 }).onfinish = () => d.remove(); }
-  function shake(p = 10, ms = 300, el) { if (calm()) return; const T = el || [...document.querySelectorAll('.kstage')].filter(e => e.offsetParent !== null || e.clientHeight).pop() || document.body; const k = []; for (let i = 0; i < 8; i++) { const q = p * (1 - i / 8); k.push({ translate: `${(Math.random() - .5) * 2 * q}px ${(Math.random() - .5) * 2 * q}px` }); } k.push({ translate: '0 0' }); T.animate(k, { duration: ms }); }
-  function text(el, str, col = '#ffd23f', size = 54, o = {}) { const [x, y] = at(el), d = kEl('kftxt', str); d.style.cssText = `left:${x}px;top:${y + (o.dy || 0)}px;color:${col};font-size:${size * Math.min(1.4, Math.max(.6, innerHeight / 760))}px`; d.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-70%) scale(1.25)', opacity: 1, offset: .18 }, { transform: 'translate(-50%,-80%) scale(1)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-150%) scale(1)', opacity: 0 }], { duration: o.ms || 1200, easing: 'ease-out' }).onfinish = () => d.remove(); return d; }
+  // 震動只晃「戰場」，題目、答案和按鈕不會動
+  const FIELD = ['#arena', '#scene', '#trk', '#screenBox', '#board'];
+  function shake(p = 10, ms = 300, el) { if (calm()) return; const T = el || FIELD.map(q => document.querySelector(q)).find(e => e && e.offsetParent !== null && e.clientHeight); if (!T) return; const k = [], m = p * 1.25; for (let i = 0; i < 12; i++) { const q = m * (1 - i / 12); k.push({ translate: `${((i % 2 ? 1 : -1) * (.5 + Math.random() * .5)) * q}px ${(Math.random() - .5) * 1.6 * q}px` }); } k.push({ translate: '0 0' }); T.animate(k, { duration: ms * 1.25 }); }
+  function text(el, str, col = '#ffd23f', size = 54, o = {}) { const [x, y] = at(el), d = kEl('kftxt', str); if (size >= 54) rays(x, y + (o.dy || 0) - 20, col, size * 4.2, .5, 16); d.style.cssText = `left:${x}px;top:${y + (o.dy || 0)}px;color:${col};font-size:${size * Math.min(1.4, Math.max(.6, innerHeight / 760))}px`; d.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-70%) scale(1.25)', opacity: 1, offset: .18 }, { transform: 'translate(-50%,-80%) scale(1)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-150%) scale(1)', opacity: 0 }], { duration: o.ms || 1200, easing: 'ease-out' }).onfinish = () => d.remove(); return d; }
   // 必殺技橫幅：整條斜的速度線、大頭、招式名
-  function cutin(o) { KSFX.charge(); const { t, sub = '', im = 'sparkle', col = '#e0483a', col2 = '#ffd23f', side = 'left', ms = 1050 } = o; const d = kEl('kcut ' + side, `<div class="kcb" style="--c:${col};--d:${col2}"><div class="kcl"></div><img class="spr" alt="" src="${SPRITES[im] || pxUrl(im)}"><div class="kct"><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</div></div>`); if (window.__fast) { d.remove(); return Promise.resolve(); } return kWait(ms).then(() => { d.classList.add('out'); setTimeout(() => d.remove(), 260); }); }
-  return { at, burst, ring, boom, bolt, beam, fly, drop, meteor, tornado, slash, rain, confetti, flash, shake, text, cutin, FIRE, ICE, STAR, busy: () => L.length };
+  function cutin(o) { KSFX.charge(); edge(o.col2 || '#ffd23f', 900); shake(12, 500); for (let i = 0; i < 4; i++) setTimeout(() => burst(o.side === 'right' ? innerWidth * .78 : innerWidth * .22, innerHeight * .5, { cols: [o.col2 || '#ffd23f', '#fff', o.col || '#e0483a'], n: 34, spd: 760, life: .8, grav: 60 }), 120 + i * 130); const { t, sub = '', im = 'sparkle', col = '#e0483a', col2 = '#ffd23f', side = 'left', ms = 1050 } = o; const d = kEl('kcut ' + side, `<div class="kcb" style="--c:${col};--d:${col2}"><div class="kcl"></div><img class="spr" alt="" src="${SPRITES[im] || pxUrl(im)}"><div class="kct"><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</div></div>`); if (window.__fast) { d.remove(); return Promise.resolve(); } return kWait(ms).then(() => { d.classList.add('out'); setTimeout(() => d.remove(), 260); }); }
+  return { rays, puff, firework, fireworks, edge, at, burst, ring, boom, bolt, beam, fly, drop, meteor, tornado, slash, rain, confetti, flash, shake, text, cutin, FIRE, ICE, STAR, busy: () => L.length };
 })();
 // 觸控：手指一碰就作答，畫面馬上換掉，放開時瀏覽器又會在同一個位置補一個「點擊」，會誤按到剛冒出來的按鈕（例如「重選」）→ 不是同一顆按鈕就不算
 (() => {
@@ -1155,7 +1236,16 @@ const KFX = (() => {
   addEventListener('click', e => { if (!e.isTrusted || !e.detail || !last || performance.now() - t > 1500) return; const a = of(e.target); if (a !== last && !(a.getAttribute && a.getAttribute('onclick') && a.getAttribute('onclick') === last.getAttribute('onclick')) && !(last.isConnected && (last.contains(e.target) || (a.contains && a.contains(last))))) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 })();
 
-Object.assign(window, { SPRITES, KFIT, KSFX, KFX, kSpr, sprTag, kEl, kWait, kRnd });
+// 答對、答錯、獲勝：每一款都有一致的大回饋
+(() => {
+  const ok0 = KSFX.ok, no0 = KSFX.no, win0 = KSFX.win; let last = 0;
+  const go = f => { if (window.__fast || performance.now() - last < 250) return; last = performance.now(); try { f(); } catch (e) { console.warn(e); } };
+  KSFX.ok = () => { ok0(); go(() => { KFX.edge('#8ae05a'); [0, 1].forEach(i => KFX.burst(i ? innerWidth : 0, innerHeight, { cols: KFX.STAR, n: 40, spd: 640, up: 460, grav: 620, life: 1.3, size: 4 })); }); };
+  KSFX.no = () => { no0(); go(() => KFX.edge('#ff5a4a')); };
+  KSFX.win = () => { win0(); go(() => KFX.fireworks(9)); };
+})();
+
+Object.assign(window, { kLite, kDeep, SPRITES, KFIT, KSFX, KFX, kSpr, sprTag, kEl, kWait, kRnd });
 })();</script>
 <script>window.GICON = sprTag("\ud83d\udc09", 84);</script>
 <script>
@@ -1322,7 +1412,7 @@ const NLX = (() => {
     const b = $i('nlxBank'); if (!b) return; const c = counts(), n = c[0] + c[1] + c[2], demo = O.demo && O.demo(), S = (() => { try { return JSON.parse(localStorage.getItem('nl_shared_bank_v1')); } catch (e) { return null; } })();
     const src = typeof lastSource !== 'undefined' && lastSource, name = demo ? '內建試玩題目' : src ? (src.type === 'pdf' ? src.name : src.topic) : '', un = n ? NLB.unseen(bankAll) : 0;
     b.innerHTML = n && (demo || src) ? `<div class="nm">${esc(name)}</div><div class="tiers"><span>★ ${c[0]} 題</span><span>★★ ${c[1]} 題</span><span>★★★ ${c[2]} 題</span></div><div style="font-weight:800;font-size:15px;color:#5f6b84">${!demo && S && S.grade ? `${GN[S.grade]}年級　` : ''}還有 ${un} 題沒出過</div>`
-      : `<div class="nm">還沒有題庫</div><div style="font-weight:800;font-size:15.5px;color:#5f6b84;margin-top:6px">上傳課本 PDF、選一個主題，或先用內建題目試玩。準備好一次，每一款題庫遊戲都能用。</div>`;
+      : `<div class="nm">還沒有題庫</div><div style="font-weight:800;font-size:15.5px;color:#5f6b84;margin-top:6px">上傳課本、選主題，或先用內建題目試玩。準備一次，每款遊戲都能用。</div>`;
     const has = n && (demo || src); $i('nlxSwap').textContent = open ? '收起來 ▲' : has ? '🔄 換一份題庫' : '📚 準備題庫'; $i('nlxDr').classList.add('on'); $i('nlxCols').classList.toggle('nob', !has); KFIT.later();
     $i('nlxSwap').style.display = 'none'; $i('nlxGo').disabled = false; $i('nlxGo').innerHTML = has || O.always ? '🚀 開始遊戲' : '🎮 用內建題目試玩';
     const key = typeof apiKey !== 'undefined' && apiKey; const st = $i('nlxKeySt'); if (st) { st.textContent = key ? `已設定（${PROVIDERS[provider].name}）` : '還沒設定，要讓 AI 出題請先貼上'; st.className = key ? 'ok' : 'no2'; }
@@ -1912,7 +2002,7 @@ const NLX = (() => {
         function teamName(i) { return (groupNames[i] && groupNames[i].trim()) || TEAM_STYLES[i].label; }
         function teamTag(i, size = '') {
             const s = TEAM_STYLES[i];
-            return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-black ${size}" style="background:${s.color};color:#fff">${s.emoji} ${escapeHtml(teamName(i))}</span>`;
+            return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-black ${size}" style="background:${kDeep(s.color)};color:#fff">${s.emoji} ${escapeHtml(teamName(i))}</span>`;
         }
 
         function renderGroupSettings() {
@@ -1926,7 +2016,7 @@ const NLX = (() => {
                     <input data-i="${i}" value="${escapeHtml(groupNames[i] || '')}" placeholder="${s.label}的名字" maxlength="8" onchange="saveGroupSettings()"
                         class="w-full bg-transparent text-sm font-bold focus:outline-none placeholder-slate-500 mb-1.5">
                     <div class="grid grid-cols-5 gap-1">${CLASS_KEYS.map(k => `
-                        <button onclick="setClass(${i}, '${k}')" title="${CLASSES[k].desc}" class="rounded-lg py-1.5 text-xs font-black border ${k === cls ? 'border-white text-white' : 'border-slate-600 text-slate-400 bg-slate-900'}" style="${k === cls ? `background:${s.color}` : ''}">
+                        <button onclick="setClass(${i}, '${k}')" title="${CLASSES[k].desc}" class="rounded-lg py-1.5 text-xs font-black border ${k === cls ? 'border-white text-white' : 'border-slate-600 text-slate-400 bg-slate-900'}" style="${k === cls ? `background:${kDeep(s.color)}` : ''}">
                             <img src="${PIXEL.hero(k)}" alt="" class="w-9 h-9 mx-auto" style="image-rendering:pixelated">${CLASSES[k].name}</button>`).join('')}
                     </div>
                     <div class="text-[11px] text-slate-400 mt-1">${CLASSES[cls].icon} ${CLASSES[cls].name}：${CLASSES[cls].desc}</div>
@@ -3213,7 +3303,7 @@ ${JSON.stringify(list)}
                 const tags = [h.marked ? '👁' : '', h.guard ? '🏰' : '', h.shield ? `🛡️${h.shield}` : '', h.crisis ? '😱' : '', h.awaken ? '✨' : '', h.down ? '💤' : ''].filter(Boolean).join(' ');
                 el.querySelector('.spr-tags').innerHTML = tags;
                 el.querySelector('.spr-info').innerHTML = `
-                    <div class="text-xs md:text-sm font-black truncate rounded-md px-1 ${game.active === i ? 'text-slate-900' : 'text-white'}" style="background:${game.active === i ? '#fde047' : s.color}">${r}・${escapeHtml(teamName(i))}</div>
+                    <div class="text-xs md:text-sm font-black truncate rounded-md px-1 ${game.active === i ? 'text-slate-900' : 'text-white'}" style="background:${game.active === i ? '#fde047' : kDeep(s.color)}">${r}・${escapeHtml(teamName(i))}</div>
                     <div class="flex items-center gap-1 mt-1"><span class="text-[10px] w-4">❤️</span><div class="flex-1">${bar(h.hp / h.maxHp, h.hp / h.maxHp <= 0.3 ? '#ef4444' : '#22c55e', 'h-2.5')}</div><span class="text-[11px] font-black w-9 text-right">${h.hp}/${h.maxHp}</span></div>
                     <div class="flex items-center gap-1 mt-0.5"><span class="text-[10px] w-4">😨</span><div class="flex-1">${bar(h.stress / 100, h.stress >= 70 ? '#d946ef' : '#8b5cf6', 'h-2')}</div><span class="text-[11px] font-black w-9 text-right text-violet-300">${h.stress}</span></div>`;
             });
@@ -3267,7 +3357,7 @@ ${JSON.stringify(list)}
                 const s = TEAM_STYLES[c.i];
                 top = `<div class="proj-z">
                     <div class="flex items-center gap-3 mb-1.5">
-                        <span class="shrink-0 px-3 py-1 rounded-lg font-black text-white" style="background:${s.color}">${CLASSES[game.heroes[c.i].cls].icon} ${escapeHtml(teamName(c.i))}・${c.sk.icon}${c.sk.name}</span>
+                        <span class="shrink-0 px-3 py-1 rounded-lg font-black text-white" style="background:${kDeep(s.color)}">${CLASSES[game.heroes[c.i].cls].icon} ${escapeHtml(teamName(c.i))}・${c.sk.icon}${c.sk.name}</span>
                         <span class="text-lg text-amber-300 font-black">${'★'.repeat(c.tier)}</span>${NLR.tag(q)}
                         ${q.source === '延伸' ? '<span class="text-xs font-black text-emerald-300 bg-emerald-950/80 border border-emerald-600 px-2 py-0.5 rounded-md">🔭 延伸</span>' : ''}
                         <div class="flex-1 h-3 bg-slate-800 rounded-full overflow-hidden"><div id="qBar" class="h-full rounded-full" style="width:${reveal ? 0 : 100}%;background:#fbbf24"></div></div>
@@ -3315,7 +3405,7 @@ ${JSON.stringify(list)}
                 }
             } else if (active && ph === 'question') {
                 const c = game.cur;
-                body = `<div class="grid grid-cols-2 gap-2">${[0, 1, 2, 3].map(k => `<button data-i="${i}" data-o="${k}" ${c.removed.has(k) ? 'disabled' : ''} class="ans-btn min-h-[56px] md:min-h-[68px] rounded-xl text-4xl md:text-5xl font-black text-white border-4 border-white/30 active:scale-95 transition shadow-lg disabled:opacity-20" style="background:${s.color}">${k + 1}</button>`).join('')}</div>`;
+                body = `<div class="grid grid-cols-2 gap-2">${[0, 1, 2, 3].map(k => `<button data-i="${i}" data-o="${k}" ${c.removed.has(k) ? 'disabled' : ''} class="ans-btn min-h-[56px] md:min-h-[68px] rounded-xl text-4xl md:text-5xl font-black text-white border-4 border-white/30 active:scale-95 transition shadow-lg disabled:opacity-20" style="background:${kDeep(s.color)}">${k + 1}</button>`).join('')}</div>`;
             } else if (active && ph === 'result') {
                 const c = game.cur;
                 body = `<div class="py-3 text-center ${c.ok ? 'text-green-400' : 'text-red-400'}"><div class="text-5xl font-black">${c.ok ? '✔' : (c.pick < 0 ? '⏰' : '✘')}</div><div class="font-black">${c.ok ? '答對了！' : '失手了…'}</div></div>`;
@@ -3603,7 +3693,7 @@ ${JSON.stringify(list)}
                 ${false ? `<div class="bg-amber-950/40 border border-amber-700 rounded-2xl p-4 text-left">
                     <div class="font-black text-amber-300 mb-2">📌 這場答錯的題目</div>
                     ${missed.map(e => `<div class="py-2 border-t border-amber-900/60 first:border-0">
-                        <div class="font-bold text-slate-100">${escapeHtml(e.q)} <span class="text-xs" style="color:${TEAM_STYLES[e.hero].color}">（${escapeHtml(teamName(e.hero))}）</span></div>
+                        <div class="font-bold text-slate-100">${escapeHtml(e.q)} <span class="text-xs" style="color:${kDeep(TEAM_STYLES[e.hero].color)}">（${escapeHtml(teamName(e.hero))}）</span></div>
                         <div class="text-sm text-green-300 mt-0.5">✔ ${escapeHtml(e.options[e.answer])}</div></div>`).join('')}
                     <div class="text-xs text-slate-400 mt-2">按下方「📋 題目檢討」可以看全部題目</div></div>`
                 : (game.log.length && !missed.length ? '<div class="text-center text-emerald-300 font-black">🎉 這場每一題都答對！</div>' : '')}`;
@@ -3638,11 +3728,11 @@ ${JSON.stringify(list)}
                     const isAns = k === e.answer, mine = k === e.pick;
                     return `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border-2 text-sm md:text-base font-bold ${
                         isAns ? 'bg-green-900/50 border-green-500 text-green-100' : (mine ? 'bg-red-950/40 border-red-800' : 'bg-slate-800/60 border-slate-700 text-slate-300')}">
-                        <span><b class="text-amber-400 mr-2">${k + 1}.</b>${escapeHtml(o)}${isAns ? ' <span class="text-green-300">✔ 正解</span>' : ''}</span>${mine ? `<span class="shrink-0 text-[11px] font-black px-1.5 py-0.5 rounded text-white" style="background:${s.color}">${escapeHtml(teamName(e.hero))}</span>` : ''}</div>`;
+                        <span><b class="text-amber-400 mr-2">${k + 1}.</b>${escapeHtml(o)}${isAns ? ' <span class="text-green-300">✔ 正解</span>' : ''}</span>${mine ? `<span class="shrink-0 text-[11px] font-black px-1.5 py-0.5 rounded text-white" style="background:${kDeep(s.color)}">${escapeHtml(teamName(e.hero))}</span>` : ''}</div>`;
                 }).join('');
                 return `<div class="max-w-4xl mx-auto mb-4 bg-slate-800/80 border ${e.ok ? 'border-slate-700' : 'border-red-800'} rounded-2xl p-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs font-bold">
-                        <span class="text-slate-400">第 ${idx + 1} 題 ${NLB.flagBtn(e)}　<span class="text-amber-300">${'★'.repeat(e.tier)}</span>${e.source === '延伸' ? ' <span class="text-emerald-300">🔭 延伸</span>' : ''}　<span style="color:${s.color}">${escapeHtml(teamName(e.hero))}</span>・${escapeHtml(e.skill)}</span>
+                        <span class="text-slate-400">第 ${idx + 1} 題 ${NLB.flagBtn(e)}　<span class="text-amber-300">${'★'.repeat(e.tier)}</span>${e.source === '延伸' ? ' <span class="text-emerald-300">🔭 延伸</span>' : ''}　<span style="color:${kDeep(s.color)}">${escapeHtml(teamName(e.hero))}</span>・${escapeHtml(e.skill)}</span>
                         <span class="${e.ok ? 'text-green-400' : 'text-red-400'}">${e.ok ? `✔ 答對・${e.sec} 秒` : (e.pick < 0 ? '⏰ 時間到' : '✘ 答錯')}</span>
                     </div>
                     <div class="text-lg md:text-xl font-bold text-slate-100 mb-3">${escapeHtml(e.q)}</div>
@@ -3730,6 +3820,7 @@ ${JSON.stringify(list)}
         }
     </script>
 <script>
+if (typeof toast === "function") { const toast1 = toast; toast = (t, c = "#fbbf24") => toast1(t, kLite(c)); }
 // =====================================================================
 //  魔王戰：畫面、招式特效、新職業、新魔王、新道具（新版）
 // =====================================================================
@@ -3760,23 +3851,23 @@ buildScene = function () {
   const sc = $('scene'); sc.style.backgroundImage = `url(${SPRITES[kRnd(SCN)]})`;
   sc.innerHTML = game.heroes.map((h, i) => `<div id="spr${i}" class="hu" style="left:${rankLeft(rankOf(i))}%"><div class="tags"></div><img class="spr-body" src="${PIXEL.hero(h.cls)}" alt=""><div class="nf"></div></div>`).join('') + '<div id="bossInfo"></div><div id="bossWrap"><div id="bossSpr"></div></div><div id="fx" style="display:none"></div>';
 };
-renderAll = function () { if (!game) return; const q = game.phase === 'question' || game.phase === 'result', sc = $('scene'); sc.style.height = (q ? 158 : game.phase === 'choose' ? 212 : 300) + 'px'; sc.style.setProperty('--hh', (q ? 62 : game.phase === 'choose' ? 92 : 128) + 'px'); sc.classList.toggle('low', game.phase !== 'intro' && game.phase !== 'boss' && game.phase !== 'anim' && game.phase !== 'dying'); sc.style.setProperty('--bs', (q ? 118 : game.phase === 'choose' ? 150 : 210) + 'px'); renderOrder(); renderScene(); renderStage(); };
+renderAll = function () { if (!game) return; const q = game.phase === 'question' || game.phase === 'result', sc = $('scene'); const X = Math.max(0, $('gameScreen').clientHeight - 680), SH = 196 + X * .55, tall = SH > 250; sc.style.height = SH + 'px'; sc.style.setProperty('--hh', Math.min(150, 84 + X * .22) + 'px'); sc.classList.toggle('low', !tall); sc.style.setProperty('--bs', (tall ? Math.min(260, SH - 124) : 138) + 'px'); renderOrder(); renderScene(); renderStage(); };
 renderOrder = function () {
-  const chip = (t, now) => t.type === 'boss' ? `<span class="oc ${now ? 'now' : ''}" style="background:#a8433a">${game.boss.e} 魔王</span>` : `<span class="oc ${now ? 'now' : ''} ${game.heroes[t.i].down ? 'dn' : ''}" style="background:${TEAM_STYLES[t.i].color}">${escapeHtml(teamName(t.i))}</span>`;
+  const chip = (t, now) => t.type === 'boss' ? `<span class="oc ${now ? 'now' : ''}" style="background:#a8433a">${game.boss.e} 魔王</span>` : `<span class="oc ${now ? 'now' : ''} ${game.heroes[t.i].down ? 'dn' : ''}" style="background:${kDeep(TEAM_STYLES[t.i].color)}">${escapeHtml(teamName(t.i))}</span>`;
   const L = (game.turn && game.phase !== 'intro' ? [chip(game.turn, 1)] : []).concat(game.queue.map(t => chip(t)));
   $('orderBar').innerHTML = `<span style="font-size:15px;white-space:nowrap;color:#ffe3a3">${game.round ? `第 ${game.round} 回合` : '行動順序'}</span><div style="flex:1;display:flex;gap:6px;overflow:hidden;min-width:0;padding:4px 3px">${L.join('')}</div><div class="chain" title="全隊連續答對 4 題，發動合體技">合體技${[0, 1, 2, 3].map(k => `<i class="${k < (game.chain || 0) ? 'on' : ''}"></i>`).join('')}</div><div class="bag">${game.bag.map((k, i) => `<button class="kbtn w" ${k === 'feather' ? 'disabled' : ''} title="${ITEMS[k].name}：${ITEMS[k].desc}" onclick="askItem(${i})">${sprTag(ITEMS[k].icon.replace(/\uFE0F/g, ''), 30)}</button>`).join('')}${'<div></div>'.repeat(Math.max(0, BAG_MAX - game.bag.length))}</div>`;
   $('roundInfo').innerText = game.over ? '戰鬥結束' : `已答 ${game.log.length} 題`;
 };
 renderScene = function () {
-  game.heroes.forEach((h, i) => { const el = $('spr' + i); if (!el) return; const s = TEAM_STYLES[i]; el.style.left = rankLeft(rankOf(i)) + '%'; el.className = 'hu' + (game.active === i && !game.over ? ' act' : '') + (h.down ? ' dn' : ''); el.querySelector('.tags').innerHTML = [h.marked ? '👁' : '', h.guard ? '🏰' : '', h.shield ? `🛡️${h.shield}` : '', h.dodge ? '🌫️' : '', h.crisis ? '😱' : '', h.awaken ? '✨' : '', h.down ? '💤' : ''].filter(Boolean).join(' '); el.querySelector('.nf').innerHTML = `<div class="nm" style="background:${s.color}">${rankOf(i)}・${escapeHtml(teamName(i))}</div>${bar(h.hp / h.maxHp, h.hp / h.maxHp <= .3 ? '#e04f3f' : '#6abe30', '', `${h.hp} / ${h.maxHp}`)}`; });
+  game.heroes.forEach((h, i) => { const el = $('spr' + i); if (!el) return; const s = TEAM_STYLES[i]; el.style.left = rankLeft(rankOf(i)) + '%'; el.className = 'hu' + (game.active === i && !game.over ? ' act' : '') + (h.down ? ' dn' : ''); el.querySelector('.tags').innerHTML = [h.marked ? '👁' : '', h.guard ? '🏰' : '', h.shield ? `🛡️${h.shield}` : '', h.dodge ? '🌫️' : '', h.crisis ? '😱' : '', h.awaken ? '✨' : '', h.down ? '💤' : ''].filter(Boolean).join(' '); el.querySelector('.nf').innerHTML = `<div class="nm" style="background:${kDeep(s.color)}">${rankOf(i)}・${escapeHtml(teamName(i))}</div>${bar(h.hp / h.maxHp, h.hp / h.maxHp <= .3 ? '#e04f3f' : '#6abe30', '', `${h.hp} / ${h.maxHp}`)}`; });
   const b = game.boss, rk = RANKS[game.rank], be = $('bossSpr'); if (be && !be.classList.contains('boss-die')) { const key = game.split ? 'split' : 'one'; if (be.dataset.k !== key) { be.dataset.k = key; const one = k => `<img src="${PIXEL.boss(b.px)}" alt="" style="height:calc(var(--bs)*${k});width:auto">`; be.innerHTML = game.split ? one(.72) + one(.72) : one(1); } be.style.filter = (game.enraged ? 'drop-shadow(4px 0 0 #e04f3f) drop-shadow(-4px 0 0 #e04f3f) ' : '') + (game.frozen ? 'hue-rotate(180deg) brightness(1.4)' : ''); }
   const st = [game.charging ? '<span style="color:#ff9a8a">⚡ 蓄力中！</span>' : '', game.frozen ? '❄️ 冰封' : '', game.dazed ? '💫 頭暈' : '', game.poison ? `🧪 中毒 ${game.poison}` : '', hasT('armor') ? game.armorBroken ? `💥 破甲 ${game.armorBroken}` : `連對 ${game.armorStreak}/3 破甲` : '', game.curse ? `⏳ 詛咒 ${game.curse}` : ''].filter(Boolean);
   $('bossInfo').innerHTML = `<div class="r"><span>${rk.label ? `<span style="background:${rk.color};color:#0d0912;font-size:14px;padding:0 6px">${rk.label}</span> ` : ''}${game.enraged ? '🔥' : ''}${escapeHtml(bossName())}</span></div>${bar(hpRatio(), game.enraged ? '#e04f3f' : '#b48ae8', '', `${Math.max(0, game.bossHp)} / ${game.bossMax}`)}<div class="tr">${game.traits.map(t => `<span title="${TRAITS[t].desc}">${TRAITS[t].icon} ${TRAITS[t].name}</span>`).join('')}${st.map(x => `<span>${x}</span>`).join('')}</div>`;
 };
-skillBtn = (i, sk, ok) => `<button class="kbtn w sk" onclick="chooseSkill(${i},'${sk.id}')" ${ok ? '' : 'disabled'}>${sprTag(sk.icon.replace(/\uFE0F/g, ''), 34)}<span class="i"><b>${sk.name}</b><span>${ok ? sk.desc : `要站${reqText(sk.req)}才能用`}</span></span><span class="tt">${'★'.repeat(sk.tier)}</span></button>`;
+skillBtn = (i, sk, ok) => `<button class="kbtn w sk ${game.heroes[i].fresh === sk.id ? 'fresh' : ''}" onclick="chooseSkill(${i},'${sk.id}')" ${ok ? '' : 'disabled'}>${sprTag(sk.icon.replace(/\uFE0F/g, ''), 34)}<span class="i"><b>${sk.name}</b><span>${ok ? sk.desc : `要站${reqText(sk.req)}才能用`}</span></span><span class="tt">${'★'.repeat(sk.tier)}</span></button>`;
 heroBox = function (i) {
   const h = game.heroes[i], s = TEAM_STYLES[i], ph = game.phase, on = game.active === i, q = ph !== 'choose', hd = `<div class="hd"><span>${escapeHtml(teamName(i))} <small>${CLASSES[h.cls].name}</small></span><small>${h.rage ? `🔥×${h.rage}　` : ''}第 ${rankOf(i)} 排</small></div>`, bars = bar(h.stress / 100, h.stress >= 70 ? '#d946ef' : '#9b6ad8', '', `恐懼 ${h.stress}`) + bar(h.energy / 100, h.energy >= 100 ? '#ffd23f' : '#5aa7e0', '', h.energy >= 100 ? '大招準備好了！' : `大招 ${h.energy}`); let body;
-  if (on && ph === 'choose') { const r = rankOf(i), u = ULTS[h.cls]; body = h.down ? `<div class="sks" style="grid-template-columns:1fr">${skillBtn(i, RISE, true)}</div>` : `<div class="sks">${SKILLS[h.cls].map(k => skillBtn(i, k, canUse(k, i))).join('')}<button class="kbtn sk ult" ${h.energy >= 100 ? '' : 'disabled'} onclick="chooseSkill(${i},'ult')">${sprTag(u.icon.replace(/\uFE0F/g, ''), 34)}<span class="i"><b>大招・${u.name}</b><span>${h.energy >= 100 ? u.desc + '，不用答題！' : `能量 ${h.energy} / 100`}</span></span></button></div>${game.n > 1 ? `<div class="mvs"><button class="kbtn x" ${h.moved || r >= game.n ? 'disabled' : ''} onclick="stepMove(${i},1)">◀ 往後退一排</button><button class="kbtn x" ${h.moved || r <= 1 ? 'disabled' : ''} onclick="stepMove(${i},-1)">往前進一排 ▶</button></div>` : ''}`; }
+  if (on && ph === 'choose') { const r = rankOf(i), u = ultOf(h); body = h.down ? `<div class="sks" style="grid-template-columns:1fr">${skillBtn(i, RISE, true)}</div>` : `<div class="sks">${handOf(h).map(k => skillBtn(i, k, canUse(k, i))).join('')}<button class="kbtn sk ult" ${h.energy >= 100 ? '' : 'disabled'} onclick="chooseSkill(${i},'ult')">${sprTag(u.icon.replace(/\uFE0F/g, ''), 34)}<span class="i"><b>大招・${u.name}（免答題）</b><span>${h.energy >= 100 ? u.desc : `能量 ${h.energy} / 100`}</span></span></button></div>${game.n > 1 ? `<div class="mvs"><button class="kbtn x" ${h.moved || r >= game.n ? 'disabled' : ''} onclick="stepMove(${i},1)">◀ 往後退一排</button><button class="kbtn x" ${h.moved || r <= 1 ? 'disabled' : ''} onclick="stepMove(${i},-1)">往前進一排 ▶</button></div>` : ''}`; }
   else { const can = !game.over && (ph === 'choose' || ph === 'question') && game.active >= 0 && h.cheers > 0; const ch = game.n > 1 && !on ? `<button class="kbtn b ch" ${can ? '' : 'disabled'} onclick="cheer(${i})">📣 打氣 ${h.cheers}</button>` : ''; body = q ? '' : `${bars}<div class="wt"><img class="spr" src="${PIXEL.hero(h.cls)}" alt="" style="height:72px;${h.down ? 'filter:grayscale(1)' : ''}"><span>${h.down ? '💤 倒地中' : h.crisis ? '😱 嚇壞了' : h.awaken ? '✨ 覺醒中' : ''}</span></div>${ch}`; if (q) return `<div class="hb ${on ? 'on' : ''}" style="background:${s.dark};border-color:${s.color}"><div class="st">${hd}${bars}</div>${ch}</div>`; }
   return `<div class="hb ${on ? 'on' : ''}" style="background:${s.dark};border-color:${s.color}">${hd}${body}</div>`;
 };
@@ -3785,7 +3876,7 @@ renderStage = function () {
   if (ph === 'intro') { st.innerHTML = `<div class="kpx intro"><div class="x"><h2>${game.boss.e} ${escapeHtml(game.boss.n)} 擋住了去路！</h2>${game.rank !== 'normal' ? `<p style="color:#b45a12">${game.rank === 'legend' ? '傳說魔王降臨！血更厚、有兩個特性' : '菁英魔王！血更厚、攻擊更強'}</p>` : ''}${game.traits.map(t => `<p><b style="color:#7a3fb0">${TRAITS[t].icon} ${TRAITS[t].name}</b>　${TRAITS[t].desc}</p>`).join('')}<p style="color:#6b5237">輪到的人選招式、回答自己的題目。其他人可以按「打氣」幫忙，背包裡的道具大家都能用。</p></div><button class="kbtn r" onclick="beginBattle()">⚔️ 開始戰鬥</button></div>`; return; }
   if (ph === 'question' || ph === 'result') {
     const c = game.cur, q = c.q, rv = ph === 'result', fog = !rv && c.fogUntil && performance.now() < c.fogUntil, s = TEAM_STYLES[c.i];
-    st.innerHTML = `<div class="qh"><span class="w" style="background:${s.color}">${escapeHtml(teamName(c.i))}　${c.sk.icon} ${c.sk.name}</span><span style="font-size:20px">${'★'.repeat(c.tier)}</span>${NLR.tag(q)}<div class="bb"><div id="qBar" style="width:${rv ? 0 : 100}%"></div></div><span id="qTimer"></span></div><div id="qtb" class="kpx"><div id="qtt">${escapeHtml(q.q)}</div></div><div class="qops" style="--tc:${s.color}">${q.options.map((o, k) => `<button class="ans-btn ${rv && k === q.answer ? (c.ok ? 'opt-correct' : 'opt-reveal') : rv && k === c.pick ? 'opt-wrong' : rv || c.removed.has(k) ? 'gone' : ''}" data-o="${k}" ${rv || c.removed.has(k) ? 'disabled' : ''}><span class="no">${k + 1}</span><span class="tx ${fog ? 'fog-opt' : ''}">${escapeHtml(o)}</span></button>`).join('')}</div>${rv ? `<div class="rsb"><div class="t ${c.ok ? '' : 'ng'}"><span>${c.ok ? `✔ 答對了！${c.fast ? '⚡快攻 +1　' : ''}` : c.pick < 0 ? '⏰ 時間到！' : '✘ 答錯了，招式失手　'}正解：${escapeHtml(q.options[q.answer])}${q.explanation ? '<br>💡 ' + escapeHtml(q.explanation) : ''}</span></div>${c.ok ? '' : '<button class="kbtn g" onclick="proceed()">繼續 ▶</button>'}</div>` : boxes}`;
+    st.innerHTML = `<div class="qh"><span class="w" style="background:${kDeep(s.color)}">${escapeHtml(teamName(c.i))}　${c.sk.icon} ${c.sk.name}</span><span style="font-size:20px">${'★'.repeat(c.tier)}</span>${NLR.tag(q)}<div class="bb"><div id="qBar" style="width:${rv ? 0 : 100}%"></div></div><span id="qTimer"></span></div><div id="qtb" class="kpx"><div id="qtt">${escapeHtml(q.q)}</div></div><div class="qops" style="--tc:${kDeep(s.color)}">${q.options.map((o, k) => `<button class="ans-btn ${rv && k === q.answer ? (c.ok ? 'opt-correct' : 'opt-reveal') : rv && k === c.pick ? 'opt-wrong' : rv || c.removed.has(k) ? 'gone' : ''}" data-o="${k}" ${rv || c.removed.has(k) ? 'disabled' : ''}><span class="no">${k + 1}</span><span class="tx ${fog ? 'fog-opt' : ''}">${escapeHtml(o)}</span></button>`).join('')}</div>${rv ? `<div class="rsb"><div class="t ${c.ok ? '' : 'ng'}"><span>${c.ok ? `✔ 答對了！${c.fast ? '⚡快攻 +1　' : ''}` : c.pick < 0 ? '⏰ 時間到！' : '✘ 答錯了，招式失手　'}正解：${escapeHtml(q.options[q.answer])}${q.explanation ? '<br>💡 ' + escapeHtml(q.explanation) : ''}</span></div>${c.ok ? '' : '<button class="kbtn g" onclick="proceed()">繼續 ▶</button>'}</div>` : boxes}`;
     KFIT.text($('qtt'), $('qtb'), 36, 15); st.querySelectorAll('.qops .tx').forEach(e => KFIT.text(e, e.parentElement, 28, 13)); const rt = st.querySelector('.rsb .t'); if (rt) KFIT.text(rt.firstChild, rt, 19, 12);
     if (!rv) { st.querySelectorAll('.ans-btn').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); answerQ(c.i, +b.dataset.o); })); updateTimerUI(); } return;
   }
@@ -3799,7 +3890,7 @@ fxHit = (el, t, c) => { if (FAST() || !el) return; go(el.querySelector?.('.spr-b
 fxHeal = (el, t) => { if (FAST() || !el) return; const p = KFX.at(el.querySelector('.spr-body')); KFX.burst(...p, { cols: ['#b8ffb0', '#6abe30', '#fff'], n: 26, spd: 150, grav: -260, life: 1 }); fxOn(el, t, '#b8ffb0', 40); };
 fxShield = el => { if (FAST() || !el) return; const p = KFX.at(el.querySelector('.spr-body')); KFX.ring(...p, '#7dd3fc', 90, .5); KFX.ring(...p, '#fff', 70, .5, .1); }; fxBoom = (el, t) => { if (FAST()) return; KFX.boom(...Bx(), 1); bossHitFlash(); fxOn(el, t, '#ffb48a', 56); };
 slashFx = (c, big) => { if (!FAST()) KFX.slash(B0(), big ? 5 : 2, c); return kWait(200); }; flash = c => { if (!FAST()) KFX.flash(c, .4); }; bigShake = () => { if (!FAST()) KFX.shake(16, 450); }; shake = () => bigShake();
-showUltText = (t, c) => { if (FAST()) return; const u = game.active >= 0 ? ULTS[game.heroes[game.active].cls] : null, i = game.active; if (String(t).includes('合體技')) { KFX.cutin({ t: '合體技！', sub: '全隊一起進攻', im: '🌟', col: '#b47d26', ms: 700 }); game.heroes.forEach((h, k) => { if (!h.down) setTimeout(() => { KFX.fly('hero_' + h.cls + '_jump', Hx(k), Bx(), { size: 110, arc: 120, dur: .4 }).then(() => KFX.boom(...Bx(), .7)); }, 700 + k * 110); }); } else if (u) KFX.cutin({ t: u.name + '！', sub: `${escapeHtml(teamName(i))}・${CLASSES[game.heroes[i].cls].name}的大招`, im: 'hero_' + game.heroes[i].cls + '_jump', col: TEAM_STYLES[i].dark, col2: TEAM_STYLES[i].color }); };
+showUltText = (t, c) => { if (FAST()) return; const u = game.active >= 0 ? ultOf(game.heroes[game.active]) : null, i = game.active; if (String(t).includes('合體技')) { KFX.cutin({ t: '合體技！', sub: '全隊一起進攻', im: '🌟', col: '#b47d26', ms: 700 }); game.heroes.forEach((h, k) => { if (!h.down) setTimeout(() => { KFX.fly('hero_' + h.cls + '_jump', Hx(k), Bx(), { size: 110, arc: 120, dur: .4 }).then(() => KFX.boom(...Bx(), .7)); }, 700 + k * 110); }); } else if (u) KFX.cutin({ t: u.name + '！', sub: `${escapeHtml(teamName(i))}・${CLASSES[game.heroes[i].cls].name}的大招`, im: 'hero_' + game.heroes[i].cls + '_jump', col: TEAM_STYLES[i].dark, col2: TEAM_STYLES[i].color }); };
 const lunge = i => go(heroEl(i), [{ translate: '0 0' }, { translate: '260px -20px', offset: .4 }, { translate: '0 0' }], { duration: 560 }), cast = i => go(heroEl(i), [{ translate: '0 0' }, { translate: '14px -16px' }, { translate: '0 0' }], { duration: 380 });
 const callM = (n, z = 150) => async i => { cast(i); KFX.ring(...Hx(i), '#b48ae8', 120, .5); const b = Bx(), h = Hx(i); await KFX.fly(n, h, [b[0] - 190, b[1]], { size: z, arc: 60, dur: .45 }); await KFX.fly(n, [b[0] - 190, b[1]], b, { size: z, arc: 40, dur: .22 }); KFX.boom(...b, .7); };
 const SKFX = {
@@ -3863,10 +3954,267 @@ const useItem0 = useItem; useItem = function (idx) {
 };
 const startGame0 = startGame; startGame = function (m) { startGame0(m); if (!game || game.over) return; SPRITES.boss_now = PIXEL.boss(game.boss.px); game.bag = [kRnd(ITEM_KEYS), kRnd(['potion', 'lens', 'bento'])]; renderAll(); if (!FAST()) { go(B0(), [{ translate: '600px 0' }, { translate: '0 0' }], { duration: 600, easing: 'cubic-bezier(.2,.9,.3,1)' }); KFX.shake(14, 600); } };
 const bossDefeated0 = bossDefeated; bossDefeated = function () { if (game.over || game.phase === 'dying') return; bossDefeated0(); if (FAST()) return; const p = Bx(); for (let k = 0; k < 6; k++) setTimeout(() => KFX.boom(p[0] + (Math.random() - .5) * 160, p[1] + (Math.random() - .5) * 120, .7 + Math.random() * .5), k * 180); setTimeout(() => KFX.confetti(), 900); };
-$('stage').insertAdjacentHTML; syncEmoji(); renderGroupSettings();
+
 KFIT.stage($('gameScreen')); KFIT.page($('menu'), $('menu').firstElementChild, 1240); KFIT.page($('rulesModal'), $('rulesModal').firstElementChild, 1040, .5); const projZoom0 = projZoom; projZoom = d => { projZoom0(d); KFIT.run(); };
 $('ruleItems').innerHTML = Object.values(ITEMS).map(x => `<span>${sprTag(x.icon.replace(/\uFE0F/g, ''), 22)}<span><b>${x.name}</b>：${x.desc}</span></span>`).join('');
 
+// =====================================================================
+//  魔王戰：每個職業 8 招，手上隨時有 5 招，用過就換一招新的；大招有兩種輪流出現
+// =====================================================================
+PXMAP['💢'] = PXMAP['💥'] || PXMAP['🔥'];
+SKILLS.warrior.push({ id: 'quake', icon: '🌋', name: '裂地斬', tier: 2, req: 'any', dmg: 6, exec: 4, desc: '6 傷害，魔王半血以下再 +4' }, { id: 'berserk', icon: '💥', name: '狂戰士', tier: 3, req: 'front', dmg: 14, self: 3, desc: '14 傷害，但自己扣 3 血' }, { id: 'banner', icon: '🚩', name: '戰旗', tier: 1, req: 'any', shieldSelf: 4, energyAll: 8, desc: '自己 4 點護盾，全隊能量 +8' });
+SKILLS.knight.push({ id: 'counter', icon: '⚔', name: '反擊架式', tier: 1, req: 'any', dmg: 3, shieldSelf: 4, desc: '3 傷害，自己得到 4 點護盾' }, { id: 'judge', icon: '🔨', name: '審判之錘', tier: 3, req: 'front', dmg: 9, daze: true, desc: '9 傷害，魔王下一擊減半' }, { id: 'oath', icon: '📜', name: '騎士誓言', tier: 2, req: 'any', healAll: 2, shieldLow: 5, desc: '全隊 +2 血，血最少的隊友 5 點護盾' });
+SKILLS.mage.push({ id: 'gale', icon: '🌪', name: '風刃亂舞', tier: 2, req: 'any', dmg: 2, hits: 4, desc: '4 道風刃，每道 2 傷害' }, { id: 'tide', icon: '🌊', name: '海嘯術', tier: 3, req: 'back', dmg: 10, daze: true, desc: '10 傷害，魔王下一擊減半' }, { id: 'focus', icon: '🌀', name: '魔力漩渦', tier: 1, req: 'any', dmg: 3, energySelf: 20, desc: '3 傷害，自己大招能量 +20' });
+SKILLS.healer.push({ id: 'feather', icon: '🪶', name: '天使羽毛', tier: 2, req: 'any', healAll: 2, energyAll: 10, desc: '全隊 +2 血、能量 +10' }, { id: 'sunray', icon: '☀', name: '太陽光', tier: 2, req: 'any', dmg: 5, healLow: 4, desc: '5 傷害，血最少的隊友 +4' }, { id: 'charm', icon: '🧿', name: '平安符', tier: 1, req: 'any', shieldAll: 2, desc: '全隊得到 2 點護盾' });
+SKILLS.archer.push({ id: 'flame', icon: '🔥', name: '火焰箭', tier: 2, req: 'any', dmg: 5, poison: 2, desc: '5 傷害，燒 2 次，每次 3 血' }, { id: 'frost', icon: '🧊', name: '冰霜箭', tier: 3, req: 'back', dmg: 5, freeze: true, desc: '5 傷害，魔王下次不能行動' }, { id: 'double', icon: '➹', name: '連環箭', tier: 1, req: 'any', dmg: 2, hits: 2, desc: '連射 2 箭，每箭 2 傷害' });
+SKILLS.ninja.push({ id: 'katon', icon: '🔥', name: '火遁術', tier: 2, req: 'any', dmg: 5, poison: 1, desc: '5 傷害，再燒 1 次 3 血' }, { id: 'tagbomb', icon: '💣', name: '爆裂符', tier: 3, req: 'any', dmg: 9, daze: true, desc: '9 傷害，魔王下一擊減半' }, { id: 'log', icon: '🪵', name: '替身術', tier: 1, req: 'any', dodge: true, selfHeal: 3, desc: '閃過下一次攻擊，自己回 3 血' });
+SKILLS.summoner.push({ id: 'sghost', icon: '👻', name: '幽靈搗蛋', tier: 1, req: 'any', dmg: 3, teamStress: -8, desc: '3 傷害，全隊恐懼 −8' }, { id: 'srobot', icon: '🤖', name: '機器人雷射', tier: 2, req: 'any', dmg: 7, pierce: true, desc: '7 傷害，不怕鐵甲' }, { id: 'sparty', icon: '🎉', name: '怪物派對', tier: 3, req: 'any', dmg: 4, teamUp: 2, desc: '4 傷害，每位站著的隊友再 +2' });
+const ULT2 = {
+  warrior: { name: '火山爆發', icon: '🌋', color: '#ff9a5a', dmg: 14, daze: 1, en: 10, desc: '14 傷害，魔王下一擊減半' }, mage: { name: '時間暫停', icon: '⏳', color: '#dcc4ff', dmg: 13, freeze: 1, desc: '13 傷害，魔王下次不能行動' }, archer: { name: '鳳凰之箭', icon: '🪶', color: '#ffb45a', dmg: 14, poison: 2, desc: '14 傷害，再燒 2 次，每次 3 血' },
+  knight: { name: '天空之城', icon: '🏰', color: '#7dd3fc', dmg: 9, sh: 4, desc: '9 傷害，全隊護盾 +4' }, healer: { name: '生命之樹', icon: '🌳', color: '#8ae05a', dmg: 8, heal: 6, desc: '8 傷害，全隊回 6 血、救起倒地的人' }, ninja: { name: '巨大手裡劍', icon: '⭐', color: '#d8dde6', dmg: 15, dodge: 1, desc: '15 傷害，還能閃過下一次攻擊' }, summoner: { name: '怪物大遊行', icon: '🎉', color: '#b8ffb0', dmg: 3, hits: 6, desc: '6 隻怪物輪流撞，每隻 3 傷害' }
+};
+const ultOf = h => h.alt ? ULT2[h.cls] : ULTS[h.cls];
+// 手上的 5 招：一定有不挑站位的 ★ 招式，治療師一定有「治療」
+const handOk = (cls, L) => L.some(s => s.req === 'any' && s.tier === 1) && L.filter(s => s.tier === 1).length >= 2 && L.filter(s => s.dmg).length >= 2 && (cls !== 'healer' || L.some(s => s.id === 'heal'));
+const skOf = (cls, id) => SKILLS[cls].find(s => s.id === id);
+const handOf = h => {
+  if (!h.hand || h.hand.length !== 5 || h.hand.some(id => !skOf(h.cls, id))) { let L; for (let k = 0; k < 200; k++) { L = [...SKILLS[h.cls]].sort(() => Math.random() - .5).slice(0, 5); if (handOk(h.cls, L)) break; } h.hand = L.sort((a, b) => a.tier - b.tier).map(s => s.id); h.fresh = ''; }
+  return h.hand.map(id => skOf(h.cls, id));
+};
+const swapSkill = (h, id) => {
+  const k = handOf(h).findIndex(s => s.id === id); if (k < 0) return; h.fresh = ''; const bench = SKILLS[h.cls].filter(s => !h.hand.includes(s.id)).sort(() => Math.random() - .5);
+  for (const s of bench) { const L = h.hand.slice(); L[k] = s.id; if (handOk(h.cls, L.map(x => skOf(h.cls, x)))) { h.hand = L; h.fresh = s.id; return; } }
+};
+Object.assign(SKFX, {
+  async quake(i) { cast(i); for (let k = 0; k < 5; k++) { const x = Hx(i)[0] + (Bx()[0] - Hx(i)[0]) * (k + 1) / 5; setTimeout(() => KFX.burst(x, Bx()[1] + 60, { cols: ['#f08a24', '#a0682e', '#ffd23f'], n: 26, up: 260, spd: 180 }), k * 70); } KFX.shake(20, 520); await kWait(420); KFX.boom(...Bx(), .9); },
+  async berserk(i) { KFX.ring(...Hx(i), '#ff5a4a', 160, .4); KSFX.charge(); await kWait(260); lunge(i); await kWait(220); KFX.slash(B0(), 6, '#ff6a5a'); KFX.shake(20, 450); await kWait(260); }, async banner(i) { cast(i); await KFX.drop('🚩', Hx(i), 120, .3); for (let k = 0; k < 3; k++) KFX.ring(...Hx(i), '#ffd23f', 360, .5, k * .12); await kWait(300); },
+  async counter(i) { KFX.ring(...Hx(i), '#7dd3fc', 120, .4); await kWait(200); return SKFX.slash(i); }, async judge(i) { cast(i); const b = Bx(); KFX.beam(b[0], -20, b[0], b[1], ['#fff3b0', '#ffd23f', '#fff'], 70, .4); await KFX.fly('🔨', [b[0], b[1] - 380], b, { size: 200, arc: 0, dur: .34 }); KFX.boom(...b, 1.1, ['#fff', '#ffd23f', '#f08a24']); KFX.shake(20, 420); }, async oath(i) { cast(i); KFX.fly('📜', Hx(i), [Hx(i)[0], Hx(i)[1] - 90], { size: 80, arc: 0, dur: .5 }); await kWait(420); game.heroes.forEach((h, k) => { if (!h.down) KFX.burst(...Hx(k), { cols: ['#ffd23f', '#fff'], n: 24, grav: -200 }); }); },
+  async gale(i) { cast(i); KFX.slash(B0(), 1, kRnd(['#b8ffe8', '#fff', '#a8e4ff'])); await KFX.fly('🌪', Hx(i), Bx(), { size: 70, arc: (Math.random() - .5) * 160, spin: 10, dur: .24 }); }, async tide(i) { cast(i); for (let k = 0; k < 5; k++) KFX.fly('🌊', [-120, Bx()[1] + 20], [Bx()[0] + 60, Bx()[1]], { size: 150 - k * 12, arc: 24 * (k % 3), dur: .62, delay: k * .06 }); KFX.shake(14, 800); await kWait(760); KFX.burst(...Bx(), { cols: ['#5aa7e0', '#a8e4ff', '#fff'], n: 80, spd: 380 }); }, async focus(i) { for (let k = 0; k < 4; k++) KFX.ring(...Hx(i), '#b48ae8', 170 - k * 34, .4, k * .08); await kWait(320); await KFX.fly('🌀', Hx(i), Bx(), { size: 80, arc: 50, spin: 14, dur: .36 }); KFX.boom(...Bx(), .6, ['#fff', '#dcc4ff', '#9b6ad8', '#5b3f8a']); },
+  async feather(i) { cast(i); KFX.rain('🪶', 18, 40, .9); await kWait(560); }, async sunray(i) { cast(i); const b = Bx(); KFX.fly('☀', [b[0] - 200, -80], [b[0] - 60, b[1] - 170], { size: 110, arc: 0, dur: .4 }); await kWait(380); KFX.beam(b[0] - 60, b[1] - 170, ...b, ['#fff3b0', '#ffd23f', '#fff'], 90, .6); await kWait(420); }, async charm(i) { cast(i); game.heroes.forEach((h, k) => { if (!h.down) { KFX.fly('🧿', Hx(i), Hx(k), { size: 46, arc: 90, dur: .4 }); } }); await kWait(480); },
+  async flame(i) { cast(i); await KFX.fly('➹', Hx(i), Bx(), { size: 64, arc: 20, dur: .3, trail: KFX.FIRE }); KFX.boom(...Bx(), .9); }, async frost(i) { cast(i); KSFX.freeze(); await KFX.fly('➹', Hx(i), Bx(), { size: 64, arc: 20, dur: .3, trail: KFX.ICE }); KFX.burst(...Bx(), { cols: KFX.ICE, n: 90, spd: 360, life: 1 }); }, async double(i) { return SKFX.shot(i); },
+  async katon(i) { cast(i); const b = Bx(); KFX.beam(...Hx(i), ...b, ['#ffd23f', '#f08a24', '#fff3b0'], 70, .5); await kWait(420); KFX.boom(...b, .9); }, async tagbomb(i) { cast(i); for (let k = 0; k < 4; k++) KFX.fly('📜', Hx(i), [Bx()[0] + (k - 1.5) * 46, Bx()[1] + (k % 2 ? 40 : -40)], { size: 44, arc: 60 + k * 20, dur: .34, delay: k * .06 }); await kWait(620); for (let k = 0; k < 4; k++) KFX.boom(Bx()[0] + (k - 1.5) * 46, Bx()[1] + (k % 2 ? 40 : -40), .55); KFX.shake(18, 450); await kWait(180); }, async log(i) { KFX.burst(...Hx(i), { cols: ['#d8dde6', '#9aa6b2'], n: 60, spd: 200 }); await KFX.drop('🪵', Hx(i), 80, .25); await kWait(260); },
+  sghost: callM('mon_ghost0', 130), async srobot(i) { cast(i); const h = Hx(i), b = Bx(), p = [h[0] + 70, h[1] - 90]; await KFX.fly('mon_robot0', [-160, p[1]], p, { size: 150, arc: 30, dur: .4 }); KFX.fly('mon_robot0', p, [p[0] + 1, p[1]], { size: 150, arc: 0, dur: .7 }); for (let k = 0; k < 3; k++) { KFX.beam(p[0] + 60, p[1], ...b, ['#7affe8', '#35c4d8', '#fff'], 30, .3); await kWait(150); } KFX.boom(...b, .8, ['#fff', '#7affe8', '#35c4d8', '#1a6a80']); }, async sparty(i) { cast(i); ['mon_slime0', 'mon_penguin0', 'mon_crab0', 'mon_ghost0', 'mon_treant0'].forEach((m, k) => KFX.fly(m, [-100, Bx()[1] + (k - 2) * 30], Bx(), { size: 110, arc: 70 + k * 26, dur: .5, delay: k * .09 }).then(() => KFX.burst(...Bx(), { cols: KFX.STAR, n: 20 }))); await kWait(900); KFX.confetti(60); }
+});
+// 傷害會看情況變化的招式
+const resolveAction2 = resolveAction; resolveAction = async function () { const c = game.cur; if (c && c.ok && (c.sk.exec || c.sk.teamUp)) { const k = c.sk; c.sk = Object.assign({}, k, { dmg: k.dmg + (k.exec && game.bossHp < game.bossMax / 2 ? k.exec : 0) + (k.teamUp ? k.teamUp * alive().length : 0) }); } return resolveAction2(); };
+const endHeroTurn2 = endHeroTurn; endHeroTurn = function () {
+  const c = game && game.cur; if (c && c.sk && !c.after2 && !game.over) { c.after2 = 1; const i = c.i, h = game.heroes[i], k = c.sk;
+    if (c.ok) { if (k.self && !h.down) { h.hp = Math.max(1, h.hp - k.self); fxOn($('spr' + i), `−${k.self}`, '#ff9a8a', 36); } if (k.energySelf) { h.energy = Math.min(100, h.energy + k.energySelf); fxOn($('spr' + i), `能量 +${k.energySelf}`, '#ffe14a', 32); } if (k.healLow) { const t = healTarget(); fxHeal($('spr' + t), '+' + healHero(t, k.healLow)); } }
+    swapSkill(h, k.id); }
+  endHeroTurn2();
+};
+const doUlt2 = doUlt; doUlt = async function (i) {
+  const h = game.heroes[i], G = game; if (!h.alt) { await doUlt2(i); if (game === G) h.alt = 1; return; }
+  const u = ULT2[h.cls]; h.energy = 0; h.ults++; game.phase = 'anim'; game.say = `${u.icon} ${escapeHtml(teamName(i))} 發動大招【${u.name}】！`; renderAll(); SFX.ult(); showUltText('', u.color); await wait(1000); if (game !== G || game.over) return; let d = 0, tot = 0; const F = FAST(), b = F ? [0, 0] : Bx();
+  if (!F) try {
+    if (h.cls === 'warrior') { KFX.shake(26, 1200); for (let k = 0; k < 6; k++) KFX.burst(b[0] + (k - 2.5) * 60, b[1] + 80, { cols: ['#fff3b0', '#ffd23f', '#f08a24', '#c43e2a'], n: 60, up: 620, spd: 260, grav: 700, life: 1.3, delay: k * .08 }); await kWait(620); KFX.boom(...b, 1.6); }
+    else if (h.cls === 'mage') { KFX.flash('#dcc4ff', .6); KFX.fly('⏳', b, [b[0], b[1] - 1], { size: 260, arc: 0, spin: 3, dur: 1 }); for (let k = 0; k < 5; k++) KFX.ring(...b, '#dcc4ff', 420 - k * 70, .6, k * .12); KSFX.freeze(); await kWait(1000); KFX.boom(...b, 1.2, ['#fff', '#dcc4ff', '#9b6ad8', '#5b3f8a']); }
+    else if (h.cls === 'archer') { await KFX.fly('🪶', Hx(i), b, { size: 170, arc: 120, dur: .6, trail: KFX.FIRE }); KFX.boom(...b, 1.6); KFX.flash('#ffb45a', .4); }
+    else if (h.cls === 'knight') { await KFX.drop('🏰', b, 300, .45); KFX.shake(26, 600); game.heroes.forEach((o, k) => { if (!o.down) KFX.ring(...Hx(k), '#7dd3fc', 110, .6); }); }
+    else if (h.cls === 'healer') { const g = [innerWidth * .3, Hx(i)[1]]; KFX.fly('🌳', [g[0], g[1] + 40], [g[0], g[1] - 30], { size: 240, arc: 0, dur: 1.1, grow: 1.4 }); game.heroes.forEach((o, k) => KFX.burst(...Hx(k), { cols: ['#b8ffb0', '#6abe30', '#fff'], n: 40, grav: -260, life: 1.2 })); await kWait(700); KFX.beam(g[0], g[1] - 60, ...b, ['#d0ffb0', '#6abe30', '#fff'], 60, .5); await kWait(400); }
+    else if (h.cls === 'ninja') { await KFX.fly('⭐', Hx(i), b, { size: 300, arc: 40, spin: 26, dur: .5 }); KFX.slash(B0(), 7, '#fff'); KFX.fly('⭐', b, [innerWidth + 200, b[1] - 60], { size: 300, arc: 0, spin: 26, dur: .4 }); await kWait(260); }
+  } catch (e) { console.warn(e); }
+  const M = ['mon_slime0', 'mon_penguin0', 'mon_robot0', 'mon_crab0', 'mon_golem0', 'mon_icedragon0'];
+  for (let k = 0; k < (u.hits || 1) && game.bossHp > 0; k++) { if (!F && u.hits) { await KFX.fly(M[k], [-140, b[1] + (k % 2 ? 40 : -30)], b, { size: 100 + k * 26, arc: 90, dur: .28 }); KFX.boom(...b, .5 + k * .1); } d = modDmg(u.dmg, true); hitBoss(d); tot += d; renderScene(); }
+  if (!F) hitText(tot, true); h.dmg += tot; const on = game.bossHp > 0;
+  if (on && u.daze) game.dazed = true; if (on && u.freeze) game.frozen = true; if (on && u.poison) game.poison = Math.min(5, (game.poison || 0) + u.poison); if (u.dodge) h.dodge = 1;
+  game.heroes.forEach((o, k) => { if (u.en) o.energy = Math.min(100, o.energy + u.en); if (u.heal) fxHeal($('spr' + k), '+' + healHero(k, u.heal)); if (u.sh && !o.down) { o.shield = Math.min(12, o.shield + u.sh); fxShield($('spr' + k)); h.shields += u.sh; } });
+  h.alt = 0; game.say = `${u.icon} ${u.name}造成 <b>${tot}</b> 傷害！`; renderAll(); await wait(600); if (game === G) endHeroTurn();
+};
+syncEmoji(); renderGroupSettings();
+
+</script>
+<script>
+window.SLOTMAX = 4; window.SLOTUNIT = "\u4f4d\u52c7\u8005";
+// 版面固定：空位補滿、點旁邊就收起小視窗
+(() => {
+  const M = window.SLOTMAX || 0;
+  if (M && typeof renderGroupSettings === 'function') {
+    const r0 = renderGroupSettings;
+    renderGroupSettings = function () {
+      r0.apply(this, arguments); const g = document.getElementById('groupNames'), have = g.querySelectorAll('input').length, one = g.firstElementChild;
+      const h = one ? one.offsetHeight : 0;
+      for (let i = have; i < M; i++) { const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = `＋ 第 ${i + 1} ${window.SLOTUNIT || '組'}`; if (h) b.style.height = h + 'px'; b.onclick = () => setGroupCount(i + 1); g.append(b); }
+    };
+    renderGroupSettings(); addEventListener('load', () => renderGroupSettings());
+  }
+  document.addEventListener('pointerdown', e => {
+    const k = document.querySelector('.nlxkey[open]'); if (k && !k.contains(e.target)) k.open = false;
+    const t = document.getElementById('timePanel'); if (t && !t.classList.contains('hidden') && !t.parentElement.contains(e.target) && typeof toggleTimePanel === 'function') toggleTimePanel();
+  });
+})();
+</script>
+<script>
+// =====================================================================
+//  出題引擎（所有題庫遊戲共用）
+//  ‧出題先用最聰明的免費模型（Gemini 3.8 Flash → 4 Hydrogen → 3.6 Flash），免費次數用完才換 Flash-Lite，過了重算時間會自動換回來
+//  ‧每一題先抽好「題型＋情境」再請 AI 寫，題目才不會每次都長得一樣
+//  ‧教材切段輪流出題；出過的知識點記在電腦裡，換一批題庫也不會再考一次
+//  ‧補題看的是「還沒出過的題目」剩幾題，補進來的新題會先出
+// =====================================================================
+(() => {
+  const RD = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, WR = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  const NAME = { 'gemini-3.8-flash': 'Gemini 3.8 Flash', 'gemini-4-hydrogen': 'Gemini 4 Hydrogen', 'gemini-3.6-flash': 'Gemini 3.6 Flash', 'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite', 'gemini-3.1-flash-lite': 'Gemini 3.1 Flash-Lite', 'gemini-flash-latest': 'Gemini Flash（最新版）', 'gemini-flash-lite-latest': 'Gemini Flash-Lite（最新版）' };
+  const ROLE = {
+    make: ['gemini-3.8-flash', 'gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest'],
+    check: ['gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash', 'gemini-flash-lite-latest'],
+    check2: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.6-flash', 'gemini-4-hydrogen']
+  };
+  const lite = m => /lite/.test(m), CK = 'nl_gm_cool_v1', noThink = new Set(); let role = 'make', used = '';
+  // 每日免費次數在美國太平洋時間半夜重算
+  const toReset = () => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()), n = t => +p.find(x => x.type === t).value; return ((24 - n('hour')) * 60 - n('minute') + 2) * 60000; };
+  const cool = (m, ms, day) => { const C = RD(CK, {}); C[m] = [Date.now() + ms, day ? 1 : 0]; WR(CK, C); }, coolOf = m => { const c = RD(CK, {})[m]; return c && c[0] > Date.now() ? c : null; };
+  async function ask(model, text, level) {
+    const cfg = { responseMimeType: 'application/json' }; if (!noThink.has(model)) cfg.thinkingConfig = { thinkingLevel: level };
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 110000); let r;
+    try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify({ contents: [{ parts: [{ text }] }], generationConfig: cfg }) }); }
+    catch (e) { return e.name === 'AbortError' ? { status: 408, msg: `${NAME[model] || model} 太久沒回應` } : { status: 0, msg: '網路連不到 Gemini（可能被學校網路/防火牆擋住，或目前離線）' }; } finally { clearTimeout(tm); }
+    const d = await r.json().catch(() => ({})); if (r.ok) return { ok: 1, text: (d.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('') };
+    return { status: r.status, msg: d.error?.message || `HTTP ${r.status}`, why: JSON.stringify(d.error || {}) };
+  }
+  const call0 = callGeminiRaw;
+  callGeminiRaw = async function (text, retries = 3, quiet = false, deep = false) {
+    if (provider !== 'gemini') return call0(text, retries, quiet, deep); if (!apiKey) throw new Error('請先在上方框框中輸入或貼上 Gemini API Key！');
+    const R = role; role = 'make'; const L = ROLE[R], say = (a, b) => { if (!quiet && typeof showLoadingIfOpen === 'function') showLoadingIfOpen(a, b); }; let last = '', limited = false, daily = false;
+    for (let round = 0; round < 3; round++) {
+      for (const m of L) {
+        const c = coolOf(m); if (c) { limited = true; if (c[1]) daily = true; continue; }
+        for (let i = 0; i < 2; i++) {
+          const res = await ask(m, text, lite(m) ? 'low' : 'medium');
+          if (res.ok) { if (!res.text) { last = 'AI 沒有回傳內容（可能被安全過濾擋下），請換個主題或教材再試。'; break; } workingModel = m; if (R === 'make') used = m; return res.text; }
+          last = res.msg; const d = (res.why || '') + res.msg;
+          if (/API_KEY_INVALID|API key not valid/i.test(d) || res.status === 401) throw new Error('API Key 無效：請重新複製完整的 Gemini Key（AIza 開頭）。');
+          if (res.status === 403) throw new Error('這把 API Key 沒有權限（可能被停用、限制了網域，或專案未開通）。原始訊息：' + res.msg);
+          if (res.status === 0) throw new Error(res.msg);
+          if (res.status === 400 && /thinking/i.test(d) && !noThink.has(m)) { noThink.add(m); i--; continue; }
+          if (res.status === 429) { limited = true; const day = /per ?day/i.test(d) || /limit: 0\b/.test(d); if (day) { daily = true; cool(m, toReset(), 1); } else { const s = /retryDelay\W+(\d+)/.exec(d); cool(m, Math.min(70, (s ? +s[1] : 30) + 2) * 1000); } break; }
+          if (res.status === 404) { cool(m, 3 * 864e5); break; }
+          if (res.status >= 500 && i === 0) { say('伺服器忙碌中...', '等一下自動再試'); await new Promise(r => setTimeout(r, 2500)); continue; }
+          if (res.status >= 500 || res.status === 408) cool(m, 60000); break;
+        }
+      }
+      // 只是一分鐘內用太多次：等一下就好；今天的次數都用完就不等
+      const w = L.map(coolOf).filter(c => c && !c[1] && c[0] - Date.now() < 75000).map(c => c[0] - Date.now()); if (!w.length || round === 2 || round === 1 && retries < 2) break;
+      const s = Math.max(2, Math.ceil(Math.min(...w) / 1000) + 1); say('AI 額度暫時用完，等一下自動再試', `等待 ${s} 秒`); if (!quiet) window.__nlNote = '　額度暫時用完，等一下自動再試'; await new Promise(r => setTimeout(r, s * 1000)); window.__nlNote = '';
+    }
+    if (limited) throw new Error(`Gemini 的免費額度用完了（${daily && !L.some(m => { const c = coolOf(m); return c && !c[1]; }) ? '今天的次數到上限，台灣時間每天下午三、四點會重新計算' : '短時間內用太多次，等一兩分鐘再試'}）。\n\n急著用的話，可以先玩「內建題目」，或到題庫中心「貼上題目」，都不用 AI。`);
+    throw new Error('所有模型都連線失敗。最後的錯誤訊息：' + last);
+  };
+  // ---------- 出過的知識點：每份教材各記一本，換題庫也留著 ----------
+  const HK = 'nl_hist_v1', labOf = s => s.name || s.topic || '';
+  const histOf = s => (RD(HK, {})[labOf(s)] || { L: [] }).L;
+  const remember = (s, qs) => { const H = RD(HK, {}), k = labOf(s), o = H[k] || { L: [] }; o.at = Date.now(); o.L.push(...qs.map(q => [String(q.q).slice(0, 60), String(q.options[q.answer] || '').slice(0, 20), String(q.point || '').slice(0, 20)])); o.L = o.L.slice(-400); H[k] = o; const K = Object.keys(H); if (K.length > 10) K.sort((a, b) => H[a].at - H[b].at).slice(0, K.length - 10).forEach(x => delete H[x]); WR(HK, H); };
+  const again = (s, q) => histOf(s).some(h => { const m = NLB.sim(h[0], q.q); return m > .78 || m > .5 && NLB.sim(h[1] + '答', String(q.options[q.answer]) + '答') > .7; });
+  // ---------- 題型和情境 ----------
+  const KIND = {
+    1: ['給一個生活情境，選出它用到哪個概念', '給三條線索，猜出是什麼', '四個例子裡，哪一個才是真的符合這個概念', '四個說法裡，哪一個是對的', '四個裡面哪一個和其他三個不同類', '看圖說故事般描述一個畫面，問接下來最可能發生什麼', '把課本概念換成學生自己的話，選出意思一樣的', '某個東西或做法的用途，為什麼需要它'],
+    2: ['給一個現象，推出最可能的原因', '只改變一個條件，預測結果會怎樣', '一位同學說了自己的想法，找出他哪裡想錯了', '兩個東西或兩種做法，比較關鍵的不同', '把步驟排出正確順序', '找反例：哪一個例子可以證明這句話不對', '類比：甲和乙的關係，就像丙和誰', '兩位同學意見不同，誰說得對、理由是什麼', '如果少了其中一樣，會發生什麼事', '同一個道理，換到另一個場合還成立嗎'],
+    3: ['題目附上 3～4 筆小數據，比較後下結論', '公平實驗：要證明一件事，應該只改變哪個條件', '偵探題：給幾條線索，倒推發生了什麼事', '給 2～3 個條件，選出最符合全部條件的做法', '兩步推理：先算出或判斷一件事，再用它回答問題', '評估方案：哪一個方法最能解決問題，理由也要對', '把學過的道理用到課本沒寫過的新情況', '有一個結論，選出最能支持它的證據', '找出一段推論裡跳過或錯掉的那一步', '如果結果和預期不同，最可能是哪裡出問題']
+  };
+  const PLACE = ['夜市', '便利商店', '運動會', '露營', '颱風天', '搭高鐵', '校園菜圃', '照顧寵物', '廚房煮飯', '騎腳踏車', '游泳池', '圖書館', '科展', '資源回收', '打棒球', '海邊淨灘', '過年', '園遊會', '爬山', '公車上', '洗衣服', '下雨的操場', '看牙醫', '水族館', '停電的晚上', '做蛋糕', '放風箏', '校外教學', '設計電玩關卡', '太空站', '古時候的村子', '農場', '蓋房子的工地', '買球鞋', '班級選舉', '整理房間', '拍影片', '學校午餐', '交換禮物', '迷路的時候', '動物園', '修理玩具', '夏天的冷飲店', '寒流來襲', '搬家', '種多肉植物', '疊積木', '玩桌遊'];
+  const bagOf = {}, deal = (k, A, n) => { const o = []; while (o.length < n) { if (!bagOf[k] || !bagOf[k].length) bagOf[k] = [...A].sort(() => Math.random() - .5); o.push(bagOf[k].pop()); } return o; };
+  const plan = (t, n) => { const K = deal('k' + t, KIND[t], n), P = deal('p', PLACE, n); return K.map((k, i) => `${i + 1}. ${k}${i % 3 === 2 ? '' : `（情境可用：${P[i]}）`}`).join('\n'); };
+  // 教材切段：挑最少用過的幾段，三種難度、每一批都從不同地方出題
+  const focus = s => { if (s.type !== 'pdf' || !s.text) return ''; const Z = 700, n = Math.ceil(s.text.length / Z); if (n < 5) return ''; const F = RD('nl_focus_v1', {}), k = labOf(s) + n, C = F[k] || {}; const I = [...Array(n).keys()].sort((a, b) => (C[a] || 0) - (C[b] || 0) || Math.random() - .5).slice(0, 4); I.forEach(i => C[i] = (C[i] || 0) + 1); F[k] = C; const K = Object.keys(F); if (K.length > 12) delete F[K[0]]; WR('nl_focus_v1', F); return `\n\n【這一批優先從下面幾段找題材】（其他段落當參考）\n${I.sort((a, b) => a - b).map(i => '◆ ' + s.text.slice(i * Z, i * Z + Z).trim()).join('\n')}`; };
+  TIERS[1].n = 12; TIERS[2].n = 14; TIERS[3].n = 12;
+  TIERS[1].desc = '懂不懂概念：上過課、聽懂道理的學生可以答對，但要「認得出、分得清」，不是背一句定義。'; TIERS[2].desc = '會不會想：要先理解概念，再想一步（推原因、預測、比較、找錯誤）才答得出來。只靠記憶就能答的，不能放在這一級。'; TIERS[3].desc = '能不能用：要讀懂題目給的條件或資料，經過兩步推理才能答對，或把道理用到新情況。難，但用這個年級學過的東西就想得出來。';
+  buildTierPrompt = function (src, tier, n) {
+    const { grade, extend } = getQuizSettings(), G = GRADE_NAMES[grade], T = TIERS[tier], who = `台灣國小${G}年級學生`, seen = new Set(), av = [];
+    [...histOf(src).map(h => h[2] || h[0]), ...NLB.avoid([]).split('\n').map(x => x.replace(/^- /, ''))].reverse().forEach(x => { const k = String(x).slice(0, 30); if (k && !seen.has(k) && av.length < 220) { seen.add(k); av.push(k); } });
+    const rule = `\n\n【難度：${T.name}】${T.desc}\n【出題範圍】${src.type === 'pdf' ? tierExtendRule(tier, extend, G) : `source 一律填 "課本"。${extend >= 7 ? '可以多出一些課本以外、和這個主題相關的有趣知識（仍要公認正確）。' : ''}`}
+
+【這一批的藍圖】照順序出 ${n} 題，每題用指定的題型；情境不適合這個單元就換一個自然的，不要硬湊。題型不適合這個科目時，換成最接近、同樣需要思考的題型，不可以退回考背誦：
+${plan(tier, n)}
+
+【讓題目新鮮】
+- 每題考不同的知識點；同一個名詞最多當一次正確答案。題目的開頭和問法要有變化，「下列何者正確」這類問法整批最多 1 題。
+- 先想「學生最容易想錯的地方」，把它做成錯誤選項。三個錯誤選項都要像真的會有人選，長度和正確選項差不多，不能一看就知道是錯的。
+- 題目不可以直接把答案講出來，也不可以從選項的長短、用字猜到答案。
+
+【考思考，不考死背】
+- 每題都要能用學過的概念「想出來」。不考課文、實驗、圖表裡的特定數字、年份、人名、地名，也不考課本某個例子的細節。
+- 需要數字時，把數據直接寫進題目，讓學生算或推。
+  ✗「實驗中小車滑行了幾公分？」 ✓「小明把斜坡墊高後，小車滑得更遠。他想讓小車再更遠，最該試哪個方法？」
+  ✗「蒸發是什麼意思？」 ✓「同樣一杯水，倒進盤子比留在杯子裡更快不見，最可能的原因是？」
+
+【品質要求】
+- 繁體中文、台灣用語，用字符合${G}年級程度。年級程度：${GRADE_GUIDE[grade]}${tier > 1 ? `\n- 需要交代情境或數據時，題目可以比上面的字數長一些，但不要超過 ${[0, 35, 45, 55, 70, 80, 90][grade]} 字，每句話都要短。` : ''}
+- 不考${G}年級還沒學過的概念或專有名詞（教材內文有寫到的除外）。
+- 只有一個正確答案，不可以有兩個都算對。避免「以上皆是」「以上皆非」和否定句問法。
+- 計算題自己先驗算一次，確定答案在選項裡。
+- explanation 用一句話說出「為什麼」，讓答錯的學生看得懂。
+- 每題加一個 "point" 欄位，用 15 字以內寫這題考的知識點。`;
+    const avoid = av.length ? `\n\n【以下知識點已經考過】請考別的知識點，或從完全不同的角度問，不可以換句話說再考一次：\n${av.join('、')}` : '';
+    if (src.type === 'pdf') return extend === 9 ? `以下是課本某個單元的內文。請先整理出這個單元的主題和重要概念（不用輸出），再依照這些主題，為${who}出 ${n} 道四選一的「課外延伸」選擇題。\n\n【課本單元內文（只用來確定主題範圍）】\n${src.text}${rule}${avoid}\n\n${JSON_FORMAT}` : `你是很會出題的國小老師，出的題目讓學生覺得有趣、需要動腦。請根據以下教材內文，為${who}出 ${n} 道四選一選擇題。\n\n【教材內文】\n${src.text}${focus(src)}${rule}${avoid}\n\n${JSON_FORMAT}`;
+    return `你是很會出題的國小老師，出的題目讓學生覺得有趣、需要動腦。請針對主題「${src.topic}」，為${who}設計 ${n} 道四選一單選題。${rule}${avoid}\n\n${JSON_FORMAT}`;
+  };
+  // ---------- 審題：兩個不同的模型各做一次，兩邊都答對才留下 ----------
+  verifyQuestions = async function (questions, quiet, tier = 1) {
+    const { grade } = getQuizSettings(), G = GRADE_NAMES[grade];
+    const askV = async (perm, r) => {
+      const list = questions.map((q, i) => ({ id: i, q: q.q, options: perm[i].map(k => q.options[k]) }));
+      const prompt = `你是嚴謹的國小${G}年級審題老師。請獨立作答下列四選一題目（依公認正確、教科書等級的知識判斷，不要猜出題者的意思），並逐題檢查品質。
+對每一題回報（請先想清楚再回答）：
+- why：用一句話寫出你的解題理由（30 字內）
+- best：你認為唯一正確的選項索引（0~3）
+- ok：true 代表事實正確、只有一個正確答案、沒有爭議；只要有任何疑慮（事實可能錯誤、兩個以上選項都說得通、題意不清、數字或單位有誤、超出${G}年級程度、用字太難）就填 false
+- rote：true 代表這題只能靠「背課本的特定細節」才答得出來（課文或實驗裡的數字、年份、名稱），用學過的概念和題目給的資訊想不出來；能用道理推出來的，填 false
+- think：1 代表看過就會、不用想；2 代表要理解後想一步；3 代表要讀資料或經過兩步推理
+- fix：只有在題目或選項有錯字、簡體字、標點錯誤、語句不通順時才給，格式 {"q":"修正後的題目","options":["…","…","…","…"]}，選項順序和意思都不能改；沒有問題就不要給
+- 年級程度參考：${GRADE_GUIDE[grade]}
+
+題目：
+${JSON.stringify(list)}
+
+請嚴格以 JSON 格式輸出：{"results":[{"id":0,"why":"……","best":1,"ok":true,"rote":false,"think":2}]}`;
+      role = r; const parsed = parseJsonLoose(await callGeminiRaw(prompt, 3, quiet, true));
+      const results = (Array.isArray(parsed) ? parsed : (parsed.results || Object.values(parsed).find(Array.isArray) || [])).filter(x => x && x.id !== undefined && x.best !== undefined); if (results.length < questions.length / 2) throw new Error('審題結果格式不符'); return new Map(results.map(x => [Number(x.id), x]));
+    };
+    const id4 = questions.map(() => [0, 1, 2, 3]), mix = questions.map(() => [0, 1, 2, 3].sort(() => Math.random() - .5));
+    const pa = askV(id4, 'check'), pb = askV(mix, 'check2').catch(e => { console.warn('第二次審題失敗，只用第一次的結果', e); return null; }), [a, b] = await Promise.all([pa, pb]), kept = [];
+    questions.forEach((q, i) => {
+      const r = a.get(i); if (!r || r.ok !== true || r.rote === true || Number(r.best) !== q.answer) return; let r2 = null; if (b) { r2 = b.get(i); if (!r2 || r2.ok !== true || r2.rote === true || mix[i][Number(r2.best)] !== q.answer) return; }
+      if (tier > 1 && Number(r.think) === 1 && (!r2 || Number(r2.think) === 1)) return;   // 不用想就會的，不放進 ★★ 和 ★★★
+      let out = q; const f = r.fix; if (f && typeof f.q === 'string' && f.q.trim() && NLB.sim(f.q, q.q) > .6) { const op = Array.isArray(f.options) && f.options.length === 4 && f.options.every((o, k) => typeof o === 'string' && o.trim() && NLB.sim(o, q.options[k]) > .4) ? f.options : q.options; out = NLB.clean(Object.assign({}, q, { q: f.q, options: op })); }
+      kept.push(out);
+    });
+    return { kept, removed: questions.length - kept.length };
+  };
+  makeTier = async function (src, tier, n, report, quiet) {
+    role = 'make'; const got = NLB.dedupe(normalizeQuestions(parseJsonLoose(await callGeminiRaw(buildTierPrompt(src, tier, n), 3, quiet))), typeof bankAll !== 'undefined' ? bankAll : null), raw = got.filter(q => !again(src, q));
+    if (!raw.length) return { qs: [], removed: 0, checked: true }; previousQs.push(...raw.map(q => q.q)); remember(src, raw); report(tier, '審題中');
+    try { const { kept, removed } = await verifyQuestions(raw, quiet, tier); return { qs: kept, removed, checked: true }; } catch (e) { console.warn('審題失敗，保留原題', e); return { qs: raw, removed: 0, checked: false }; }
+  };
+  // ---------- 背景補題 ----------
+  const demoNow = () => typeof isDemoBank !== 'undefined' && isDemoBank, unT = t => (bank[t] || []).filter(q => !NLB.seen(q)).length;
+  unusedCount = () => unT(1) + unT(2) + unT(3);
+  let busy = false;
+  topUpBank = async function () {
+    if (busy || !lastSource || lastSource.own || demoNow() || !apiKey || unusedCount() >= 15 || Date.now() - (window.__nlTopT || 0) < (window.__nlTopGap || 45000)) return;
+    busy = true; window.__nlTopT = Date.now(); const src = lastSource, tiers = [1, 2, 3].sort((a, b) => unT(a) - unT(b)).slice(0, 2); tell();
+    try {
+      const rs = await Promise.all(tiers.map(t => makeTier(src, t, 10, () => { }, true).catch(e => { console.warn(e); return { qs: [] }; }))); if (lastSource !== src) return; let add = 0;
+      rs.forEach((r, i) => { const t = tiers[i]; bank[t] = NLB.fresh([...bank[t], ...r.qs.sort(() => Math.random() - .5)]); bankAll[t].push(...r.qs); if (bankAll[t].length > 90) bankAll[t] = NLB.fresh(bankAll[t]).slice(-90); add += r.qs.length; });
+      window.__nlTopGap = add < 3 ? Math.min(600000, (window.__nlTopGap || 45000) * 2) : 45000; NLB.save(src, bankAll); if (add) toast(`📚 AI 補了 ${add} 題新題目，接下來會先出新題`, '#34d399');
+    } finally { busy = false; tell(); }
+  };
+  const tell = () => { try { if (typeof NLX !== 'undefined') NLX.render(); } catch (e) { } };
+  window.NLAI = { get busy() { return busy; }, used: () => NAME[used] || used, lite: () => lite(used), ROLE, coolOf, histOf, plan };
+  // 需要思考的題目多給一點時間
+  if (typeof timeFor === 'function') timeFor = v => QUESTION_TIME + (v === 3 ? 10 : v === 2 ? 5 : 0);
+  // ---------- 畫面：用哪個模型出的、全部換新題、進來就補 ----------
+  const line = () => provider === 'gemini' && used ? `出題：${NAME[used] || used}${lite(used) ? '（今天較聰明的模型免費次數用完了，下午三、四點後會重算）' : ''}` : '';
+  if (typeof showReady === 'function') { const f = showReady; showReady = (a, b) => f(a, b + (line() ? `<br>${line()}` : '')); }
+  if (typeof showSuccessPrompt === 'function') { const f = showSuccessPrompt; showSuccessPrompt = (a, b) => f(a, b + (line() ? `\n${line()}` : '')); }
+  const hook = () => {
+    const row = document.querySelector('.nlxrow'), box = document.getElementById('nlxBank'); if (!row || !box || document.getElementById('nlxNew')) return;
+    const B = document.createElement('button'); B.type = 'button'; B.id = 'nlxNew'; B.innerHTML = '🔄 全部換新題'; B.onclick = () => { saveApiKeyFromModal(); if (!apiKey) return alert('要先設定 AI 金鑰，才能請 AI 出新題。'); (typeof regenerateBank === 'function' ? regenerateBank : regenerateQuestions)(); }; row.append(B);
+    const paint = () => { B.style.visibility = lastSource && !lastSource.own && !demoNow() ? '' : 'hidden'; const e = box.lastElementChild; if (busy && e && lastSource && !demoNow()) e.textContent = 'AI 正在補新題，可以先開始玩'; };
+    new MutationObserver(paint).observe(box, { childList: true }); paint();
+  };
+  hook(); addEventListener('load', hook); setTimeout(hook, 600);
+  setTimeout(() => { if (typeof NLX !== 'undefined') try { topUpBank(); } catch (e) { } }, 1800);
+})();
 </script>
 </body>
 </html>

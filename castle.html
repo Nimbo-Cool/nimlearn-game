@@ -114,7 +114,7 @@
     </style>
 <style>
 /* ===== 課堂遊戲像素介面（和鍵盤勇者同一套） ===== */
-:root{--ink:#2b1d14;--paper:#f4e4c1;--paper2:#dcc193;--hi:#fff8e6;--card:#f4e4c1;--line:#cbb48e;--yel:#e8b04a;--grn:#7cc456;--blu:#5aa7e0;--pink:#e0675a;--mut:#6b5237;--night:#1a1220}
+:root{--ink:#2b1d14;--paper:#f4e4c1;--paper2:#dcc193;--hi:#fff8e6;--card:#f4e4c1;--line:#cbb48e;--yel:#e8b04a;--grn:#7cc456;--blu:#5aa7e0;--pink:#c9412f;--mut:#574030;--night:#1a1220}
 html{background:#1a1220}
 body,button,input,select,textarea{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Heiti TC",sans-serif!important}
 .spr{image-rendering:pixelated;display:inline-block;width:auto;flex:none}
@@ -123,7 +123,7 @@ body,button,input,select,textarea{font-family:"Microsoft JhengHei","PingFang TC"
 .kbtn{font-weight:900;color:var(--ink);background:#e8b04a;border:4px solid var(--ink);box-shadow:inset -4px -4px 0 #b47d26,inset 4px 4px 0 #ffe3a3;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:0;padding:0 16px;white-space:nowrap;user-select:none}
 .kbtn:hover:not(:disabled){filter:brightness(1.07)}.kbtn:active:not(:disabled){transform:translateY(2px)}
 .kbtn.g{background:#7cc456;box-shadow:inset -4px -4px 0 #4e8a31,inset 4px 4px 0 #b8ef90}
-.kbtn.r{background:#e0675a;box-shadow:inset -4px -4px 0 #a8433a,inset 4px 4px 0 #ffa79c;color:#fff}
+.kbtn.r{background:#c9412f;box-shadow:inset -4px -4px 0 #872618,inset 4px 4px 0 #ff9483;color:#fff}
 .kbtn.b{background:#5aa7e0;box-shadow:inset -4px -4px 0 #3a77a8,inset 4px 4px 0 #a9d8ff}
 .kbtn.p{background:#b48ae8;box-shadow:inset -4px -4px 0 #7a55b0,inset 4px 4px 0 #dcc4ff}
 .kbtn.w{background:#fff8e6;box-shadow:inset -4px -4px 0 #dcc193,inset 4px 4px 0 #fff}
@@ -137,10 +137,11 @@ body,button,input,select,textarea{font-family:"Microsoft JhengHei","PingFang TC"
 .kbar small{font-size:12px;color:#a8947a;font-weight:800;white-space:nowrap}
 .kbar .sp{flex:1}
 .kbar button,.kbar a{height:40px;min-width:44px;font-size:15px;font-weight:900;padding:0 10px;color:var(--ink)!important;background:#f4e4c1;border:3px solid #0d0912;box-shadow:inset -3px -3px 0 #dcc193,inset 3px 3px 0 #fff8e6;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;white-space:nowrap;border-radius:0;cursor:pointer}
-.kbar button:active,.kbar a:active{transform:translateY(2px)}.kbar .end{background:#e0675a;box-shadow:inset -3px -3px 0 #a8433a,inset 3px 3px 0 #ffa79c;color:#fff!important}
+.kbar button:active,.kbar a:active{transform:translateY(2px)}.kbar .end{background:#c9412f;box-shadow:inset -3px -3px 0 #872618,inset 3px 3px 0 #ff9483;color:#fff!important}
 .kbar .hidden{display:none!important}.kbar .zl{width:52px;text-align:center;font-size:14px;color:#f4e4c1}
 /* 特效層 */
 .kfx{position:fixed;inset:0;width:100vw;height:100vh;z-index:9000;pointer-events:none;image-rendering:pixelated}
+.kedge{position:fixed;inset:0;z-index:8985;pointer-events:none;box-shadow:inset 0 0 0 10px var(--c),inset 0 0 0 22px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 90px 20px color-mix(in srgb,var(--c) 55%,transparent)}
 .kflash{position:fixed;inset:0;z-index:8990;pointer-events:none}
 .kftxt{position:fixed;z-index:9010;pointer-events:none;font-weight:900;white-space:nowrap;text-shadow:3px 3px 0 #1a1020,-3px 3px 0 #1a1020,3px -3px 0 #1a1020,-3px -3px 0 #1a1020,0 5px 0 #1a1020;transform:translate(-50%,-50%);line-height:1.15;text-align:center}
 .kcut{position:fixed;inset:0;z-index:8995;pointer-events:none;display:flex;align-items:center;overflow:hidden;animation:kcF .12s}
@@ -205,6 +206,56 @@ body,button,input,select,textarea{font-family:"Microsoft JhengHei","PingFang TC"
 
 /* 提示框只釘在上面，高度跟著文字 */
 #toast{bottom:auto!important;height:auto!important}
+
+/* ===== 版面固定：展開、換人數、公布答案都不會推動別的東西 ===== */
+/* 金鑰、答題時間：浮在上面的小視窗，不撐開紙板 */
+.nlx .nlxkey{position:relative}.nlx .nlxkey[open]>div{position:absolute;left:-6px;right:-6px;bottom:100%;margin:0 0 8px!important;z-index:40;background:#fff8e6;border:4px solid var(--ink);box-shadow:0 0 0 4px #e8b04a,0 10px 0 4px #0005;padding:14px 16px}
+div:has(>#timePanel){position:relative}#timePanel:not(.hidden){position:absolute;left:0;right:0;bottom:100%;margin:0 0 8px!important;z-index:40;background:#fff8e6;border:4px solid var(--ink);box-shadow:0 0 0 4px #e8b04a,0 10px 0 4px #0005;padding:12px 14px}
+.nlx .nlxcard{position:relative}.nlx .nlxcard:has(.nlxkey[open]),.nlx .nlxcard:has(#timePanel:not(.hidden)){z-index:30}
+.nlx .nlxbank #nlxBank{height:104px;min-height:0!important;overflow:hidden}#keyLabel{display:block;min-height:20px}
+/* 還沒加入的組：留一個虛線空位，點一下就加到這一組 */
+.nlx #groupNames .slot{width:100%;border:3px dashed var(--line)!important;background:none!important;box-shadow:none!important;color:var(--mut)!important;font-weight:900;font-size:14px;display:flex!important;align-items:center;justify-content:center;cursor:pointer;padding:0!important;min-height:0}
+.nlx #groupNames .slot:hover{background:#fff8e6!important}.nlx #timeEstimate{min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbar #roundInfo{min-width:104px;text-align:center}#projLabel{flex:none}
+#openBtn.hidden,#nextBtn.hidden{display:inline-flex!important;visibility:hidden}
+
+/* ===== 清晰度：每一塊字和底色至少 4.5 倍對比，最小的字也放大 ===== */
+.nlx [class*="text-emerald-"]:not(button),.nlx [class*="text-green-"]:not(button){color:#17602e!important}
+.nlx [class*="text-amber-"]:not(button),.nlx [class*="text-yellow-"]:not(button),.nlx [class*="text-orange-"]:not(button){color:#7d4700!important}
+.nlx [class*="text-red-"]:not(button),.nlx [class*="text-rose-"]:not(button){color:#a01f29!important}
+.nlx [class*="text-sky-"]:not(button),.nlx [class*="text-indigo-"]:not(button),.nlx [class*="text-blue-"]:not(button){color:#1b519f!important}
+.nlx [class*="text-fuchsia-"]:not(button),.nlx [class*="text-purple-"]:not(button){color:#67309a!important}
+.nlx [class*="text-slate-6"]{color:var(--mut)!important}
+.nlx #nlxKeySt.no2{color:#a01f29!important}.nlx #nlxKeySt{font-size:15px}.nlx #nlxBank .d,.nlx #nlxBank p,.nlx #nlxBank small{color:#46536b}
+.nlx .nlxcard .text-xs{font-size:16px!important;line-height:1.35}.nlx .nlxcard .text-\[11px\],.nlx .nlxcard .text-\[10px\]{font-size:15px!important;line-height:1.35}.nlx .nlxcard .text-sm{font-size:17px!important}.nlx .nlxcard .opacity-70,.nlx .nlxcard .opacity-80{opacity:1!important}
+.nlx .nlxcard p,.nlx .nlxcard label{opacity:1!important}.nlx .nlxcard button.text-xs{font-size:17px!important}
+.nlx .nlcredit,.nlx .kfoot,.nlx .nlcredit *{font-size:15px!important;color:#e2cfa8!important}.kbar small{color:#d3bf9a;font-size:13px}
+.nlx #rankList .text-xs{font-size:15px!important}.nlx #rankList .text-sm{font-size:16px!important}.nlx #reviewList .text-\[10px\],.nlx #reviewList .text-\[11px\],.nlx #reviewList .text-xs{font-size:15px!important}
+.nlx #resultExtra .text-sm{font-size:17px!important}.nlx input::placeholder{color:#6f6553!important;opacity:1}
+#reviewList>.text-center,#reviewList>p{background:var(--paper);border:4px solid var(--ink);padding:36px 20px!important;color:var(--ink)!important}
+/* 不能按、已經排除的選項：改用淡底深字，不再整塊變透明 */
+.kbtn:disabled{filter:none;opacity:1;background:#c4b8a4;color:#4b3e30;box-shadow:inset -4px -4px 0 #a3967f,inset 4px 4px 0 #ddd3c2}
+.opt-out:not(.opt-reveal),.opt-dim:not(.opt-reveal):not(.opt-wrong),.qops .gone:not(.opt-reveal),#qOpts .opacity-40,.ro.dim{opacity:1!important;filter:none!important;background:#cbbfa8!important;color:#4b3e30!important;box-shadow:none!important}
+.opt-out:not(.opt-reveal) .no,.opt-dim:not(.opt-reveal):not(.opt-wrong) .no,.qops .gone:not(.opt-reveal) .no{background:#6b5d4a!important;color:#fff1d6!important}
+.nlx .nlxcols{align-items:stretch}
+/* 寬螢幕：設定分成三欄，字才能放大 */
+.kwide .nlxcols{grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important}
+.kwide #nlxGame{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 26px;align-items:start}.kwide #nlxGame>*{margin:0!important}
+.kwide #nlxGame>*+*{border-left:3px dashed var(--line);padding-left:26px;align-self:stretch;align-content:start;gap:16px}
+.nlx .nlx-h [class*="text-"],.nlx #overlayDesc[class*="text-"]{color:#ffe3a3!important}
+.nlx #reviewList .text-white,.nlx #rankList .text-white{color:#fff!important}.nlx #reviewList .mx-2{color:var(--mut)!important}
+.nlx #nlxBank div[style*="5f6b84"]{color:#46536b!important;font-size:16.5px!important}
+.nlx .nlxbank .nlxrow{height:104px;overflow:hidden}.nlx .nlxbank .nlxrow>*{height:48px!important;min-height:0!important;display:flex!important;align-items:center;justify-content:center;font-size:16px!important}.nlx .nlxbank .nlxrow>#nlxSwap{display:none!important}
+.kwide{padding-top:6px!important;padding-bottom:4px!important}.kwide .nlcredit{margin-top:4px!important}
+.kwide #nlxGame>*+* label,.kwide #nlxGame>*+* .text-xs,.kwide #nlxGame>*+* select{font-size:18px!important}.kwide #nlxGame>*+* .text-\[11px\]{font-size:17px!important;line-height:1.5!important}
+.nlx .nlxcard .text-xs.font-bold.text-indigo-200,.nlx .nlxdr .font-bold[class*="text-indigo"]{font-size:17px!important}
+.nlx #rankList .text-xs,.nlx #rankList .text-\[11px\]{font-size:16px!important}.nlx #resultPanel .text-sm,.nlx #resultArea .text-xs,.nlx #resultArea .text-sm{font-size:16px!important}
+#stealBtns .spin-chip.opacity-40{opacity:.8!important}#stealBtns .spin-chip{transition:none}
+.nlx .nlx-h h2,.nlx .nlx-h p,.nlx .nlx-h div{color:#ffe3a3!important}.nlx #overlayDesc,.nlx #menuDesc,.nlx .winner-line{color:#ffe3a3!important;font-size:19px!important}
+.nlx button:has(#timeSummary) span:not(#timeSummary),.nlx [style*="1c7a3a"]{color:#17602e!important}
+.nlx #nlxBank .nm{-webkit-line-clamp:1!important;display:block!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kwide .nlxcols{grid-template-columns:minmax(0,1.16fr) minmax(0,2fr)!important}.kwide .nlxbank{grid-template-columns:minmax(0,1fr) 190px!important}.kwide #nlxGame{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important}
+.kwide .nlxbank .tiers>span{padding:2px 5px!important;font-size:13.5px!important}.kwide .nlxbank .tiers{gap:4px!important}.kwide .nlxbank .nlxrow>*{font-size:15px!important;padding:0 2px!important}
 #playWrap{position:relative;flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center;gap:10px;padding:8px 10px;background:#1a1220;overflow:hidden}
 #screenBox{position:relative;flex:none;border:4px solid #0d0912;margin:0!important}#cv{display:block;width:100%;height:100%;image-rendering:pixelated}
 #banner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#0d0912c0;cursor:pointer;color:#ffe3a3;text-shadow:3px 3px 0 #0d0912}
@@ -212,7 +263,7 @@ body,button,input,select,textarea{font-family:"Microsoft JhengHei","PingFang TC"
 #hud{display:flex;flex-direction:column;gap:7px;text-align:center}#hud>div{background:#0d0912;padding:4px 6px;font-size:14px;color:#d8c7a6;line-height:1.3}#hud b{font-size:25px;color:#ffe3a3}
 #hudR{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:900;text-align:center}#hudR .bx{background:#0d0912;padding:6px}#hudR .bx b{font-size:24px;color:#ffe3a3}#hudR .pw{display:flex;align-items:center;gap:6px;text-align:left;font-size:14px;background:#0d0912;padding:4px 6px}#hudR .pw .kb{height:10px;background:#43364f;position:relative;flex:1}#hudR .pw u{position:absolute;left:0;top:0;bottom:0;background:#ffd23f}#hudR .cb{display:flex;justify-content:center;gap:6px;margin-top:4px}#hudR .cb i{width:22px;height:22px;border:3px solid #ffe14a}#hudR .cb i.on{background:#ffe14a}#hudR p{margin:0;font-size:13px;color:#a8947a;line-height:1.5;text-align:left}
 #padBar{position:absolute;left:0;right:0;bottom:0;height:102px;display:flex;align-items:center;justify-content:center;gap:12px;user-select:none}
-.pad-btn{width:92px;height:84px;font-size:34px;font-weight:900;color:var(--ink);background:#e8b04a;border:4px solid #0d0912;box-shadow:inset -5px -5px 0 #b47d26,inset 5px 5px 0 #ffe3a3;touch-action:none}.pad-btn.sm{width:80px;height:72px}.pad-btn.t{font-size:21px;background:#5aa7e0;box-shadow:inset -5px -5px 0 #3a77a8,inset 5px 5px 0 #a9d8ff}.pad-btn.fire{background:#e0675a;box-shadow:inset -5px -5px 0 #a8433a,inset 5px 5px 0 #ffa79c;color:#fff}.pad-btn.jump{width:124px;font-size:32px;background:#7cc456;box-shadow:inset -5px -5px 0 #4e8a31,inset 5px 5px 0 #b8ef90}.pad-btn.pad-on{filter:brightness(1.25);transform:translateY(3px)}
+.pad-btn{width:92px;height:84px;font-size:34px;font-weight:900;color:var(--ink);background:#e8b04a;border:4px solid #0d0912;box-shadow:inset -5px -5px 0 #b47d26,inset 5px 5px 0 #ffe3a3;touch-action:none}.pad-btn.sm{width:80px;height:72px}.pad-btn.t{font-size:21px;background:#5aa7e0;box-shadow:inset -5px -5px 0 #3a77a8,inset 5px 5px 0 #a9d8ff}.pad-btn.fire{background:#c9412f;box-shadow:inset -5px -5px 0 #a8433a,inset 5px 5px 0 #ffa79c;color:#fff}.pad-btn.jump{width:124px;font-size:32px;background:#7cc456;box-shadow:inset -5px -5px 0 #4e8a31,inset 5px 5px 0 #b8ef90}.pad-btn.pad-on{filter:brightness(1.25);transform:translateY(3px)}
 #qOverlay{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;gap:12px;padding:14px 18px;background:#1a1220f2}
 .qtop{flex:none;height:50px;display:flex;align-items:center;gap:14px}#qHead{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;color:#ffe3a3;white-space:nowrap}.qbarw{flex:1;height:22px;background:#0d0912;border:4px solid #0d0912}#qBar{height:100%;box-shadow:inset 0 4px 0 #ffffff66}#qTimer{font-size:46px;font-weight:900;color:#ffe3a3;width:64px;text-align:right}
 #qTextB{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px 24px;overflow:hidden}#qText{font-weight:900;line-height:1.35;text-align:center}
@@ -1071,6 +1122,12 @@ const kWait = ms => new Promise(r => setTimeout(r, window.__fast ? Math.min(ms, 
 const kRnd = a => a[Math.floor(Math.random() * a.length)];
 
 // ---------- 自動縮放：任何視窗大小都看得到完整畫面 ----------
+// ---------- 顏色 ----------
+// lite：放在深底上的字（混白到夠亮）；deep：當底色、上面放白字（混黑到夠深）
+const kLum = c => { const n = parseInt(c.slice(1), 16), f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(n >> 16) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255); };
+const kMix = (c, t, k) => { const n = parseInt(c.slice(1), 16); return '#' + [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(v + (t - v) * k).toString(16).padStart(2, '0')).join(''); };
+const kLite = c => { if (!/^#[0-9a-f]{6}$/i.test(c)) return c; let k = 0, o = c; while (kLum(o) < .36 && k < .9) o = kMix(c, 255, k += .08); return o; };
+const kDeep = c => { if (!/^#[0-9a-f]{6}$/i.test(c)) return c; let k = 0, o = c; while (kLum(o) > .165 && k < .9) o = kMix(c, 0, k += .06); return o; };
 const KFIT = (() => {
   const S = [], P = [], T = [];
   // 遊戲畫面：先照固定大小排版，再整個縮放到視窗大小
@@ -1083,7 +1140,7 @@ const KFIT = (() => {
   function run() {
     const W = innerWidth, H = innerHeight;
     S.forEach(o => { const z = Math.min(W / o.w, H / o.h); o.z = z; o.el.style.cssText += `;position:fixed;left:0;top:0;transform-origin:0 0;transform:scale(${z});width:${W / z}px;height:${H / z}px`; });
-    P.forEach(o => { if (!o.box.offsetParent && getComputedStyle(o.box).position !== 'fixed' || !o.box.clientHeight) return; const top = o.box.scrollTop; o.inner.style.zoom = 1; o.inner.style.width = o.w + 'px'; o.inner.style.maxWidth = 'none'; const cs = getComputedStyle(o.box), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), h = o.inner.offsetHeight; const z = Math.max(Math.min(o.min, (W - 16) / o.w), Math.min(o.max, (W - 24) / o.w, (H - pad - 4) / h)); o.inner.style.zoom = z; o.box.scrollTop = top; });
+    P.forEach(o => { if (!o.box.offsetParent && getComputedStyle(o.box).position !== 'fixed' || !o.box.clientHeight) return; const top = o.box.scrollTop, wide = !!o.inner.querySelector('#nlxCols') && W / H > 1.5, ow = wide ? 1500 : o.w; o.inner.classList.toggle('kwide', wide); o.inner.style.zoom = 1; o.inner.style.width = ow + 'px'; o.inner.style.maxWidth = 'none'; const cs = getComputedStyle(o.box), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), h = o.inner.offsetHeight; const z = Math.max(Math.min(o.min, (W - 16) / ow), Math.min(o.max, (W - 24) / ow, (H - pad - 4) / h)); o.inner.style.zoom = z; o.box.scrollTop = top; });
     T.filter(o => o.el.isConnected).forEach(fitText);
   }
   let q = 0; const later = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; run(); }); };
@@ -1115,11 +1172,26 @@ const KFX = (() => {
   function loop(now) { const dt = Math.min(.04, (now - last) / 1000); last = now; g.clearRect(0, 0, W, H); for (let i = 0; i < L.length; i++) { const o = L[i]; o.t += dt; if (o.t < 0) continue; if (o.t >= o.life) { L.splice(i--, 1); if (o.end) o.end(); continue; } g.globalAlpha = 1; try { o.draw(g, o.t, o.t / o.life, dt); } catch (e) { console.warn(e); L.splice(i--, 1); if (o.end) o.end(); } } g.globalAlpha = 1; if (L.length) requestAnimationFrame(loop); else { on = false; g.clearRect(0, 0, W, H); } }
   const at = el => { if (!el) return [innerWidth / 2, innerHeight / 2]; if (Array.isArray(el)) return el; const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   const FIRE = ['#fff3b0', '#ffd23f', '#f08a24', '#e04f3f', '#9c2a22'], ICE = ['#ffffff', '#a8e4ff', '#5aa7e0', '#2f5fa8'], STAR = ['#ffd23f', '#ff7aa8', '#5aa7e0', '#6abe30', '#ffffff'];
-  function burst(x, y, o = {}) { const { n = 30, cols = FIRE, spd = 260, grav = 400, life = .8, size = 3, up = 0, delay = 0 } = o; x /= Q; y /= Q; const A = [...Array(Math.round(calm() ? n / 3 : n))].map(() => { const a = Math.random() * 6.283, v = spd / Q * (.3 + Math.random() * .8); return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - up / Q, c: kRnd(cols), s: 1 + Math.random() * size | 0, l: life * (.5 + Math.random() * .5) }; }); add({ life, delay, draw(g, t, k, dt) { A.forEach(p => { if (t > p.l) return; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += grav / Q * dt; g.fillStyle = p.c; g.fillRect(p.x | 0, p.y | 0, p.s, p.s); }); } }); }
+  let live = 0; const CAP = 1500;
+  function burst(x, y, o = {}) {
+    const { n = 30, cols = FIRE, spd = 260, grav = 400, life = .8, size = 3, up = 0, delay = 0 } = o; x /= Q; y /= Q;
+    const N = calm() ? Math.round(n / 3) : Math.max(4, Math.min(Math.round(n * 1.8), CAP - live)); live += N;
+    const A = [...Array(N)].map((_, i) => { const a = Math.random() * 6.283, v = spd * 1.12 / Q * (.25 + Math.random() * .95), big = i % 7 === 0; return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - up / Q, c: kRnd(cols), s: (1 + Math.random() * size | 0) + (big ? 2 : 0), l: life * (.55 + Math.random() * .65), tr: i % 4 === 0 }; });
+    add({ life: life * 1.2, delay, end() { live -= N; }, draw(g, t, k, dt) { A.forEach(p => { if (t > p.l) return; const px = p.x, py = p.y; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += grav / Q * dt; p.vx *= 1 - .9 * dt; const q = 1 - t / p.l, s = q < .35 ? Math.max(1, p.s - 1) : p.s; if (p.tr) { g.globalAlpha = .45; g.fillStyle = p.c; g.fillRect(px - p.vx * dt * 2 | 0, py - p.vy * dt * 2 | 0, s, s); g.globalAlpha = 1; } g.fillStyle = q > .82 || (q < .4 && (t * 24 + p.x | 0) % 3 === 0) ? '#fff' : p.c; g.fillRect(p.x | 0, p.y | 0, s, s); }); } });
+  }
   function ring(x, y, col = '#fff', r = 160, life = .4, delay = 0) { x /= Q; y /= Q; r /= Q; add({ life, delay, draw(g, t, k) { const R = r * (1 - (1 - k) * (1 - k)), n = Math.max(20, R * 5 | 0); g.globalAlpha = 1 - k; g.fillStyle = col; const w = Math.max(1, 5 * (1 - k)); for (let i = 0; i < n; i++) { const a = i / n * 6.283; g.fillRect(x + Math.cos(a) * R | 0, y + Math.sin(a) * R | 0, w, w); } } }); }
-  function boom(x, y, s = 1, cols = FIRE) { KSFX.boom(); ring(x, y, cols[0], 200 * s); ring(x, y, cols[2] || cols[0], 130 * s, .5, .06); const B = [...Array(9)].map(() => ({ x: x / Q + (Math.random() - .5) * 60 * s, y: y / Q + (Math.random() - .5) * 46 * s, r: (8 + Math.random() * 14) * s, d: Math.random() * .16 })); add({ life: .6, draw(g, t) { B.forEach(b => { const k = (t - b.d) / .4; if (k < 0 || k > 1) return; const r = b.r * (k < .3 ? k / .3 : 1); cols.forEach((c, i) => { const q = r * (1 - i * .19) * (1 - k * .5); if (k * cols.length > cols.length - i) return; dot(g, b.x, b.y, q, cols[Math.min(cols.length - 1, cols.length - 1 - i)]); }); }); } }); burst(x, y, { n: 46 * s, cols, spd: 520 * s, life: 1 }); }
+  // 放射光芒：從中心射出去的長條
+  function rays(x, y, col = '#fff', r = 260, life = .42, n = 14) { if (calm()) return; x /= Q; y /= Q; r /= Q; const A = [...Array(n)].map((_, i) => [i / n * 6.283 + Math.random() * .3, .55 + Math.random() * .45, 1 + Math.random() * 3]); add({ life, draw(g, t, k) { g.fillStyle = col; A.forEach(([a, m, w]) => { const e = r * m * Math.min(1, k * 2.6), b = e * Math.max(0, k * 1.5 - .4), c = Math.cos(a), d = Math.sin(a); for (let i = b; i < e; i += 2) { const q = Math.max(1, w * (1 - i / e) * (1 - k) * 2 | 0); g.fillRect(x + c * i | 0, y + d * i | 0, q + 1, q + 1); } }); } }); }
+  // 往上冒的煙
+  function puff(x, y, s = 1, col = ['#6b5a6e', '#4a3d52', '#8a7a8c'], delay = .12) { if (calm()) return; const A = [...Array(8)].map(() => ({ x: x / Q + (Math.random() - .5) * 40 * s, y: y / Q + (Math.random() - .3) * 22 * s, v: 14 + Math.random() * 24, r: (4 + Math.random() * 7) * s, c: kRnd(col), d: Math.random() * .2 })); add({ life: 1.1, delay, draw(g, t) { A.forEach(p => { const k = (t - p.d) / .85; if (k < 0 || k > 1) return; g.globalAlpha = .55 * (1 - k); dot(g, p.x, p.y - p.v * k, p.r * (.6 + k * .7), p.c); }); g.globalAlpha = 1; } }); }
+  // 煙火：升空、炸開、再落下
+  function firework(x, y, cols = STAR, delay = 0) { const X = x / Q, Y = y / Q; add({ life: .5, delay, end() { KSFX.n(.35, .16, 2600, 0, 200); ring(x, y, '#fff', 150, .4); rays(x, y, cols[0], 210, .4, 12); burst(x, y, { cols, n: 60, spd: 420, grav: 210, life: 1.25, size: 3 }); }, draw(g, t, k) { const yy = H - (H - Y) * (1 - (1 - k) * (1 - k)); for (let i = 0; i < 6; i++) { g.fillStyle = i ? '#ffb347' : '#fff'; g.fillRect(X + Math.sin(k * 20 + i) | 0, yy + i * 4 | 0, 2, 3); } } }); }
+  function fireworks(n = 7) { const C = [STAR, FIRE, ICE, ['#dcc4ff', '#b48ae8', '#fff'], ['#d0ffb0', '#6abe30', '#fff']]; for (let i = 0; i < (calm() ? 1 : n); i++) firework(innerWidth * (.12 + Math.random() * .76), innerHeight * (.12 + Math.random() * .34), C[i % C.length], i * .26); }
+  // 四邊亮一圈：答對綠、答錯紅，不擋題目
+  function edge(col = '#8ae05a', ms = 520) { init(); const d = kEl('kedge'); d.style.setProperty('--c', col); d.animate([{ opacity: 0 }, { opacity: calm() ? .4 : 1, offset: .2 }, { opacity: 0 }], { duration: ms }).onfinish = () => d.remove(); }
+  function boom(x, y, s = 1, cols = FIRE) { KSFX.boom(); add({ life: .09, draw(g) { dot(g, x / Q, y / Q, 26 * s, '#fff'); } }); rays(x, y, cols[0], 300 * s); puff(x, y, s); ring(x, y, cols[0], 240 * s); ring(x, y, cols[2] || cols[0], 160 * s, .5, .06); ring(x, y, '#fff', 90 * s, .3); const B = [...Array(9)].map(() => ({ x: x / Q + (Math.random() - .5) * 60 * s, y: y / Q + (Math.random() - .5) * 46 * s, r: (8 + Math.random() * 14) * s, d: Math.random() * .16 })); add({ life: .6, draw(g, t) { B.forEach(b => { const k = (t - b.d) / .4; if (k < 0 || k > 1) return; const r = b.r * (k < .3 ? k / .3 : 1); cols.forEach((c, i) => { const q = r * (1 - i * .19) * (1 - k * .5); if (k * cols.length > cols.length - i) return; dot(g, b.x, b.y, q, cols[Math.min(cols.length - 1, cols.length - 1 - i)]); }); }); } }); burst(x, y, { n: 46 * s, cols, spd: 520 * s, life: 1 }); }
   function dot(g, x, y, r, c) { g.fillStyle = c; for (let j = -r | 0; j <= r; j++) { const w = Math.sqrt(Math.max(0, r * r - j * j)) | 0; g.fillRect((x - w) | 0, (y + j) | 0, w * 2, 1); } }
-  function bolt(x, y, col = '#ffe14a', w = 3, delay = 0) { x /= Q; y /= Q; setTimeout(KSFX.zap, delay * 1000); const mk = () => { const P = [[x + (Math.random() - .5) * 60, 0]]; for (let i = 1; i < 9; i++) P.push([x + (Math.random() - .5) * 34 * (1 - i / 10), y * i / 9]); P.push([x, y]); return P; }; let P = mk(), n = 0; add({ life: .34, delay, draw(g, t) { if (t * 22 > n) { n++; P = mk(); } [[w * 2.2, col], [w * .8, '#fff']].forEach(([ww, c]) => { g.strokeStyle = c; g.lineWidth = ww; g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }); } }); ring(x * Q, y * Q, col, 120, .35, delay); burst(x * Q, y * Q, { n: 18, cols: [col, '#fff'], life: .5, delay }); }
+  function bolt(x, y, col = '#ffe14a', w = 3, delay = 0) { x /= Q; y /= Q; setTimeout(KSFX.zap, delay * 1000); const mk = () => { const P = [[x + (Math.random() - .5) * 60, 0]]; for (let i = 1; i < 9; i++) P.push([x + (Math.random() - .5) * 34 * (1 - i / 10), y * i / 9]); P.push([x, y]); return P; }; let P = mk(), n = 0; add({ life: .34, delay, draw(g, t) { if (t * 22 > n) { n++; P = mk(); } [[w * 2.2, col], [w * .8, '#fff']].forEach(([ww, c]) => { g.strokeStyle = c; g.lineWidth = ww; g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }); } }); ring(x * Q, y * Q, col, 150, .35, delay); setTimeout(() => rays(x * Q, y * Q, col, 170, .3, 10), delay * 1000); burst(x * Q, y * Q, { n: 26, cols: [col, '#fff'], life: .5, delay }); }
   function beam(x1, y1, x2, y2, cols = ['#a8e4ff', '#5aa7e0', '#fff'], w = 40, life = .8) { KSFX.charge(); [x1, y1, x2, y2, w].forEach(() => 0); const a = Math.atan2(y2 - y1, x2 - x1), d = Math.hypot(x2 - x1, y2 - y1) / Q; x1 /= Q; y1 /= Q; w /= Q; add({ life, draw(g, t, k) { const len = d * Math.min(1, k * 4), ww = w * (k > .75 ? (1 - k) * 4 : 1) * (.85 + Math.sin(t * 60) * .15); g.save(); g.translate(x1, y1); g.rotate(a); [[1, cols[1]], [.68, cols[0]], [.32, cols[2]]].forEach(([q, c]) => { g.fillStyle = c; g.fillRect(0, -ww * q / 2, len, ww * q); }); g.restore(); } }); burst(x2, y2, { n: 40, cols, spd: 500, life: .8, delay: .2 }); }
   // 丟東西：角色圖、武器、圖示都可以丟
   function fly(what, from, to, o = {}) { const { size = 60, arc = 120, spin = 0, dur = .5, trail = null, delay = 0, flip = 0, grow = 1 } = o, [x1, y1] = at(from), [x2, y2] = at(to), im = kSpr(what); KSFX.whoosh(); return new Promise(res => { const T = []; add({ life: window.__fast ? .01 : dur, delay: window.__fast ? 0 : delay, end: res, draw(g, t, k, dt) { const x = (x1 + (x2 - x1) * k) / Q, y = (y1 + (y2 - y1) * k - Math.sin(k * 3.1416) * arc) / Q; if (trail) { T.push([x, y, t, kRnd(trail)]); T.forEach(p => { const q = 1 - (t - p[2]) / .3; if (q > 0) dot(g, p[0], p[1], q * size / Q * .28, p[3]); }); } if (!im.naturalWidth) return; const h = size / Q * (1 + (grow - 1) * k), w = h * im.naturalWidth / im.naturalHeight; g.save(); g.translate(x | 0, y | 0); if (spin) g.rotate(t * spin); if (flip) g.scale(-1, 1); g.drawImage(im, -w / 2, -h / 2, w, h); g.restore(); } }); }); }
@@ -1129,13 +1201,15 @@ const KFX = (() => {
   function tornado(from, to, dur = 1.1, cols = ['#d8dde6', '#9aa6b2', '#ffffff']) { const [x1, y1] = at(from), [x2] = at(to); KSFX.n(dur, .25, 700, 0, 300); return new Promise(res => add({ life: dur, end: res, draw(g, t, k) { const x = (x1 + (x2 - x1) * k) / Q, y = (y1 + 60) / Q; for (let i = 0; i < 44; i++) { const h = i * 2.2, r = 3 + i * .75, a = t * 16 + i * .55; g.fillStyle = cols[i % 3]; g.fillRect(x + Math.cos(a) * r + Math.sin(t * 5 + i * .12) * 4 | 0, y - h | 0, 5, 2); g.fillRect(x - Math.cos(a) * r * .8 | 0, y - h | 0, 4, 2); } } })); }
   function slash(el, n = 3, col = '#fff') { const [x, y] = at(el); for (let i = 0; i < n; i++) { const a = -.8 + (i % 2) * 1.6 + (Math.random() - .5) * .5, r = 150 / Q; setTimeout(KSFX.slash, i * 90); add({ life: .24, delay: i * .09, draw(g, t, k) { g.save(); g.translate(x / Q, y / Q); g.rotate(a); const w = 9 * (1 - k); g.fillStyle = col; const L0 = -r + 2 * r * Math.min(1, k * 2.4); for (let j = -r; j < L0; j += 2) { const q = w * (1 - Math.abs(j / r)); g.fillRect(j, -q / 2, 2, q); } g.restore(); } }); } burst(x, y, { n: 14 * n, cols: [col, '#ffd23f'], spd: 380, life: .5 }); }
   function rain(what, n = 26, size = 44, dur = 1.6) { const im = kSpr(what), A = [...Array(n)].map(() => ({ x: Math.random() * innerWidth / Q, d: Math.random() * dur * .6, v: 180 + Math.random() * 120, r: Math.random() * 6, s: size * (.6 + Math.random() * .7) / Q })); add({ life: dur + 1, draw(g, t) { if (!im.naturalWidth) return; A.forEach(p => { const y = (t - p.d) * p.v - 20; if (y < -20 || y > H + 20) return; g.save(); g.translate(p.x, y); g.rotate(p.r + t * 3); g.drawImage(im, -p.s / 2, -p.s / 2, p.s, p.s); g.restore(); }); } }); }
-  function confetti(n = 130) { init(); const A = [...Array(calm() ? 30 : n)].map((_, i) => ({ x: i % 2 ? 0 : W, y: H * .75, vx: (i % 2 ? 1 : -1) * (60 + Math.random() * 190), vy: -120 - Math.random() * 190, c: kRnd(STAR), w: 2 + Math.random() * 3 | 0, r: Math.random() * 6 })); add({ life: 2.6, draw(g, t, k, dt) { A.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 190 * dt; p.vx *= .985; g.fillStyle = p.c; g.fillRect(p.x | 0, p.y | 0, Math.abs(Math.cos(t * 8 + p.r)) * p.w + 1, p.w); }); } }); }
+  function confetti(n = 130) { init(); const A = [...Array(calm() ? 30 : Math.round(n * 1.6))].map((_, i) => ({ x: i % 2 ? 0 : W, y: H * .75, vx: (i % 2 ? 1 : -1) * (60 + Math.random() * 190), vy: -120 - Math.random() * 190, c: kRnd(STAR), w: 2 + Math.random() * 3 | 0, r: Math.random() * 6 })); add({ life: 2.6, draw(g, t, k, dt) { A.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 190 * dt; p.vx *= .985; g.fillStyle = p.c; g.fillRect(p.x | 0, p.y | 0, Math.abs(Math.cos(t * 8 + p.r)) * p.w + 1, p.w); }); } }); }
   function flash(col = '#fff', a = .5) { init(); const d = kEl('kflash'); d.style.background = col; d.animate([{ opacity: calm() ? a / 3 : a }, { opacity: 0 }], { duration: 320 }).onfinish = () => d.remove(); }
-  function shake(p = 10, ms = 300, el) { if (calm()) return; const T = el || [...document.querySelectorAll('.kstage')].filter(e => e.offsetParent !== null || e.clientHeight).pop() || document.body; const k = []; for (let i = 0; i < 8; i++) { const q = p * (1 - i / 8); k.push({ translate: `${(Math.random() - .5) * 2 * q}px ${(Math.random() - .5) * 2 * q}px` }); } k.push({ translate: '0 0' }); T.animate(k, { duration: ms }); }
-  function text(el, str, col = '#ffd23f', size = 54, o = {}) { const [x, y] = at(el), d = kEl('kftxt', str); d.style.cssText = `left:${x}px;top:${y + (o.dy || 0)}px;color:${col};font-size:${size * Math.min(1.4, Math.max(.6, innerHeight / 760))}px`; d.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-70%) scale(1.25)', opacity: 1, offset: .18 }, { transform: 'translate(-50%,-80%) scale(1)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-150%) scale(1)', opacity: 0 }], { duration: o.ms || 1200, easing: 'ease-out' }).onfinish = () => d.remove(); return d; }
+  // 震動只晃「戰場」，題目、答案和按鈕不會動
+  const FIELD = ['#arena', '#scene', '#trk', '#screenBox', '#board'];
+  function shake(p = 10, ms = 300, el) { if (calm()) return; const T = el || FIELD.map(q => document.querySelector(q)).find(e => e && e.offsetParent !== null && e.clientHeight); if (!T) return; const k = [], m = p * 1.25; for (let i = 0; i < 12; i++) { const q = m * (1 - i / 12); k.push({ translate: `${((i % 2 ? 1 : -1) * (.5 + Math.random() * .5)) * q}px ${(Math.random() - .5) * 1.6 * q}px` }); } k.push({ translate: '0 0' }); T.animate(k, { duration: ms * 1.25 }); }
+  function text(el, str, col = '#ffd23f', size = 54, o = {}) { const [x, y] = at(el), d = kEl('kftxt', str); if (size >= 54) rays(x, y + (o.dy || 0) - 20, col, size * 4.2, .5, 16); d.style.cssText = `left:${x}px;top:${y + (o.dy || 0)}px;color:${col};font-size:${size * Math.min(1.4, Math.max(.6, innerHeight / 760))}px`; d.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-70%) scale(1.25)', opacity: 1, offset: .18 }, { transform: 'translate(-50%,-80%) scale(1)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-150%) scale(1)', opacity: 0 }], { duration: o.ms || 1200, easing: 'ease-out' }).onfinish = () => d.remove(); return d; }
   // 必殺技橫幅：整條斜的速度線、大頭、招式名
-  function cutin(o) { KSFX.charge(); const { t, sub = '', im = 'sparkle', col = '#e0483a', col2 = '#ffd23f', side = 'left', ms = 1050 } = o; const d = kEl('kcut ' + side, `<div class="kcb" style="--c:${col};--d:${col2}"><div class="kcl"></div><img class="spr" alt="" src="${SPRITES[im] || pxUrl(im)}"><div class="kct"><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</div></div>`); if (window.__fast) { d.remove(); return Promise.resolve(); } return kWait(ms).then(() => { d.classList.add('out'); setTimeout(() => d.remove(), 260); }); }
-  return { at, burst, ring, boom, bolt, beam, fly, drop, meteor, tornado, slash, rain, confetti, flash, shake, text, cutin, FIRE, ICE, STAR, busy: () => L.length };
+  function cutin(o) { KSFX.charge(); edge(o.col2 || '#ffd23f', 900); shake(12, 500); for (let i = 0; i < 4; i++) setTimeout(() => burst(o.side === 'right' ? innerWidth * .78 : innerWidth * .22, innerHeight * .5, { cols: [o.col2 || '#ffd23f', '#fff', o.col || '#e0483a'], n: 34, spd: 760, life: .8, grav: 60 }), 120 + i * 130); const { t, sub = '', im = 'sparkle', col = '#e0483a', col2 = '#ffd23f', side = 'left', ms = 1050 } = o; const d = kEl('kcut ' + side, `<div class="kcb" style="--c:${col};--d:${col2}"><div class="kcl"></div><img class="spr" alt="" src="${SPRITES[im] || pxUrl(im)}"><div class="kct"><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</div></div>`); if (window.__fast) { d.remove(); return Promise.resolve(); } return kWait(ms).then(() => { d.classList.add('out'); setTimeout(() => d.remove(), 260); }); }
+  return { rays, puff, firework, fireworks, edge, at, burst, ring, boom, bolt, beam, fly, drop, meteor, tornado, slash, rain, confetti, flash, shake, text, cutin, FIRE, ICE, STAR, busy: () => L.length };
 })();
 // 觸控：手指一碰就作答，畫面馬上換掉，放開時瀏覽器又會在同一個位置補一個「點擊」，會誤按到剛冒出來的按鈕（例如「重選」）→ 不是同一顆按鈕就不算
 (() => {
@@ -1144,7 +1218,16 @@ const KFX = (() => {
   addEventListener('click', e => { if (!e.isTrusted || !e.detail || !last || performance.now() - t > 1500) return; const a = of(e.target); if (a !== last && !(a.getAttribute && a.getAttribute('onclick') && a.getAttribute('onclick') === last.getAttribute('onclick')) && !(last.isConnected && (last.contains(e.target) || (a.contains && a.contains(last))))) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 })();
 
-Object.assign(window, { SPRITES, KFIT, KSFX, KFX, kSpr, sprTag, kEl, kWait, kRnd });
+// 答對、答錯、獲勝：每一款都有一致的大回饋
+(() => {
+  const ok0 = KSFX.ok, no0 = KSFX.no, win0 = KSFX.win; let last = 0;
+  const go = f => { if (window.__fast || performance.now() - last < 250) return; last = performance.now(); try { f(); } catch (e) { console.warn(e); } };
+  KSFX.ok = () => { ok0(); go(() => { KFX.edge('#8ae05a'); [0, 1].forEach(i => KFX.burst(i ? innerWidth : 0, innerHeight, { cols: KFX.STAR, n: 40, spd: 640, up: 460, grav: 620, life: 1.3, size: 4 })); }); };
+  KSFX.no = () => { no0(); go(() => KFX.edge('#ff5a4a')); };
+  KSFX.win = () => { win0(); go(() => KFX.fireworks(9)); };
+})();
+
+Object.assign(window, { kLite, kDeep, SPRITES, KFIT, KSFX, KFX, kSpr, sprTag, kEl, kWait, kRnd });
 })();</script>
 <script>window.GICON = sprTag("\ud83c\udff0", 84);</script>
 <script>
@@ -1311,7 +1394,7 @@ const NLX = (() => {
     const b = $i('nlxBank'); if (!b) return; const c = counts(), n = c[0] + c[1] + c[2], demo = O.demo && O.demo(), S = (() => { try { return JSON.parse(localStorage.getItem('nl_shared_bank_v1')); } catch (e) { return null; } })();
     const src = typeof lastSource !== 'undefined' && lastSource, name = demo ? '內建試玩題目' : src ? (src.type === 'pdf' ? src.name : src.topic) : '', un = n ? NLB.unseen(bankAll) : 0;
     b.innerHTML = n && (demo || src) ? `<div class="nm">${esc(name)}</div><div class="tiers"><span>★ ${c[0]} 題</span><span>★★ ${c[1]} 題</span><span>★★★ ${c[2]} 題</span></div><div style="font-weight:800;font-size:15px;color:#5f6b84">${!demo && S && S.grade ? `${GN[S.grade]}年級　` : ''}還有 ${un} 題沒出過</div>`
-      : `<div class="nm">還沒有題庫</div><div style="font-weight:800;font-size:15.5px;color:#5f6b84;margin-top:6px">上傳課本 PDF、選一個主題，或先用內建題目試玩。準備好一次，每一款題庫遊戲都能用。</div>`;
+      : `<div class="nm">還沒有題庫</div><div style="font-weight:800;font-size:15.5px;color:#5f6b84;margin-top:6px">上傳課本、選主題，或先用內建題目試玩。準備一次，每款遊戲都能用。</div>`;
     const has = n && (demo || src); $i('nlxSwap').textContent = open ? '收起來 ▲' : has ? '🔄 換一份題庫' : '📚 準備題庫'; $i('nlxDr').classList.add('on'); $i('nlxCols').classList.toggle('nob', !has); KFIT.later();
     $i('nlxSwap').style.display = 'none'; $i('nlxGo').disabled = false; $i('nlxGo').innerHTML = has || O.always ? '🚀 開始遊戲' : '🎮 用內建題目試玩';
     const key = typeof apiKey !== 'undefined' && apiKey; const st = $i('nlxKeySt'); if (st) { st.textContent = key ? `已設定（${PROVIDERS[provider].name}）` : '還沒設定，要讓 AI 出題請先貼上'; st.className = key ? 'ok' : 'no2'; }
@@ -3930,6 +4013,7 @@ ${JSON.stringify(list)}
         }
     </script>
 <script>
+if (typeof toast === "function") { const toast1 = toast; toast = (t, c = "#fbbf24") => toast1(t, kLite(c)); }
 // =====================================================================
 //  城堡戰：像素角色、變身、發射、連對大爆發（新版）
 // =====================================================================
@@ -3938,7 +4022,8 @@ Object.assign(KEYMAP, { KeyX: 'shot', KeyJ: 'shot', KeyF: 'shot' });
 // 變身和道具：t 是持續幾格（60 格＝1 秒），0 表示被打到才會不見
 const POW = {
   wing: { i: '🪶', n: '天使翅膀', d: '空中可以再跳一次', t: 0, im: 'hero_healer' }, fire: { i: '🔥', n: '火焰魔法師', d: '能量彈 +6，威力加大', t: 0, im: 'hero_mage' }, star: { i: '🌟', n: '無敵星', d: '10 秒內碰到怪物就撞飛', t: 600 }, magnet: { i: '🧲', n: '金幣磁鐵', d: '25 秒內金幣自己飛過來', t: 1500 },
-  bubble: { i: '🫧', n: '泡泡護盾', d: '擋下一次傷害', t: 0 }, clock: { i: '⏰', n: '時光鐘', d: '時間 +100', t: -1 }, dragon: { i: '🐉', n: '飛龍坐騎', d: '12 秒內按住跳就能飛', t: 720 }, thunder: { i: '🌩', n: '雷神卷軸', d: '畫面上的怪物全部打倒', t: -1 }, bag: { i: '💰', n: '金幣袋', d: '金幣 +30', t: -1 }, slow: { i: '❄', n: '冰凍術', d: '怪物停住 8 秒', t: 480 }
+  bubble: { i: '🫧', n: '泡泡護盾', d: '擋下一次傷害', t: 0 }, clock: { i: '⏰', n: '時光鐘', d: '時間 +100', t: -1 }, dragon: { i: '🐉', n: '飛龍坐騎', d: '12 秒內按住跳就能飛', t: 720 }, thunder: { i: '🌩', n: '雷神卷軸', d: '畫面上的怪物全部打倒', t: -1 }, bag: { i: '💰', n: '金幣袋', d: '金幣 +30', t: -1 }, slow: { i: '❄', n: '冰凍術', d: '怪物停住 8 秒', t: 480 },
+  triple: { i: '🎆', n: '三重彈', d: '20 秒內一次發射 3 顆能量彈，只算 1 顆', t: 1200 }, party: { i: '🎉', n: '怪物派對', d: '畫面上的怪物全部變成金幣', t: -1 }, heart: { i: '❤️', n: '愛心', d: '生命 +1', t: -1 }, refill: { i: '🔮', n: '能量補給', d: '能量彈 +8', t: -1 }
 };
 const has = k => game && game.pow && game.pow[k] > 0;
 const scr = (x, y) => { const r = $('cv').getBoundingClientRect(); return [r.left + (x - camX) / VW * r.width, r.top + y / VH * r.height]; }, seen = e => e.x > camX - 8 && e.x < camX + VW + 8;
@@ -3946,19 +4031,19 @@ const foes = () => lv.ents.filter(e => e.active && !e.dead && !e.removed && !e.f
 function gain(k) {
   const P = POW[k]; KSFX.item(); KFX.text(scr(hero.x, hero.y - 24), P.n + '！', '#ffe14a', 50); KFX.burst(...scr(hero.x + 6, hero.y + 8), { cols: KFX.STAR, n: 50 }); toast(`${P.i} ${P.n}：${P.d}`, '#ffe14a');
   if (P.t > 0) game.pow[k] = P.t; else if (P.t === 0) { if (k === 'wing') game.pow.fire = 0; if (k === 'fire') { game.pow.wing = 0; game.ammo += 6; } game.pow[k] = 1; }
-  if (k === 'clock') game.time += 100; if (k === 'bag') { game.coins += 30; checkCoins(); KFX.rain('🪙', 20, 40, .9); } if (k === 'thunder') boomAll('雷神降臨', '🌩'); drawR(1);
+  if (k === 'clock') game.time += 100; if (k === 'bag') { game.coins += 30; checkCoins(); KFX.rain('🪙', 20, 40, .9); } if (k === 'thunder') boomAll('雷神降臨', '🌩'); if (k === 'party') { game.coins += foes().length * 5; boomAll('怪物派對', '🎉', '怪物全部變成金幣'); KFX.rain('🪙', 26, 40, 1); } if (k === 'heart') game.lives++; if (k === 'refill') { game.ammo += 8; game.noAmmo = 0; } drawR(1);
 }
 async function boomAll(name, im, sub = '畫面上的怪物全部打倒') {
   const G = game, m = game.mode; if (game.mode !== 'play') return; game.mode = 'fx'; await KFX.cutin({ t: name + '！', sub, im, col: '#5b3f8a', ms: 850 }); if (game !== G || game.over) return; const L = foes();
   L.forEach((e, i) => { const p = scr(e.x + 7, e.y + 7); if (i % 2) KFX.boom(...p, .8); else KFX.bolt(...p, '#ffe14a', 4, i * .05); }); KFX.shake(18, 500); await kWait(260); L.forEach(knockOut); game.coins += 5 + L.length * 2; checkCoins(); if (game.mode === 'fx') game.mode = m;
 }
 // ---------- 發射能量彈 ----------
-function shoot() { if (!game || game.mode !== 'play' || game.cd > 0) return; if (game.ammo <= 0) { if (!game.noAmmo) toast('能量彈用完了，答對題目就會補充！', '#a8e4ff'); game.noAmmo = 1; return; } game.ammo--; game.cd = 14; const f = has('fire'); lv.shots = lv.shots || []; lv.shots.push({ x: hero.x + (hero.dir > 0 ? 12 : -8), y: hero.y + hero.h / 2 - 5, w: f ? 14 : 9, h: f ? 14 : 9, vx: 4 * hero.dir, f, t: 80 }); KSFX.whoosh(); drawR(1); }
+function shoot() { if (!game || game.mode !== 'play' || game.cd > 0) return; if (game.ammo <= 0) { if (!game.noAmmo) toast('能量彈用完了，答對題目就會補充！', '#a8e4ff'); game.noAmmo = 1; return; } game.ammo--; game.cd = 14; const f = has('fire'); lv.shots = lv.shots || []; lv.shots.push({ x: hero.x + (hero.dir > 0 ? 12 : -8), y: hero.y + hero.h / 2 - 5, w: f ? 14 : 9, h: f ? 14 : 9, vx: 4 * hero.dir, vy: 0, f, t: 80 }); if (has('triple')) [-1.1, 1.1].forEach(v => lv.shots.push({ x: hero.x + (hero.dir > 0 ? 12 : -8), y: hero.y + hero.h / 2 - 5, w: 9, h: 9, vx: 3.8 * hero.dir, vy: v, f: 0, t: 60 })); KSFX.whoosh(); drawR(1); }
 const readInput0 = readInput; let shotPrev = false; readInput = function () { readInput0(); const s = keys.shot || touch.shot; if (s && !shotPrev) shoot(); shotPrev = s; };
 keys.shot = false; touch.shot = false;
 const updateEnts0 = updateEnts; updateEnts = function () {
   if (game.cd > 0) game.cd--; if (has('slow')) { lv.ents.forEach(e => { if (e.active && !e.dead && e.type !== 'boss' && e.type !== 'plant' && !e.stun) { e._f = 1; e.stun = true; } }); } updateEnts0(); lv.ents.forEach(e => { if (e._f) { e._f = 0; e.stun = false; } });
-  for (const s of lv.shots || []) { s.x += s.vx; s.t--; if (solidPx(s.x + s.w / 2, s.y + s.h / 2) || s.t <= 0) { s.gone = 1; KFX.burst(...scr(s.x, s.y), { cols: s.f ? KFX.FIRE : KFX.ICE, n: 12, spd: 160, life: .4 }); continue; }
+  for (const s of lv.shots || []) { s.x += s.vx; s.y += s.vy || 0; s.t--; if (solidPx(s.x + s.w / 2, s.y + s.h / 2) || s.t <= 0) { s.gone = 1; KFX.burst(...scr(s.x, s.y), { cols: s.f ? KFX.FIRE : KFX.ICE, n: 12, spd: 160, life: .4 }); continue; }
     for (const e of lv.ents) { if (s.gone || !e.active || e.dead || e.removed || e.flat || e.stun || e.type === 'plant' || !overlap(s, e)) continue; if (e.type === 'boss') { s.gone = 1; popups.push({ x: e.x + 14, y: e.y, text: '沒有用！要踩牠', t: 50 }); continue; } knockOut(e); KFX.boom(...scr(e.x + 7, e.y + 7), s.f ? .8 : .5, s.f ? KFX.FIRE : KFX.ICE); if (!s.f) s.gone = 1; } }
   if (lv.shots) lv.shots = lv.shots.filter(s => !s.gone);
 };
@@ -3988,7 +4073,7 @@ const resolveQ0 = resolveQ; resolveQ = function (c, ok) {
     if (game.combo > 0 && game.combo % 3 === 0) setTimeout(() => { if (game && !game.over && game.mode === 'play') boomAll('知識大爆發', '📚', `連續答對 ${game.combo} 題`); }, 500);
   } else { game.combo = 0; KFX.shake(8, 250); } drawR(1);
 };
-const rndPow = () => kRnd(['wing', 'wing', 'fire', 'fire', 'star', 'magnet', 'bubble', 'bubble', 'clock', 'dragon', 'thunder', 'bag', 'slow']), mkPow = (x, y) => ({ type: 'pow', pow: rndPow(), x, y, w: 14, h: 14, vx: .5, vy: -2.5, rise: 0, edgeTurn: 0 });
+const rndPow = () => kRnd(['wing', 'wing', 'fire', 'fire', 'star', 'magnet', 'bubble', 'bubble', 'clock', 'dragon', 'thunder', 'bag', 'slow', 'triple', 'triple', 'party', 'heart', 'refill']), mkPow = (x, y) => ({ type: 'pow', pow: rndPow(), x, y, w: 14, h: 14, vx: .5, vy: -2.5, rise: 0, edgeTurn: 0 });
 renderQ = function () {
   const c = game.qc, q = c.q, im = c.kind === 'enemy' ? { beetle: 'mon_bug0', hopper: 'mon_shroom0', flyer: 'mon_bat0', blob: 'mon_slime0' }[c.payload.type] || 'mon_slime0' : c.kind === 'boss' ? 'mon_loopdragon0' : c.kind === 'block' ? '📘' : '💎', head = c.kind === 'enemy' ? `踩到${c.where}！答對才能打倒牠` : c.kind === 'block' ? '知識磚！答對就有寶物' : c.kind === 'boss' ? `踩中魔龍！還有 ${'❤️'.repeat(c.payload.hp)}` : `封印水晶！還要答對 ${game.axeNeed} 題`;
   $('qHead').innerHTML = `${sprTag(im, 46)}<span>${head}</span><span>${'★'.repeat(c.tier)}</span>${NLR.tag(q)}`; $('qText').innerText = q.q; $('qOpts').innerHTML = q.options.map((o, i) => `<button data-i="${i}" class="q-opt"><span class="no">${i + 1}</span><span class="tx">${escapeHtml(o)}</span></button>`).join(''); $('qFeedback').innerHTML = ''; $('qOverlay').classList.remove('hidden');
@@ -4017,6 +4102,198 @@ const finishGame0 = finishGame; finishGame = function (w) { finishGame0(w); if (
 const openRulesT = $('powList'); if (openRulesT) openRulesT.innerHTML = Object.values(POW).map(x => `<span>${sprTag(x.i, 22)}<span><b>${x.n}</b>：${x.d}</span></span>`).join('');
 KFIT.stage($('gameScreen')); KFIT.page($('menu'), $('menu').firstElementChild, 1240); KFIT.page($('rulesModal'), $('rulesModal').firstElementChild, 1000, .5); addEventListener('resize', () => { if (game && !game.over) fitScreen(); }); const projZoom0 = projZoom; projZoom = d => { projZoom0(d); KFIT.run(); };
 
+</script>
+<script>
+window.SLOTMAX = 0; window.SLOTUNIT = "\u7d44";
+// 版面固定：空位補滿、點旁邊就收起小視窗
+(() => {
+  const M = window.SLOTMAX || 0;
+  if (M && typeof renderGroupSettings === 'function') {
+    const r0 = renderGroupSettings;
+    renderGroupSettings = function () {
+      r0.apply(this, arguments); const g = document.getElementById('groupNames'), have = g.querySelectorAll('input').length, one = g.firstElementChild;
+      const h = one ? one.offsetHeight : 0;
+      for (let i = have; i < M; i++) { const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = `＋ 第 ${i + 1} ${window.SLOTUNIT || '組'}`; if (h) b.style.height = h + 'px'; b.onclick = () => setGroupCount(i + 1); g.append(b); }
+    };
+    renderGroupSettings(); addEventListener('load', () => renderGroupSettings());
+  }
+  document.addEventListener('pointerdown', e => {
+    const k = document.querySelector('.nlxkey[open]'); if (k && !k.contains(e.target)) k.open = false;
+    const t = document.getElementById('timePanel'); if (t && !t.classList.contains('hidden') && !t.parentElement.contains(e.target) && typeof toggleTimePanel === 'function') toggleTimePanel();
+  });
+})();
+</script>
+<script>
+// =====================================================================
+//  出題引擎（所有題庫遊戲共用）
+//  ‧出題先用最聰明的免費模型（Gemini 3.8 Flash → 4 Hydrogen → 3.6 Flash），免費次數用完才換 Flash-Lite，過了重算時間會自動換回來
+//  ‧每一題先抽好「題型＋情境」再請 AI 寫，題目才不會每次都長得一樣
+//  ‧教材切段輪流出題；出過的知識點記在電腦裡，換一批題庫也不會再考一次
+//  ‧補題看的是「還沒出過的題目」剩幾題，補進來的新題會先出
+// =====================================================================
+(() => {
+  const RD = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, WR = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  const NAME = { 'gemini-3.8-flash': 'Gemini 3.8 Flash', 'gemini-4-hydrogen': 'Gemini 4 Hydrogen', 'gemini-3.6-flash': 'Gemini 3.6 Flash', 'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite', 'gemini-3.1-flash-lite': 'Gemini 3.1 Flash-Lite', 'gemini-flash-latest': 'Gemini Flash（最新版）', 'gemini-flash-lite-latest': 'Gemini Flash-Lite（最新版）' };
+  const ROLE = {
+    make: ['gemini-3.8-flash', 'gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest'],
+    check: ['gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash', 'gemini-flash-lite-latest'],
+    check2: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.6-flash', 'gemini-4-hydrogen']
+  };
+  const lite = m => /lite/.test(m), CK = 'nl_gm_cool_v1', noThink = new Set(); let role = 'make', used = '';
+  // 每日免費次數在美國太平洋時間半夜重算
+  const toReset = () => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()), n = t => +p.find(x => x.type === t).value; return ((24 - n('hour')) * 60 - n('minute') + 2) * 60000; };
+  const cool = (m, ms, day) => { const C = RD(CK, {}); C[m] = [Date.now() + ms, day ? 1 : 0]; WR(CK, C); }, coolOf = m => { const c = RD(CK, {})[m]; return c && c[0] > Date.now() ? c : null; };
+  async function ask(model, text, level) {
+    const cfg = { responseMimeType: 'application/json' }; if (!noThink.has(model)) cfg.thinkingConfig = { thinkingLevel: level };
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 110000); let r;
+    try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify({ contents: [{ parts: [{ text }] }], generationConfig: cfg }) }); }
+    catch (e) { return e.name === 'AbortError' ? { status: 408, msg: `${NAME[model] || model} 太久沒回應` } : { status: 0, msg: '網路連不到 Gemini（可能被學校網路/防火牆擋住，或目前離線）' }; } finally { clearTimeout(tm); }
+    const d = await r.json().catch(() => ({})); if (r.ok) return { ok: 1, text: (d.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('') };
+    return { status: r.status, msg: d.error?.message || `HTTP ${r.status}`, why: JSON.stringify(d.error || {}) };
+  }
+  const call0 = callGeminiRaw;
+  callGeminiRaw = async function (text, retries = 3, quiet = false, deep = false) {
+    if (provider !== 'gemini') return call0(text, retries, quiet, deep); if (!apiKey) throw new Error('請先在上方框框中輸入或貼上 Gemini API Key！');
+    const R = role; role = 'make'; const L = ROLE[R], say = (a, b) => { if (!quiet && typeof showLoadingIfOpen === 'function') showLoadingIfOpen(a, b); }; let last = '', limited = false, daily = false;
+    for (let round = 0; round < 3; round++) {
+      for (const m of L) {
+        const c = coolOf(m); if (c) { limited = true; if (c[1]) daily = true; continue; }
+        for (let i = 0; i < 2; i++) {
+          const res = await ask(m, text, lite(m) ? 'low' : 'medium');
+          if (res.ok) { if (!res.text) { last = 'AI 沒有回傳內容（可能被安全過濾擋下），請換個主題或教材再試。'; break; } workingModel = m; if (R === 'make') used = m; return res.text; }
+          last = res.msg; const d = (res.why || '') + res.msg;
+          if (/API_KEY_INVALID|API key not valid/i.test(d) || res.status === 401) throw new Error('API Key 無效：請重新複製完整的 Gemini Key（AIza 開頭）。');
+          if (res.status === 403) throw new Error('這把 API Key 沒有權限（可能被停用、限制了網域，或專案未開通）。原始訊息：' + res.msg);
+          if (res.status === 0) throw new Error(res.msg);
+          if (res.status === 400 && /thinking/i.test(d) && !noThink.has(m)) { noThink.add(m); i--; continue; }
+          if (res.status === 429) { limited = true; const day = /per ?day/i.test(d) || /limit: 0\b/.test(d); if (day) { daily = true; cool(m, toReset(), 1); } else { const s = /retryDelay\W+(\d+)/.exec(d); cool(m, Math.min(70, (s ? +s[1] : 30) + 2) * 1000); } break; }
+          if (res.status === 404) { cool(m, 3 * 864e5); break; }
+          if (res.status >= 500 && i === 0) { say('伺服器忙碌中...', '等一下自動再試'); await new Promise(r => setTimeout(r, 2500)); continue; }
+          if (res.status >= 500 || res.status === 408) cool(m, 60000); break;
+        }
+      }
+      // 只是一分鐘內用太多次：等一下就好；今天的次數都用完就不等
+      const w = L.map(coolOf).filter(c => c && !c[1] && c[0] - Date.now() < 75000).map(c => c[0] - Date.now()); if (!w.length || round === 2 || round === 1 && retries < 2) break;
+      const s = Math.max(2, Math.ceil(Math.min(...w) / 1000) + 1); say('AI 額度暫時用完，等一下自動再試', `等待 ${s} 秒`); if (!quiet) window.__nlNote = '　額度暫時用完，等一下自動再試'; await new Promise(r => setTimeout(r, s * 1000)); window.__nlNote = '';
+    }
+    if (limited) throw new Error(`Gemini 的免費額度用完了（${daily && !L.some(m => { const c = coolOf(m); return c && !c[1]; }) ? '今天的次數到上限，台灣時間每天下午三、四點會重新計算' : '短時間內用太多次，等一兩分鐘再試'}）。\n\n急著用的話，可以先玩「內建題目」，或到題庫中心「貼上題目」，都不用 AI。`);
+    throw new Error('所有模型都連線失敗。最後的錯誤訊息：' + last);
+  };
+  // ---------- 出過的知識點：每份教材各記一本，換題庫也留著 ----------
+  const HK = 'nl_hist_v1', labOf = s => s.name || s.topic || '';
+  const histOf = s => (RD(HK, {})[labOf(s)] || { L: [] }).L;
+  const remember = (s, qs) => { const H = RD(HK, {}), k = labOf(s), o = H[k] || { L: [] }; o.at = Date.now(); o.L.push(...qs.map(q => [String(q.q).slice(0, 60), String(q.options[q.answer] || '').slice(0, 20), String(q.point || '').slice(0, 20)])); o.L = o.L.slice(-400); H[k] = o; const K = Object.keys(H); if (K.length > 10) K.sort((a, b) => H[a].at - H[b].at).slice(0, K.length - 10).forEach(x => delete H[x]); WR(HK, H); };
+  const again = (s, q) => histOf(s).some(h => { const m = NLB.sim(h[0], q.q); return m > .78 || m > .5 && NLB.sim(h[1] + '答', String(q.options[q.answer]) + '答') > .7; });
+  // ---------- 題型和情境 ----------
+  const KIND = {
+    1: ['給一個生活情境，選出它用到哪個概念', '給三條線索，猜出是什麼', '四個例子裡，哪一個才是真的符合這個概念', '四個說法裡，哪一個是對的', '四個裡面哪一個和其他三個不同類', '看圖說故事般描述一個畫面，問接下來最可能發生什麼', '把課本概念換成學生自己的話，選出意思一樣的', '某個東西或做法的用途，為什麼需要它'],
+    2: ['給一個現象，推出最可能的原因', '只改變一個條件，預測結果會怎樣', '一位同學說了自己的想法，找出他哪裡想錯了', '兩個東西或兩種做法，比較關鍵的不同', '把步驟排出正確順序', '找反例：哪一個例子可以證明這句話不對', '類比：甲和乙的關係，就像丙和誰', '兩位同學意見不同，誰說得對、理由是什麼', '如果少了其中一樣，會發生什麼事', '同一個道理，換到另一個場合還成立嗎'],
+    3: ['題目附上 3～4 筆小數據，比較後下結論', '公平實驗：要證明一件事，應該只改變哪個條件', '偵探題：給幾條線索，倒推發生了什麼事', '給 2～3 個條件，選出最符合全部條件的做法', '兩步推理：先算出或判斷一件事，再用它回答問題', '評估方案：哪一個方法最能解決問題，理由也要對', '把學過的道理用到課本沒寫過的新情況', '有一個結論，選出最能支持它的證據', '找出一段推論裡跳過或錯掉的那一步', '如果結果和預期不同，最可能是哪裡出問題']
+  };
+  const PLACE = ['夜市', '便利商店', '運動會', '露營', '颱風天', '搭高鐵', '校園菜圃', '照顧寵物', '廚房煮飯', '騎腳踏車', '游泳池', '圖書館', '科展', '資源回收', '打棒球', '海邊淨灘', '過年', '園遊會', '爬山', '公車上', '洗衣服', '下雨的操場', '看牙醫', '水族館', '停電的晚上', '做蛋糕', '放風箏', '校外教學', '設計電玩關卡', '太空站', '古時候的村子', '農場', '蓋房子的工地', '買球鞋', '班級選舉', '整理房間', '拍影片', '學校午餐', '交換禮物', '迷路的時候', '動物園', '修理玩具', '夏天的冷飲店', '寒流來襲', '搬家', '種多肉植物', '疊積木', '玩桌遊'];
+  const bagOf = {}, deal = (k, A, n) => { const o = []; while (o.length < n) { if (!bagOf[k] || !bagOf[k].length) bagOf[k] = [...A].sort(() => Math.random() - .5); o.push(bagOf[k].pop()); } return o; };
+  const plan = (t, n) => { const K = deal('k' + t, KIND[t], n), P = deal('p', PLACE, n); return K.map((k, i) => `${i + 1}. ${k}${i % 3 === 2 ? '' : `（情境可用：${P[i]}）`}`).join('\n'); };
+  // 教材切段：挑最少用過的幾段，三種難度、每一批都從不同地方出題
+  const focus = s => { if (s.type !== 'pdf' || !s.text) return ''; const Z = 700, n = Math.ceil(s.text.length / Z); if (n < 5) return ''; const F = RD('nl_focus_v1', {}), k = labOf(s) + n, C = F[k] || {}; const I = [...Array(n).keys()].sort((a, b) => (C[a] || 0) - (C[b] || 0) || Math.random() - .5).slice(0, 4); I.forEach(i => C[i] = (C[i] || 0) + 1); F[k] = C; const K = Object.keys(F); if (K.length > 12) delete F[K[0]]; WR('nl_focus_v1', F); return `\n\n【這一批優先從下面幾段找題材】（其他段落當參考）\n${I.sort((a, b) => a - b).map(i => '◆ ' + s.text.slice(i * Z, i * Z + Z).trim()).join('\n')}`; };
+  TIERS[1].n = 12; TIERS[2].n = 14; TIERS[3].n = 12;
+  TIERS[1].desc = '懂不懂概念：上過課、聽懂道理的學生可以答對，但要「認得出、分得清」，不是背一句定義。'; TIERS[2].desc = '會不會想：要先理解概念，再想一步（推原因、預測、比較、找錯誤）才答得出來。只靠記憶就能答的，不能放在這一級。'; TIERS[3].desc = '能不能用：要讀懂題目給的條件或資料，經過兩步推理才能答對，或把道理用到新情況。難，但用這個年級學過的東西就想得出來。';
+  buildTierPrompt = function (src, tier, n) {
+    const { grade, extend } = getQuizSettings(), G = GRADE_NAMES[grade], T = TIERS[tier], who = `台灣國小${G}年級學生`, seen = new Set(), av = [];
+    [...histOf(src).map(h => h[2] || h[0]), ...NLB.avoid([]).split('\n').map(x => x.replace(/^- /, ''))].reverse().forEach(x => { const k = String(x).slice(0, 30); if (k && !seen.has(k) && av.length < 220) { seen.add(k); av.push(k); } });
+    const rule = `\n\n【難度：${T.name}】${T.desc}\n【出題範圍】${src.type === 'pdf' ? tierExtendRule(tier, extend, G) : `source 一律填 "課本"。${extend >= 7 ? '可以多出一些課本以外、和這個主題相關的有趣知識（仍要公認正確）。' : ''}`}
+
+【這一批的藍圖】照順序出 ${n} 題，每題用指定的題型；情境不適合這個單元就換一個自然的，不要硬湊。題型不適合這個科目時，換成最接近、同樣需要思考的題型，不可以退回考背誦：
+${plan(tier, n)}
+
+【讓題目新鮮】
+- 每題考不同的知識點；同一個名詞最多當一次正確答案。題目的開頭和問法要有變化，「下列何者正確」這類問法整批最多 1 題。
+- 先想「學生最容易想錯的地方」，把它做成錯誤選項。三個錯誤選項都要像真的會有人選，長度和正確選項差不多，不能一看就知道是錯的。
+- 題目不可以直接把答案講出來，也不可以從選項的長短、用字猜到答案。
+
+【考思考，不考死背】
+- 每題都要能用學過的概念「想出來」。不考課文、實驗、圖表裡的特定數字、年份、人名、地名，也不考課本某個例子的細節。
+- 需要數字時，把數據直接寫進題目，讓學生算或推。
+  ✗「實驗中小車滑行了幾公分？」 ✓「小明把斜坡墊高後，小車滑得更遠。他想讓小車再更遠，最該試哪個方法？」
+  ✗「蒸發是什麼意思？」 ✓「同樣一杯水，倒進盤子比留在杯子裡更快不見，最可能的原因是？」
+
+【品質要求】
+- 繁體中文、台灣用語，用字符合${G}年級程度。年級程度：${GRADE_GUIDE[grade]}${tier > 1 ? `\n- 需要交代情境或數據時，題目可以比上面的字數長一些，但不要超過 ${[0, 35, 45, 55, 70, 80, 90][grade]} 字，每句話都要短。` : ''}
+- 不考${G}年級還沒學過的概念或專有名詞（教材內文有寫到的除外）。
+- 只有一個正確答案，不可以有兩個都算對。避免「以上皆是」「以上皆非」和否定句問法。
+- 計算題自己先驗算一次，確定答案在選項裡。
+- explanation 用一句話說出「為什麼」，讓答錯的學生看得懂。
+- 每題加一個 "point" 欄位，用 15 字以內寫這題考的知識點。`;
+    const avoid = av.length ? `\n\n【以下知識點已經考過】請考別的知識點，或從完全不同的角度問，不可以換句話說再考一次：\n${av.join('、')}` : '';
+    if (src.type === 'pdf') return extend === 9 ? `以下是課本某個單元的內文。請先整理出這個單元的主題和重要概念（不用輸出），再依照這些主題，為${who}出 ${n} 道四選一的「課外延伸」選擇題。\n\n【課本單元內文（只用來確定主題範圍）】\n${src.text}${rule}${avoid}\n\n${JSON_FORMAT}` : `你是很會出題的國小老師，出的題目讓學生覺得有趣、需要動腦。請根據以下教材內文，為${who}出 ${n} 道四選一選擇題。\n\n【教材內文】\n${src.text}${focus(src)}${rule}${avoid}\n\n${JSON_FORMAT}`;
+    return `你是很會出題的國小老師，出的題目讓學生覺得有趣、需要動腦。請針對主題「${src.topic}」，為${who}設計 ${n} 道四選一單選題。${rule}${avoid}\n\n${JSON_FORMAT}`;
+  };
+  // ---------- 審題：兩個不同的模型各做一次，兩邊都答對才留下 ----------
+  verifyQuestions = async function (questions, quiet, tier = 1) {
+    const { grade } = getQuizSettings(), G = GRADE_NAMES[grade];
+    const askV = async (perm, r) => {
+      const list = questions.map((q, i) => ({ id: i, q: q.q, options: perm[i].map(k => q.options[k]) }));
+      const prompt = `你是嚴謹的國小${G}年級審題老師。請獨立作答下列四選一題目（依公認正確、教科書等級的知識判斷，不要猜出題者的意思），並逐題檢查品質。
+對每一題回報（請先想清楚再回答）：
+- why：用一句話寫出你的解題理由（30 字內）
+- best：你認為唯一正確的選項索引（0~3）
+- ok：true 代表事實正確、只有一個正確答案、沒有爭議；只要有任何疑慮（事實可能錯誤、兩個以上選項都說得通、題意不清、數字或單位有誤、超出${G}年級程度、用字太難）就填 false
+- rote：true 代表這題只能靠「背課本的特定細節」才答得出來（課文或實驗裡的數字、年份、名稱），用學過的概念和題目給的資訊想不出來；能用道理推出來的，填 false
+- think：1 代表看過就會、不用想；2 代表要理解後想一步；3 代表要讀資料或經過兩步推理
+- fix：只有在題目或選項有錯字、簡體字、標點錯誤、語句不通順時才給，格式 {"q":"修正後的題目","options":["…","…","…","…"]}，選項順序和意思都不能改；沒有問題就不要給
+- 年級程度參考：${GRADE_GUIDE[grade]}
+
+題目：
+${JSON.stringify(list)}
+
+請嚴格以 JSON 格式輸出：{"results":[{"id":0,"why":"……","best":1,"ok":true,"rote":false,"think":2}]}`;
+      role = r; const parsed = parseJsonLoose(await callGeminiRaw(prompt, 3, quiet, true));
+      const results = (Array.isArray(parsed) ? parsed : (parsed.results || Object.values(parsed).find(Array.isArray) || [])).filter(x => x && x.id !== undefined && x.best !== undefined); if (results.length < questions.length / 2) throw new Error('審題結果格式不符'); return new Map(results.map(x => [Number(x.id), x]));
+    };
+    const id4 = questions.map(() => [0, 1, 2, 3]), mix = questions.map(() => [0, 1, 2, 3].sort(() => Math.random() - .5));
+    const pa = askV(id4, 'check'), pb = askV(mix, 'check2').catch(e => { console.warn('第二次審題失敗，只用第一次的結果', e); return null; }), [a, b] = await Promise.all([pa, pb]), kept = [];
+    questions.forEach((q, i) => {
+      const r = a.get(i); if (!r || r.ok !== true || r.rote === true || Number(r.best) !== q.answer) return; let r2 = null; if (b) { r2 = b.get(i); if (!r2 || r2.ok !== true || r2.rote === true || mix[i][Number(r2.best)] !== q.answer) return; }
+      if (tier > 1 && Number(r.think) === 1 && (!r2 || Number(r2.think) === 1)) return;   // 不用想就會的，不放進 ★★ 和 ★★★
+      let out = q; const f = r.fix; if (f && typeof f.q === 'string' && f.q.trim() && NLB.sim(f.q, q.q) > .6) { const op = Array.isArray(f.options) && f.options.length === 4 && f.options.every((o, k) => typeof o === 'string' && o.trim() && NLB.sim(o, q.options[k]) > .4) ? f.options : q.options; out = NLB.clean(Object.assign({}, q, { q: f.q, options: op })); }
+      kept.push(out);
+    });
+    return { kept, removed: questions.length - kept.length };
+  };
+  makeTier = async function (src, tier, n, report, quiet) {
+    role = 'make'; const got = NLB.dedupe(normalizeQuestions(parseJsonLoose(await callGeminiRaw(buildTierPrompt(src, tier, n), 3, quiet))), typeof bankAll !== 'undefined' ? bankAll : null), raw = got.filter(q => !again(src, q));
+    if (!raw.length) return { qs: [], removed: 0, checked: true }; previousQs.push(...raw.map(q => q.q)); remember(src, raw); report(tier, '審題中');
+    try { const { kept, removed } = await verifyQuestions(raw, quiet, tier); return { qs: kept, removed, checked: true }; } catch (e) { console.warn('審題失敗，保留原題', e); return { qs: raw, removed: 0, checked: false }; }
+  };
+  // ---------- 背景補題 ----------
+  const demoNow = () => typeof isDemoBank !== 'undefined' && isDemoBank, unT = t => (bank[t] || []).filter(q => !NLB.seen(q)).length;
+  unusedCount = () => unT(1) + unT(2) + unT(3);
+  let busy = false;
+  topUpBank = async function () {
+    if (busy || !lastSource || lastSource.own || demoNow() || !apiKey || unusedCount() >= 15 || Date.now() - (window.__nlTopT || 0) < (window.__nlTopGap || 45000)) return;
+    busy = true; window.__nlTopT = Date.now(); const src = lastSource, tiers = [1, 2, 3].sort((a, b) => unT(a) - unT(b)).slice(0, 2); tell();
+    try {
+      const rs = await Promise.all(tiers.map(t => makeTier(src, t, 10, () => { }, true).catch(e => { console.warn(e); return { qs: [] }; }))); if (lastSource !== src) return; let add = 0;
+      rs.forEach((r, i) => { const t = tiers[i]; bank[t] = NLB.fresh([...bank[t], ...r.qs.sort(() => Math.random() - .5)]); bankAll[t].push(...r.qs); if (bankAll[t].length > 90) bankAll[t] = NLB.fresh(bankAll[t]).slice(-90); add += r.qs.length; });
+      window.__nlTopGap = add < 3 ? Math.min(600000, (window.__nlTopGap || 45000) * 2) : 45000; NLB.save(src, bankAll); if (add) toast(`📚 AI 補了 ${add} 題新題目，接下來會先出新題`, '#34d399');
+    } finally { busy = false; tell(); }
+  };
+  const tell = () => { try { if (typeof NLX !== 'undefined') NLX.render(); } catch (e) { } };
+  window.NLAI = { get busy() { return busy; }, used: () => NAME[used] || used, lite: () => lite(used), ROLE, coolOf, histOf, plan };
+  // 需要思考的題目多給一點時間
+  if (typeof timeFor === 'function') timeFor = v => QUESTION_TIME + (v === 3 ? 10 : v === 2 ? 5 : 0);
+  // ---------- 畫面：用哪個模型出的、全部換新題、進來就補 ----------
+  const line = () => provider === 'gemini' && used ? `出題：${NAME[used] || used}${lite(used) ? '（今天較聰明的模型免費次數用完了，下午三、四點後會重算）' : ''}` : '';
+  if (typeof showReady === 'function') { const f = showReady; showReady = (a, b) => f(a, b + (line() ? `<br>${line()}` : '')); }
+  if (typeof showSuccessPrompt === 'function') { const f = showSuccessPrompt; showSuccessPrompt = (a, b) => f(a, b + (line() ? `\n${line()}` : '')); }
+  const hook = () => {
+    const row = document.querySelector('.nlxrow'), box = document.getElementById('nlxBank'); if (!row || !box || document.getElementById('nlxNew')) return;
+    const B = document.createElement('button'); B.type = 'button'; B.id = 'nlxNew'; B.innerHTML = '🔄 全部換新題'; B.onclick = () => { saveApiKeyFromModal(); if (!apiKey) return alert('要先設定 AI 金鑰，才能請 AI 出新題。'); (typeof regenerateBank === 'function' ? regenerateBank : regenerateQuestions)(); }; row.append(B);
+    const paint = () => { B.style.visibility = lastSource && !lastSource.own && !demoNow() ? '' : 'hidden'; const e = box.lastElementChild; if (busy && e && lastSource && !demoNow()) e.textContent = 'AI 正在補新題，可以先開始玩'; };
+    new MutationObserver(paint).observe(box, { childList: true }); paint();
+  };
+  hook(); addEventListener('load', hook); setTimeout(hook, 600);
+  setTimeout(() => { if (typeof NLX !== 'undefined') try { topUpBank(); } catch (e) { } }, 1800);
+})();
 </script>
 </body>
 </html>

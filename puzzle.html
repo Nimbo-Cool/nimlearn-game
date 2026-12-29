@@ -748,7 +748,7 @@ body[data-view=q] #aPages,body[data-view=a] #qPages{display:none}
 }
 </style>
 <style>
-@media screen{:root{--ink:#2b1d14;--card:#fff8e6;--sun:#e8b04a;--pink:#e0675a}
+@media screen{:root{--ink:#2b1d14;--card:#fff8e6;--sun:#e8b04a;--pink:#c9412f}
 body{background:#1a1220 radial-gradient(circle at 50% 0,#5a3580,#2c1a45 45%,#1a1220 85%) fixed!important}
 .brand h1{color:#ffe3a3;text-shadow:3px 3px 0 #0d0912}.credit{color:#a8947a!important}
 .guide button,.panel,.guide,.tabs,.btn,.num,#qno,.f select,.f input,#board,.gsteps b,.tabs button{border-radius:0!important}
@@ -757,6 +757,14 @@ body{background:#1a1220 radial-gradient(circle at 50% 0,#5a3580,#2c1a45 45%,#1a1
 .noteauto{color:#f4e4c1}.panel .noteauto{color:var(--ink)}
 #app{padding:10px 18px 12px}}
 @media screen and (min-width:901px){.boardwrap{--bs:clamp(480px,min(calc(100vh - var(--over)),calc(100vw - 440px)),820px)!important}.side>*:not(.btn):not(.num){border-radius:0!important}}
+
+/* 版面固定：開題、換題目、切換題型時，標題列和盤面都不會移動 */
+@media screen and (min-width:901px){body[data-mode=screen] #app{position:relative;min-height:718px}#msg,#mmsg{height:96px;min-height:0!important;overflow:auto}
+body[data-mode=screen]:not([data-has="0"]):not(.fold){--over:245px}body[data-mode=screen]:not([data-has="0"]):not(.fold) #settings{position:absolute;left:18px;right:18px;z-index:40;box-shadow:inset -4px -4px 0 #dcc193,inset 4px 4px 0 #fff8e6,0 0 0 4px #e8b04a,0 12px 0 6px #0006!important}body[data-mode=screen]:not([data-has="0"]):not(.fold) #screenView{padding-top:var(--foldh,85px)}}
+
+.btn .pxe,.tabs .pxe,summary .pxe,#status .pxe{margin:0 5px 0 0}#next .pxe,summary .pxe:last-child{margin:0 0 0 5px}
+@media screen{#sheets,.preview,.paperwrap,#exportView>*{border-radius:0!important}}
+.btn:disabled{opacity:1!important;filter:none!important;background:#c4b8a4!important;color:#4b3e30!important;text-shadow:none!important;box-shadow:inset -4px -4px 0 #a3967f,inset 4px 4px 0 #ddd3c2!important}#status.ok{color:#10603a!important}
 </style>
 </head>
 <body data-type="sudoku" data-mode="screen" data-view="q" data-has="0">
@@ -798,12 +806,12 @@ body{background:#1a1220 radial-gradient(circle at 50% 0,#5a3580,#2c1a45 45%,#1a1
       <h1>數獨迷宮</h1>
     </div>
     <div class="tabs" id="typeTabs" role="group" aria-label="題型">
-      <button type="button" data-type="sudoku" class="on"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>數獨</button>
-      <button type="button" data-type="maze"><svg class="ic" aria-hidden="true"><use href="#i-maze"/></svg>迷宮</button>
+      <button type="button" data-type="sudoku" class="on">🔢數獨</button>
+      <button type="button" data-type="maze">🌀迷宮</button>
     </div>
     <div class="tabs mode" id="modeTabs" role="group" aria-label="模式">
-      <button type="button" data-mode="screen" class="on"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg>螢幕操作模式</button>
-      <button type="button" data-mode="export"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>匯出模式</button>
+      <button type="button" data-mode="screen" class="on">🖥️螢幕操作模式</button>
+      <button type="button" data-mode="export">🖨️匯出模式</button>
     </div>
   </header>
 
@@ -818,12 +826,12 @@ body{background:#1a1220 radial-gradient(circle at 50% 0,#5a3580,#2c1a45 45%,#1a1
     </div>
     <label class="f sudoku-only">盤面大小<select id="ssize"><option value="9">9×9（標準）</option><option value="6">6×6（入門）</option><option value="4">4×4（最簡單）</option></select></label>
     <label class="f">題數（1～60）<input id="count" type="number" min="1" max="60" step="1" value="20" inputmode="numeric"></label>
-    <button type="button" class="btn primary" id="btnNew"><svg class="ic" aria-hidden="true"><use href="#i-dice"/></svg>出題</button>
-    <button type="button" class="btn wide" id="btnSave"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>存成題組檔</button>
-    <button type="button" class="btn wide" id="btnLoad"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>讀入題組檔</button>
+    <button type="button" class="btn primary" id="btnNew">🎲出題</button>
+    <button type="button" class="btn wide" id="btnSave">💾存成題組檔</button>
+    <button type="button" class="btn wide" id="btnLoad">📂讀入題組檔</button>
     <input type="file" id="fileLoad" accept=".json,application/json" hidden>
     <details class="adv" id="adv">
-      <summary><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>進階微調<svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+      <summary>⚙️進階微調⬇</summary>
       <div class="advbody">
         <label class="f maze-only">迷宮大小<select id="size"></select></label>
         <label class="f">題組代碼（種子碼）<input id="seed" type="text" maxlength="24" spellcheck="false" autocomplete="off" autocapitalize="characters" placeholder="自動產生"></label>
@@ -852,10 +860,10 @@ body{background:#1a1220 radial-gradient(circle at 50% 0,#5a3580,#2c1a45 45%,#1a1
       <p>已經有存好的題組檔？按上面的「讀入題組檔」就能原樣還原。</p>
     </div>
     <div class="navbar">
-      <button type="button" class="btn" id="prev"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>上一題</button>
+      <button type="button" class="btn" id="prev">◀上一題</button>
       <div id="qno">第 1／20 題</div>
-      <button type="button" class="btn" id="next">下一題<svg class="ic r" aria-hidden="true"><use href="#i-right"/></svg></button>
-      <button type="button" class="btn wide blue" id="btnFs"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg>全螢幕</button>
+      <button type="button" class="btn" id="next">下一題▶</button>
+      <button type="button" class="btn wide blue" id="btnFs">📺全螢幕</button>
     </div>
     <div id="sudokuPlay" class="play sudoku-only">
       <div class="boardwrap"><div id="board" role="grid" aria-label="數獨盤面"></div></div>
@@ -866,10 +874,10 @@ body{background:#1a1220 radial-gradient(circle at 50% 0,#5a3580,#2c1a45 45%,#1a1
         </div>
         <div class="numpad" id="numpad"></div>
         <div class="actions">
-          <button type="button" class="btn good" id="btnCheck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>檢查</button>
-          <button type="button" class="btn sun" id="btnHint"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg>提示</button>
-          <button type="button" class="btn" id="btnRestart"><svg class="ic" aria-hidden="true"><use href="#i-redo"/></svg>重來</button>
-          <button type="button" class="btn blue" id="btnReveal"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>顯示答案</button>
+          <button type="button" class="btn good" id="btnCheck">✅檢查</button>
+          <button type="button" class="btn sun" id="btnHint">💡提示</button>
+          <button type="button" class="btn" id="btnRestart">🔄重來</button>
+          <button type="button" class="btn blue" id="btnReveal">👁️顯示答案</button>
         </div>
         <div id="msg" role="status" aria-live="polite"></div>
       </aside>
@@ -878,9 +886,9 @@ body{background:#1a1220 radial-gradient(circle at 50% 0,#5a3580,#2c1a45 45%,#1a1
       <div class="boardwrap"><div id="mazeBox"></div></div>
       <aside class="side">
         <div class="actions">
-          <button type="button" class="btn sun" id="btnUndo"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg>退回一步</button>
-          <button type="button" class="btn" id="btnMReset"><svg class="ic" aria-hidden="true"><use href="#i-redo"/></svg>重來</button>
-          <button type="button" class="btn blue" id="btnMReveal" style="grid-column:span 2"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>顯示答案路線</button>
+          <button type="button" class="btn sun" id="btnUndo">↩️退回一步</button>
+          <button type="button" class="btn" id="btnMReset">🔄重來</button>
+          <button type="button" class="btn blue" id="btnMReveal" style="grid-column:span 2">👁️顯示答案路線</button>
         </div>
         <div id="mmsg" role="status" aria-live="polite"></div>
       </aside>
@@ -893,9 +901,9 @@ body{background:#1a1220 radial-gradient(circle at 50% 0,#5a3580,#2c1a45 45%,#1a1
       <div class="f">預覽
         <div class="tabs" id="viewTabs"><button type="button" data-view="q" class="on">題目頁</button><button type="button" data-view="a">答案頁</button></div>
       </div>
-      <button type="button" class="btn wide primary" id="btnPrintQ"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>列印題目</button>
-      <button type="button" class="btn wide" id="btnPrintA"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>列印答案</button>
-      <button type="button" class="btn wide2" id="btnPng"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>匯出 PNG 圖檔</button>
+      <button type="button" class="btn wide primary" id="btnPrintQ">🖨️列印題目</button>
+      <button type="button" class="btn wide" id="btnPrintA">🖨️列印答案</button>
+      <button type="button" class="btn wide2" id="btnPng">🖼️匯出 PNG 圖檔</button>
       <p class="note" id="expInfo"></p>
       <p class="note">列印／存成 PDF 是向量格式，放大也不會糊，是正式手冊的主要輸出：按列印後，在列印視窗的「印表機」選「另存為 PDF」；紙張 A4、縮放 100%，並取消「頁首及頁尾」。</p>
       <p class="note">PNG 圖檔給排版軟體用：每題一張 1800 點正方形圖（題目、答案各一組），打包成一個 zip 檔。</p>
@@ -919,7 +927,7 @@ const ST = { seeds: { sudoku: '', maze: '' }, type: 'sudoku', mode: 'screen', vi
   noteMode: false, noteAuto: false };
 const INK = '#2b3a55';
 const f2 = v => +v.toFixed(2);
-const ic = (name, cls) => `<svg class="ic${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const PXI = {"chev": "⬇", "right": "▶", "left": "◀", "bulb": "💡", "check": "✅", "dice": "🎲", "download": "💾", "upload": "📂", "erase": "🧹", "expand": "📺", "eye": "👁️", "grid": "🔢", "maze": "🌀", "image": "🖼️", "monitor": "🖥️", "printer": "🖨️", "redo": "🔄", "sliders": "⚙️", "undo": "↩️"}, ic = (name, cls) => PXI[name] || `<svg class="ic${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const setBtn = (el, name, text, right) => { el.innerHTML = right ? text + ic(name, 'r') : ic(name) + text; };
 const LEVEL_NAME = { easy: '低級', medium: '中級', hard: '高級' };
 const LEVEL_NOTE = {
@@ -2193,6 +2201,8 @@ pxScan(document.body);
 <script>
 // 視窗比較矮時整頁縮小，下面的按鈕才不會被切到
 (() => { const a = document.getElementById('app'); let q = 0; const f = () => { q = 0; a.style.zoom = 1; if (document.body.dataset.mode === 'screen' && innerWidth > 900) a.style.zoom = Math.max(.6, Math.min(1, innerHeight / (a.offsetHeight + 24))); }, l = () => { if (!q) q = requestAnimationFrame(f); }; addEventListener('resize', l); addEventListener('beforeprint', () => { a.style.zoom = 1; }); addEventListener('afterprint', l); addEventListener('click', () => setTimeout(l, 60)); new MutationObserver(l).observe(document.body, { attributes: true, attributeFilter: ['data-has', 'data-mode', 'data-type', 'class'] }); l(); })();
+// 換題目的小視窗：點旁邊或按 Esc 就收起來
+(() => { const open = () => document.body.dataset.mode === 'screen' && document.body.dataset.has !== '0' && !document.body.classList.contains('fold'); addEventListener('pointerdown', e => { if (open() && !e.target.closest('#settings,header,#btnUnfold')) document.body.classList.add('fold'); }); addEventListener('keydown', e => { if (e.key === 'Escape' && open()) document.body.classList.add('fold'); }); })();
 </script>
 </body>
 </html>
