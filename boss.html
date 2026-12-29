@@ -320,6 +320,8 @@ div:has(>#timePanel){position:relative}#timePanel:not(.hidden){position:absolute
 .lvb{grid-column:1/-1}.lvt{font-weight:900;color:#17602e;margin-bottom:6px}#lvPick{grid-template-columns:1fr!important;gap:7px!important}#lvPick button{height:52px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2}#lvPick button b{font-size:16px}#lvPick button small{font-size:14.5px;font-weight:800;letter-spacing:0}
 #lvp{width:230px;text-align:right;font-size:17px;color:#ffe3a3;white-space:nowrap}.ans-btn .lvc{flex:none;font-style:normal;font-size:20px;margin-left:auto;padding-right:6px}.lbt .h small{font-size:17px;color:#ffe3a3;margin-left:auto}.sayb small{font-size:.72em;color:#ffe3a3}
 .nlx #groupNames button.border{overflow:hidden}
+#gnW{position:relative}#gnP{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:3px dashed var(--line);text-align:center;padding:10px;font-weight:900}#gnP b{font-size:20px}#gnP span{font-size:17px;color:var(--mut)}#gnW.pad #groupNames{visibility:hidden}#gnW.pad #gnP{display:flex}
+.lbt{position:relative}.lbt .rn{position:absolute;right:10px;bottom:8px;font:inherit;font-size:16px;font-weight:900;background:#fff8e6;color:#2b1d14;border:3px solid #0d0912;padding:3px 10px;cursor:pointer}
 </style>
 </head>
 <body class="text-white">
@@ -337,7 +339,7 @@ div:has(>#timePanel){position:relative}#timePanel:not(.hidden){position:absolute
     <div id="rulesModal" class="hidden fixed inset-0 z-[70] bg-slate-950/90 backdrop-blur flex items-center justify-center p-4" onclick="closeRules()">
         <div class="max-w-2xl w-full bg-slate-800 border border-slate-600 rounded-2xl p-6 text-left space-y-3 text-base md:text-lg max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
             <h3 class="text-2xl font-black text-amber-300">📖 遊戲規則</h3>
-            <div class="krules"><p><b>1.</b> 1～4 位勇者組隊打魔王，照上面的順序<b>輪流作答</b>，每個人答自己的題目。</p><p><b>2.</b> 輪到你先選招式，再答題。<b>★ 越多招式越強、題目越難</b>。答對招式才會成功，答得快還會 +1。</p><p><b>3.</b> 每個職業有 <b>8 招</b>，手上會有 5 招。<b>用過的招式會換成一招新的</b>，每次輪到都有不同選擇。</p><p><b>4.</b> <b>站位</b>：越靠近魔王是第 1 排。有些招式要站前排或後排才能用，每次輪到可以免費移動一排。</p><p><b>5.</b> <b>恐懼值</b>滿 100 時，可能勇氣覺醒（攻擊 +2），也可能嚇壞（只剩 2 個選項，但效果減半）。</p><p><b>6.</b> 沒輪到的人可以按<b>打氣</b>：恐懼 −15，答題時按還能讓傷害 +1。</p><p><b>7.</b> 能量滿 100 就能放<b>大招</b>，不用答題，兩種大招輪流出現。全隊連續答對 4 題會發動<b>合體技</b>。</p><p><b>8.</b> 魔王每 4 次行動會蓄力攻擊全隊，記得補血、開護盾，或用冰封打斷。</p><p><b>9.</b> 倒地的人答對一題就能站起來。全隊都倒下就輸了。</p><p><b>10.</b> <b>道具</b>放在右上角背包，大家共用，輪到勇者行動時點一下就能用。</p><p><b>11.</b> 答錯的題目過幾題會回來，答對傷害 +3。每隻魔王都有自己的特性。</p><p><b>12.</b> <b>平板作答</b>：設定選「一位勇者一台」或「每人一台」，掃 QR code 進來，招式和題目都在自己的平板上。每人一台時，輪流由一位隊員選招式，全隊過半答對就成功。</p><p><b>13.</b> <b>助攻</b>：平板作答時，沒輪到的隊伍也一起答，過半答對，傷害 +1；其他隊全部答對 +2。</p><div class="kii" id="ruleItems"></div></div>
+            <div class="krules"><p><b>1.</b> 1～4 位勇者組隊打魔王，照上面的順序<b>輪流作答</b>，每個人答自己的題目。</p><p><b>2.</b> 輪到你先選招式，再答題。<b>★ 越多招式越強、題目越難</b>。答對招式才會成功，答得快還會 +1。</p><p><b>3.</b> 每個職業有 <b>8 招</b>，手上會有 5 招。<b>用過的招式會換成一招新的</b>，每次輪到都有不同選擇。</p><p><b>4.</b> <b>站位</b>：越靠近魔王是第 1 排。有些招式要站前排或後排才能用，每次輪到可以免費移動一排。</p><p><b>5.</b> <b>恐懼值</b>滿 100 時，可能勇氣覺醒（攻擊 +2），也可能嚇壞（只剩 2 個選項，但效果減半）。</p><p><b>6.</b> 沒輪到的人可以按<b>打氣</b>：恐懼 −15，答題時按還能讓傷害 +1。</p><p><b>7.</b> 能量滿 100 就能放<b>大招</b>，不用答題，兩種大招輪流出現。全隊連續答對 4 題會發動<b>合體技</b>。</p><p><b>8.</b> 魔王每 4 次行動會蓄力攻擊全隊，記得補血、開護盾，或用冰封打斷。</p><p><b>9.</b> 倒地的人答對一題就能站起來。全隊都倒下就輸了。</p><p><b>10.</b> <b>道具</b>放在右上角背包，大家共用，輪到勇者行動時點一下就能用。</p><p><b>11.</b> 答錯的題目過幾題會回來，答對傷害 +3。每隻魔王都有自己的特性。</p><p><b>12.</b> <b>平板作答</b>：設定選「一位勇者一台」或「每人一台」，掃 QR code 進來，招式和題目都在自己的平板上。名字和職業由學生自己選。每人一台時，輪流由一位隊員選招式和作答。</p><p><b>13.</b> <b>助攻</b>：平板作答時，輪到的人一選答案就馬上出招。其他人要<b>比他更快答對</b>，才算助攻，傷害 +1；其他隊都助攻成功 +2。</p><div class="kii" id="ruleItems"></div></div>
             <div class="text-right"><button onclick="closeRules()" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-slate-900 font-black">知道了</button></div>
         </div>
     </div>
@@ -6379,14 +6381,15 @@ function liveRoom(O) {   // O：{ key 記房號用的名字, state 要送的畫�
 // =====================================================================
 //  知識魔王戰：平板作答
 //  ‧一位勇者一台：平板上選招式、看題目、答題、用道具、打氣
-//  ‧每人一台：每次輪一位隊員選招式，全隊一起答，過半答對招式就成功
-//  ‧沒輪到的隊伍也一起答同一題，過半答對算「助攻」，傷害 +1（其他隊全部答對 +2）
+//  ‧每人一台：每次輪一位隊員選招式、作答
+//  ‧輪到的人一選答案就馬上出招，不等別人；其他人要比他更快答對才算「助攻」，傷害 +1（其他隊都助攻 +2）
+//  ‧名字和職業由學生進來以後自己選。名字拆成一個字一個數字送，不用改 Firebase 規則，關房間就一起刪掉
 // =====================================================================
 (() => {
   const MODES = [['big', '大螢幕作答', '在大螢幕上按，不用平板'], ['team', '平板：一位勇者一台', '每一組一台，題目在平板上看'], ['solo', '平板：每人一台', '用座號加入，分成幾隊一起答']], CO = ['warrior', 'mage', 'knight', 'healer', 'archer', 'ninja', 'summoner'], EXTRA = 4;
-  let mode = localStorage.getItem('boss_ans') || 'big', auto = localStorage.getItem('race_auto') !== '0', seats = Math.min(36, Math.max(1, +localStorage.getItem('race_seats') || 29)), who = {}, asg = {}, seq = 0, ph = 'lobby', vis = false, pend = 'fresh', going = false, cp = '', cpT = 0, turns = [0, 0, 0, 0], tal = {}, acted = {}, finT = 0, finK = '', lastTurn = -1, lastQ = null, info = null, dying = null, endAt = 0;
+  let mode = localStorage.getItem('boss_ans') || 'big', auto = localStorage.getItem('race_auto') !== '0', seats = Math.min(36, Math.max(1, +localStorage.getItem('race_seats') || 29)), who = {}, asg = {}, seq = 0, ph = 'lobby', vis = false, pend = 'fresh', going = false, cp = '', cpT = 0, turns = [0, 0, 0, 0], tal = {}, acted = {}, finT = 0, finK = '', lastTurn = -1, lastQ = null, info = null, main = '', pName = [], pCls = [], own = [], rej = {}, dying = null, endAt = 0;
   if (!MODES.some(m => m[0] === mode)) mode = 'big';
-  const RM = liveRoom({ key: 'boss_room', state: () => state(), data: () => data(), hot: () => ['lobby', 'choose', 'q', 'show'].includes(ph), reset: () => { seq = 0; who = {}; asg = {}; acted = {}; ph = 'lobby'; } });
+  const RM = liveRoom({ key: 'boss_room', state: () => state(), data: () => data(), hot: () => ['lobby', 'choose', 'q', 'show'].includes(ph), reset: () => { seq = 0; who = {}; asg = {}; acted = {}; ph = 'lobby'; pName = []; pCls = []; own = []; rej = {}; } });
   const on = () => mode !== 'big' && !!RM.code, J = () => (RM.R && RM.R.j) || {}, seat = p => (J()[p] || {}).n || 0, mem = g => Object.keys(who).filter(p => who[p] === g).sort((a, b) => seat(a) - seat(b) || (a < b ? -1 : 1)), Q = k => (RM.R && RM.R.a && RM.R.a['q' + k]) || {}, unit = () => mode === 'solo' ? '人' : '隊';
   const inGame = () => game && !game.over && ph !== 'lobby', cnt = () => inGame() ? game.n : groupCount;
   function assign() {
@@ -6395,16 +6398,29 @@ function liveRoom(O) {   // O：{ key 記房號用的名字, state 要送的畫�
     else { ok.forEach(([p, j]) => { const g = auto ? asg[p] : j.g >= 0 ? j.g : asg[p]; if (g >= 0 && g < n) { w[p] = g; c[g]++; } }); ok.forEach(([p]) => { if (p in w) return; const g = c.indexOf(Math.min(...c)); asg[p] = w[p] = g; c[g]++; }); }
     who = w;
   }
+  // ---------- 學生自己取名字、選職業（老師在設定頁填的不會被蓋掉） ----------
+  const cls0 = heroClass, name0 = teamName; heroClass = i => on() ? pCls[i] || CO[i] : cls0(i); teamName = i => on() ? pName[i] || TEAM_STYLES[i].label : name0(i);
+  const lead = g => mem(g).sort((a, b) => J()[a].a - J()[b].a)[0] || '';   // 每人一台：最早進來的當隊長
+  const NM = 990, nmSum = A => A.reduce((s, c, i) => s + (i + 1) * c, 0) * 7 % 599999;
+  function names() {   // 六個字＋一個核對碼，全部到齊才算數
+    let ch = false; for (let g = 0; g < cnt(); g++) {
+      const p = lead(g); if (own[g] !== p) { if (mode === 'team' && p) { pName[g] = ''; if (!inGame()) pCls[g] = ''; ch = true; } own[g] = p; } if (!p) continue;
+      const k = Q(NM + 6)[p]; if (!k) continue; const A = [0, 1, 2, 3, 4, 5].map(i => (Q(NM + i)[p] || {}).t || 0); if (nmSum(A) !== k.t || rej[p] === k.t) continue; delete rej[p];
+      const n = String.fromCharCode(...A.filter(c => c > 32 && c < 65536 && !(c >= 0xD800 && c < 0xF900) && !(c > 126 && c < 161))); if (n !== (pName[g] || '')) { pName[g] = n; ch = true; }
+    }
+    if (ch) { syncEmoji(); if (inGame()) renderAll(); } return ch;
+  }
   // ---------- 送畫面給平板 ----------
   const plain = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return d.textContent.slice(0, 70); }, ic = s => s.replace(/\uFE0F/g, '');
+  const SD = { potion: '血最少的人 +8', tea: '恐懼 −40', hourglass: '多 10 秒', lens: '刪掉一個錯的', bomb: '炸魔王 8 點', feather: '倒下自動救起', clover: '答對傷害 +4', change: '換一題', jelly: '大招能量 +50', sticker: '護盾 +6', bento: '全隊 +5 血', storm: '打魔王 14 點', icebomb: '魔王停一次', dice: '打魔王 1～18', call: '打魔王 10 點', pie: '魔王變弱' };
   const skills = i => { const h = game.heroes[i]; if (h.down) return [[ic(RISE.icon), RISE.name, RISE.desc, RISE.tier, 1, 0, 'rise']]; const u = ultOf(h); return handOf(h).map(k => { const ok = canUse(k, i); return [ic(k.icon), k.name, ok ? k.desc : `要站${reqText(k.req)}才能用`, k.tier, ok ? 1 : 0, 0, k.id]; }).concat([[ic(u.icon), '大招・' + u.name, h.energy >= 100 ? u.desc + '（免答題）' : `能量 ${h.energy} / 100`, 0, h.energy >= 100 ? 1 : 0, 1, 'ult']]); };
   function state() {
-    const n = cnt(), s = { G: 'boss', k: seq, ph, m: mode, n, au: auto ? 1 : 0, nm: Array.from({ length: n }, (_, i) => String(teamName(i)).slice(0, 8)), cl: Array.from({ length: n }, (_, i) => inGame() || ph === 'end' && game ? game.heroes[i].cls : heroClass(i)), w: who, ac: -1 };
+    const n = cnt(), s = { G: 'boss', k: seq, ph, m: mode, n, au: auto ? 1 : 0, nm: Array.from({ length: n }, (_, i) => String(teamName(i)).slice(0, 8)), cl: Array.from({ length: n }, (_, i) => inGame() || ph === 'end' && game ? game.heroes[i].cls : heroClass(i)), w: who, ac: -1 }; if (ph === 'lobby') { s.ld = Array.from({ length: n }, (_, i) => lead(i)); s.ln = s.ld.map(p => p ? seat(p) : 0); s.rj = s.ld.map(p => p && p in rej ? 1 : 0); }
     if (mode === 'solo') { s.hi = seats; s.st = Object.keys(who).map(seat); } if (!game || ph === 'lobby') return JSON.stringify(s);
-    s.ac = game.active; s.hp = game.heroes.map(h => [h.hp, h.maxHp, h.stress, h.energy]); if (n > 1) s.ch = game.heroes.map(h => h.cheers); const c = game.cur, bag = () => { s.bag = game.bag.map(k => [ic(ITEMS[k].icon), ITEMS[k].name, ITEMS[k].desc, k === 'feather' ? '-' : ['lens', 'change', 'clover'].includes(k) ? 'q' : '']); };
+    s.ac = game.active; s.hp = game.heroes.map(h => [h.hp, h.maxHp, h.stress, h.energy]); if (n > 1) s.ch = game.heroes.map(h => h.cheers); const c = game.cur, bag = () => { s.bag = game.bag.map(k => [ic(ITEMS[k].icon), ITEMS[k].name, SD[k] || ITEMS[k].desc, k === 'feather' ? '-' : ['lens', 'change', 'clover'].includes(k) ? 'q' : '']); };
     if (ph === 'choose') { s.cp = cp; s.cn = seat(cp); s.sk = skills(game.active); const h = game.heroes[game.active], r = rankOf(game.active); if (n > 1 && !h.down) s.mv = [h.moved || r >= n ? 0 : 1, h.moved || r <= 1 ? 0 : 1, r]; bag(); }
     else if ((ph === 'q' || ph === 'show') && c) {
-      s.cp = cp; s.sn = c.sk.name; s.q = c.q.q; s.o = c.q.options; s.rm = [...c.removed]; s.sec = c.limit; s.e = Math.round(c.t0 + c.limit * 1000 + c.clk); if (c.fogUntil && performance.now() < c.fogUntil) s.fg = 1;
+      s.cp = main; s.cn = seat(main); s.sn = c.sk.name; s.q = c.q.q; s.o = c.q.options; s.rm = [...c.removed]; s.sec = c.limit; s.e = Math.round(c.t0 + c.limit * 1000 + c.clk); if (c.fogUntil && performance.now() < c.fogUntil) s.fg = 1;
       if (ph === 'show') { s.an = c.q.answer; s.ex = String(c.q.explanation || '').slice(0, 160); s.rt = info ? info.t : ''; if (!c.ok) s.nx = 1; } else bag();
     } else if (ph === 'end') { s.win = (game.over ? game.win : game.bossHp <= 0) ? 1 : 0; s.cr = tal; if (endAt) s.at = endAt; } else s.say = game.phase === 'intro' ? `${game.boss.n} 擋住去路！老師按「開始戰鬥」就出發` : plain(game.say);
     return JSON.stringify(s);
@@ -6413,7 +6429,7 @@ function liveRoom(O) {   // O：{ key 記房號用的名字, state 要送的畫�
   function sync() {
     if (!on() || !game) return; if (game.over || dying === game) ph = 'end'; else ph = { choose: 'choose', question: 'q', result: 'show', boss: 'boss' }[game.phase] || 'wait';
     if (ph === 'choose' && game.turnNo !== lastTurn) { lastTurn = game.turnNo; next(); captain(); }
-    if (ph === 'q' && game.cur.q !== lastQ) { const c = game.cur; lastQ = c.q; if (!c.pad) { c.pad = 1; c.limit += EXTRA; } c.clk = RM.now() - performance.now(); next(); }
+    if (ph === 'q' && game.cur.q !== lastQ) { const c = game.cur; lastQ = c.q; if (!c.pad) { c.pad = 1; c.limit += EXTRA; } c.clk = RM.now() - performance.now(); main = mem(game.active).includes(cp) ? cp : mem(game.active)[0] || ''; next(); }
     RM.push(); prog();
   }
   const next = () => { seq++; acted = {}; clearTimeout(finT); finK = ''; };
@@ -6421,42 +6437,44 @@ function liveRoom(O) {   // O：{ key 記房號用的名字, state 要送的畫�
     const g = game.active, M = mem(g); clearTimeout(cpT); cp = M.length ? M[turns[g]++ % M.length] : ''; const k = seq; if (M.length > 1) cpT = setTimeout(() => { if (on() && ph === 'choose' && seq === k) { cp = '*'; RM.push(); } }, 15000);
   }
   function data() {
-    if (!on() || !RM.R) return; const w0 = JSON.stringify(who); assign(); if (vis) draw(); if (JSON.stringify(who) !== w0) { if (inGame() && game.active >= 0 && cp !== '*' && who[cp] !== game.active) { const M = mem(game.active); cp = M[0] || ''; } RM.push(); }
+    if (!on() || !RM.R) return; const w0 = JSON.stringify(who); assign(); const nw = names(); if (vis) draw(); if (nw) RM.push(); if (JSON.stringify(who) !== w0) { if (inGame() && game.active >= 0) { const M = mem(game.active); if (cp !== '*' && who[cp] !== game.active) cp = M[0] || ''; if (ph === 'q' && who[main] !== game.active) main = M[0] || ''; } RM.push(); }
     const V = Q(seq + 500); for (const p in who) { const v = V[p]; if (!v || acted[p] === v.t) continue; acted[p] = v.t; try { handle(p, who[p], v.t % 100); } catch (e) { console.warn(e); } }
     collect();
   }
   function handle(p, g, c) {
-    if (ph === 'lobby') { if (c >= 60 && c < 67) { setClass(g, CO[c - 60]); draw(); RM.push(); } return; }
+    if (ph === 'lobby') { if (c >= 60 && c < 67 && p === lead(g)) { pCls[g] = CO[c - 60]; syncEmoji(); if (vis) draw(); RM.push(); } return; }
     if (!inGame()) return; const mine = g === game.active, cap = mine && (cp === p || cp === '*');
     if (c === 90) { if (!mine) cheer(g); return; } if (!cap) return;
-    if (ph === 'choose' && c >= 10 && c < 17) { const s = skills(g)[c - 10]; if (s && s[4]) chooseSkill(g, s[6]); }
+    if (ph === 'choose' && c >= 10 && c < 17) { const s = skills(g)[c - 10]; if (s && s[4]) { cp = p; chooseSkill(g, s[6]); } }
     else if (ph === 'choose' && (c === 20 || c === 21)) stepMove(g, c === 20 ? 1 : -1); else if (c >= 40 && c < 46 && (ph === 'choose' || ph === 'q')) askItem(c - 40); else if (c === 80 && ph === 'show' && !game.cur.ok) proceed();
   }
-  // ---------- 收答案：輪到的隊全部選好，再等一下其他隊 ----------
+  // ---------- 收答案：輪到的人一選就出招 ----------
   function collect() {
-    if (ph !== 'q' || !game.cur || game.cur.done) return; prog(); const a = Q(seq), M = mem(game.active), all = Object.keys(who); if (!M.length || !M.every(p => a[p])) { clearTimeout(finT); finK = ''; return; }
-    const full = all.every(p => a[p]), k = seq + (full ? 'a' : 'b'); if (k === finK) return; finK = k; clearTimeout(finT); const s = seq; finT = setTimeout(() => { if (on() && seq === s && ph === 'q' && !game.cur.done) answerQ(game.active, -1); }, FAST() ? 0 : full ? 900 : 5000);
+    if (ph !== 'q' || !game.cur || game.cur.done) return; prog(); const v = Q(seq)[main]; if (!v || game.cur.removed.has(v.p) || finK === seq) return;
+    finK = seq; const s = seq; finT = setTimeout(() => { if (on() && seq === s && ph === 'q' && !game.cur.done) answerQ(game.active, -1); }, 0);
   }
-  const rate = (g, a, an) => { const M = mem(g), r = M.filter(p => a[p] && a[p].p === an); return { M, r, ok: M.length && r.length / M.length >= .5 }; };
+  const rate = (g, a, an) => { const M = mem(g), d = M.filter(p => a[p] && p !== main), r = d.filter(p => a[p].p === an); return { M, d, r, ok: d.length > 0 && r.length / d.length >= .5 }; };   // 只看搶先答的人
   const ans0 = answerQ; answerQ = function (i, opt) {
     const c = game && game.cur; if (!on() || !c || c.done || game.phase !== 'question' || opt >= 0 && c.removed.has(opt)) return ans0(i, opt);
     const a = Q(seq), an = c.q.answer, R = rate(i, a, an); clearTimeout(finT);
-    if (opt < 0 && R.M.some(p => a[p])) {
+    const mv = a[main], byPad = opt < 0;
+    if (byPad && mv && !c.removed.has(mv.p)) { opt = mv.p; c.t0 = performance.now() - Math.min(mv.t, performance.now() - c.t0); }
+    else if (byPad && R.d.length) {   // 輪到的人一直沒答，時間到了：看隊友的答案
       if (R.ok) { opt = an; c.t0 = performance.now() - R.r.reduce((s, p) => s + a[p].t, 0) / R.r.length; }
-      else { const wr = R.M.filter(p => a[p] && a[p].p !== an && !c.removed.has(a[p].p)).map(p => a[p].p), left = [0, 1, 2, 3].filter(k => k !== an && !c.removed.has(k)); opt = wr.length ? wr.sort((x, y) => wr.filter(v => v === y).length - wr.filter(v => v === x).length)[0] : left.length ? left[0] : -1; }
+      else { const wr = R.d.filter(p => a[p].p !== an && !c.removed.has(a[p].p)).map(p => a[p].p); opt = wr.length ? wr.sort((x, y) => wr.filter(v => v === y).length - wr.filter(v => v === x).length)[0] : -1; }
     }
-    const oth = game.heroes.map((_, g) => g).filter(g => g !== i && mem(g).length), help = oth.filter(g => rate(g, a, an).ok), N = [0, 0, 0, 0]; let tot = 0, right = 0;
-    Object.keys(who).forEach(p => { const v = a[p]; if (v) N[v.p]++; if (mode === 'solo') { tot++; if (v && v.p === an) right++; } if (v || who[p] === i) { const t = tal[p] || (tal[p] = [0, 0]); t[1]++; if (v && v.p === an) t[0]++; } });
-    if (mode === 'team') { tot = oth.length + 1; right = help.length + (opt === an ? 1 : 0); } info = { N, t: `全部 ${tot} ${unit()}有 ${right} ${unit()}答對` };
-    const plus = help.length ? help.length === oth.length && oth.length > 1 ? 2 : 1 : 0; if (plus && opt === an) { c.cheer += plus; setTimeout(() => toast(`🤝 ${help.map(teamName).join('、')} 助攻成功！傷害 +${plus}`, '#b8ffb0'), 250); }
+    const mate = byPad && !mv ? 0 : R.ok ? 1 : 0, oth = game.heroes.map((_, g) => g).filter(g => g !== i && mem(g).length), help = oth.filter(g => rate(g, a, an).ok), N = [0, 0, 0, 0]; let tot = 0, right = 0;
+    Object.keys(who).forEach(p => { const v = a[p]; if (v) { N[v.p]++; tot++; if (v.p === an) right++; } if (v || p === main) { const t = tal[p] || (tal[p] = [0, 0]); t[1]++; if (v && v.p === an) t[0]++; } });
+    info = { N, t: `${tot} ${unit()}作答，${right} ${unit()}答對` };
+    const plus = help.length ? help.length === oth.length && oth.length > 1 ? 2 : 1 : mate; if (plus && opt === an) { c.cheer += plus; setTimeout(() => toast(`🤝 ${help.map(teamName).concat(mate ? ['隊友'] : []).join('、')} 助攻成功！傷害 +${plus}`, '#b8ffb0'), 250); }
     ans0(i, opt);
   };
   // ---------- 大螢幕上多的資訊 ----------
-  function prog() { const e = document.getElementById('lvp'); if (!e) return; const a = Q(seq), P = Object.keys(who); e.textContent = ph === 'q' ? `📲 選好 ${P.filter(p => a[p]).length} / ${P.length} ${unit()}` : ph === 'show' && info ? info.t : ''; }
+  function prog() { const e = document.getElementById('lvp'); if (!e) return; const a = Q(seq), P = Object.keys(who); e.textContent = ph === 'q' ? `📲 ${main ? mode === 'solo' ? `等 ${seat(main)} 號` : '等平板作答' : '請在這裡答'}　搶答 ${P.filter(p => a[p] && p !== main).length} ${unit()}` : ph === 'show' && info ? info.t : ''; }
   const stage0 = renderStage; renderStage = function () {
     stage0(); if (!on()) return; const h = document.querySelector('#stage .qh'); if (h) { const b = h.querySelector('.bb'); b.insertAdjacentHTML('afterend', '<span id="lvp"></span>'); if (game.phase === 'result' && info) document.querySelectorAll('#stage .ans-btn').forEach((e, k) => e.insertAdjacentHTML('beforeend', `<em class="lvc">${info.N[k]} ${unit()}</em>`)); } sync();
   };
-  const turn0 = startHeroTurn; startHeroTurn = function (i) { turn0(i); if (!on()) return; game.say += mem(i).length ? mode === 'solo' && cp ? `　<small>📲 由 ${seat(cp)} 號選招式</small>` : '　<small>📲 在平板上選</small>' : '　<small>這一隊沒有平板，請在這裡選</small>'; renderStage(); };
+  const turn0 = startHeroTurn; startHeroTurn = function (i) { turn0(i); if (!on()) return; game.say += mem(i).length ? mode === 'solo' && cp ? `　<small>📲 由 ${seat(cp)} 號選招式和作答</small>` : '　<small>📲 在平板上選</small>' : '　<small>這一隊沒有平板，請在這裡選</small>'; renderStage(); };
   // 結算和大螢幕同一時間出現：分出勝負就先送結果，約好幾秒後一起顯示
   const soon = ms => { if (on() && game && !game.over && dying !== game) { dying = game; endAt = Math.round(RM.now() + (FAST() ? 0 : ms)); } };
   const die0 = bossDefeated; bossDefeated = function () { if (game && !game.over && game.phase !== 'dying') soon(1500); die0(); };
@@ -6467,7 +6485,8 @@ function liveRoom(O) {   // O：{ key 記房號用的名字, state 要送的畫�
   const el = document.createElement('div'); el.id = 'lobby'; el.className = 'hidden'; document.body.append(el);
   function draw() {
     const n = cnt(), mid = inGame(), g = el.querySelector('#lbG'), tot = Object.keys(who).length; if (!g) return; g.style.setProperty('--k', n > 1 ? 2 : 1);
-    g.innerHTML = Array.from({ length: n }, (_, i) => { const M = mem(i), S = TEAM_STYLES[i], c = mid ? game.heroes[i].cls : heroClass(i); return `<div class="lbt ${M.length ? 'in' : ''}" style="background:${S.dark};border-color:${S.color}"><div class="h"><img class="spr" src="${PIXEL.hero(c)}" alt="" style="height:64px"><b>${escapeHtml(teamName(i))}</b><small>${CLASSES[c].name}</small></div><div class="s">${mode === 'team' ? M.length ? '✔ 平板進來了' : '等平板…' : M.length ? M.map(p => `<button data-p="${p}" title="點一下，讓這個座號重選">${seat(p)}</button>`).join('') : '還沒有人'}</div></div>`; }).join('');
+    g.innerHTML = Array.from({ length: n }, (_, i) => { const M = mem(i), S = TEAM_STYLES[i], c = mid ? game.heroes[i].cls : heroClass(i), ok = !mid && !!pName[i]; return `<div class="lbt ${M.length ? 'in' : ''}" style="background:${S.dark};border-color:${S.color}"><div class="h"><img class="spr" src="${PIXEL.hero(c)}" alt="" style="height:64px"><b>${escapeHtml(teamName(i))}</b><small>${M.length ? CLASSES[c].name : '等學生選職業'}</small></div><div class="s">${mode === 'team' ? M.length ? ok || mid ? '✔ 平板進來了' : '正在取名字…' : '等平板…' : M.length ? M.map(p => `<button data-p="${p}" title="點一下，讓這個座號重選">${seat(p)}</button>`).join('') : '還沒有人'}</div><button class="rn" data-r="${i}" style="visibility:${ok ? 'visible' : 'hidden'}">請他換名字</button></div>`; }).join('');
+    g.querySelectorAll('[data-r]').forEach(x => { x.onclick = () => { const i = +x.dataset.r, p = lead(i), k = Q(NM + 6)[p]; if (!k) return; rej[p] = k.t; pName[i] = ''; draw(); RM.push(true); }; });
     el.querySelector('#lbN').textContent = mode === 'team' ? `${tot} / ${n} 隊已經進來` : `${tot} 人已經進來`; const b = el.querySelector('#lbGo'); b.disabled = !mid && !tot; b.textContent = mid ? '回到戰鬥 ▶' : '出發！▶'; const hi = el.querySelector('#lbS b'); if (hi) hi.textContent = seats; const e = el.querySelector('#lbA'); if (e) e.textContent = auto ? '分隊：自動平均分' : '分隊：學生自己選';
     g.querySelectorAll('[data-p]').forEach(x => { x.onclick = () => { if (confirm(`要讓 ${seat(x.dataset.p)} 號離開、重新選座號嗎？`)) RM.req('/j/' + x.dataset.p, 'DELETE').catch(() => toast('沒有連上，請再按一次', '#ff9a8a')); }; });
   }
@@ -6487,10 +6506,11 @@ function liveRoom(O) {   // O：{ key 記房號用的名字, state 要送的畫�
   // ---------- 設定畫面 ----------
   function pick() {
     const L = document.querySelectorAll('#nlxGame .nlxsub'), G = L[L.length - 1]; if (!G || document.getElementById('lvPick')) return; const d = document.createElement('div'); d.className = 'lvb'; d.innerHTML = `<div class="lvt">📲 作答方式</div><div id="lvPick">${MODES.map(m => `<button type="button" data-m="${m[0]}"><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div>`; G.append(d);
-    const f = () => d.querySelectorAll('button').forEach(b => b.classList.toggle('nlxon', b.dataset.m === mode)); d.querySelectorAll('button').forEach(b => { b.onclick = () => { if (b.dataset.m === mode) return; if (RM.code) close(); mode = b.dataset.m; localStorage.setItem('boss_ans', mode); f(); }; }); f(); KFIT.later();
+    const gn = $('groupNames'), wr = document.createElement('div'); wr.id = 'gnW'; gn.before(wr); wr.append(gn); wr.insertAdjacentHTML('beforeend', '<div id="gnP"><b>📲 名字和職業不用在這裡填</b><span>這裡只要選「有幾位勇者」</span><span>學生掃碼進來，選好位置，再自己取名字、挑職業</span></div>');
+    const f = () => { wr.classList.toggle('pad', mode !== 'big'); d.querySelectorAll('button').forEach(b => b.classList.toggle('nlxon', b.dataset.m === mode)); }; d.querySelectorAll('button').forEach(b => { b.onclick = () => { if (b.dataset.m === mode) return; if (RM.code) close(); mode = b.dataset.m; localStorage.setItem('boss_ans', mode); f(); }; }); f(); KFIT.later();
   }
   pick(); addEventListener('load', pick); setTimeout(pick, 500);
-  window.LB = { state: () => JSON.parse(state()), get code() { return RM.code; }, get who() { return who; }, get seq() { return seq; }, mem, RM };
+  window.LB = { get main() { return main; }, lead, state: () => JSON.parse(state()), get code() { return RM.code; }, get who() { return who; }, get seq() { return seq; }, mem, RM };
 })();
 
 </script>
@@ -6599,7 +6619,17 @@ window.SLOTMAX = 4; window.SLOTUNIT = "\u4f4d\u52c7\u8005";
   };
   const PLACE = ['夜市', '便利商店', '運動會', '露營', '颱風天', '搭高鐵', '校園菜圃', '照顧寵物', '廚房煮飯', '騎腳踏車', '游泳池', '圖書館', '科展', '資源回收', '打棒球', '海邊淨灘', '過年', '園遊會', '爬山', '公車上', '洗衣服', '下雨的操場', '看牙醫', '水族館', '停電的晚上', '做蛋糕', '放風箏', '校外教學', '設計電玩關卡', '太空站', '古時候的村子', '農場', '蓋房子的工地', '買球鞋', '班級選舉', '整理房間', '拍影片', '學校午餐', '交換禮物', '迷路的時候', '動物園', '修理玩具', '夏天的冷飲店', '寒流來襲', '搬家', '種多肉植物', '疊積木', '玩桌遊'];
   const bagOf = {}, deal = (k, A, n) => { const o = []; while (o.length < n) { if (!bagOf[k] || !bagOf[k].length) bagOf[k] = [...A].sort(() => Math.random() - .5); o.push(bagOf[k].pop()); } return o; };
-  const plan = (t, n) => { const K = deal('k' + t, KIND[t], n), P = deal('p', PLACE, n); return K.map((k, i) => `${i + 1}. ${k}${i % 3 === 2 ? '' : `（情境可用：${P[i]}）`}`).join('\n'); };
+  // 一、二年級另外用簡單的題型：讀得懂最重要，只想一步
+  const KLOW = {
+    2: ['看一個生活畫面，選出為什麼會這樣', '如果這樣做，接下來會怎麼樣', '兩個東西哪裡不一樣', '先做哪一件事，再做哪一件事', '哪一個小朋友說得對', '哪一個做法比較好，為什麼'],
+    3: ['給兩條簡單的線索，猜出是什麼', '小朋友遇到一個小問題，選出最好的辦法', '哪一個和其他三個不一樣', '小朋友做錯了一步，找出是哪一步', '把學過的事情用在家裡或學校']
+  }, FAR = /太空站|工地|設計電玩|古時候|班級選舉|科展|修理玩具|拍影片/;
+  // 各年級：題目最多幾個字、一句話最多幾個字、選項最多幾個字（標點不算，英文單字和數字算一個字）
+  const LQ = [0, 24, 30, 36, 46, 56, 66], LS = [0, 12, 14, 16, 20, 23, 26], LO = [0, 8, 10, 12, 15, 18, 20];
+  const wl = x => String(x || '').replace(/[A-Za-z']+/g, 'x').replace(/[0-9.,%]+/g, 'n').replace(/[^\p{L}\p{N}]/gu, '').length;
+  const STIFF = /何者|試問|下列敘述|該現象|該物|之成因|不得不|不是不|並非不|不可能不|無法不|沒有不/;
+  const wordy = (q, g) => wl(q.q) > LQ[g] * 1.35 ? 'len' : Math.max(...String(q.q).split(/[，。、；：？！,;?!\n]/).map(wl)) > LS[g] * 1.6 ? 'sent' : (q.options || []).some(o => wl(o) > LO[g] * 1.5) ? 'opt' : STIFF.test(q.q) ? 'stiff' : '';
+  const plan = (t, n, g = 4) => { const low = g <= 2 && KLOW[t], K = deal('k' + (low ? 'l' : '') + t, low || KIND[t], n), P = deal(g <= 2 ? 'pl' : 'p', g <= 2 ? PLACE.filter(x => !FAR.test(x)) : PLACE, n); return [...new Set(K)].map(k => '- ' + k).join('\n') + `\n- 生活情境可以從這些挑，也可以自己想：${P.slice(0, 5).join('、')}`; };
   // 教材切段：挑最少用過的幾段，三種難度、每一批都從不同地方出題
   const focus = s => { if (s.type !== 'pdf' || !s.text) return ''; const Z = 700, n = Math.ceil(s.text.length / Z); if (n < 5) return ''; const F = RD('nl_focus_v1', {}), k = labOf(s) + n, C = F[k] || {}; const I = [...Array(n).keys()].sort((a, b) => (C[a] || 0) - (C[b] || 0) || Math.random() - .5).slice(0, 4); I.forEach(i => C[i] = (C[i] || 0) + 1); F[k] = C; const K = Object.keys(F); if (K.length > 12) delete F[K[0]]; WR('nl_focus_v1', F); return `\n\n【這一批優先從下面幾段找題材】（其他段落當參考）\n${I.sort((a, b) => a - b).map(i => '◆ ' + s.text.slice(i * Z, i * Z + Z).trim()).join('\n')}`; };
   TIERS[1].n = 12; TIERS[2].n = 14; TIERS[3].n = 12;
@@ -6607,34 +6637,33 @@ window.SLOTMAX = 4; window.SLOTUNIT = "\u4f4d\u52c7\u8005";
   buildTierPrompt = function (src, tier, n) {
     const { grade, extend } = getQuizSettings(), G = GRADE_NAMES[grade], T = TIERS[tier], who = `台灣國小${G}年級學生`, seen = new Set(), av = [];
     [...histOf(src).map(h => h[2] || h[0]), ...NLB.avoid([]).split('\n').map(x => x.replace(/^- /, ''))].reverse().forEach(x => { const k = String(x).slice(0, 30); if (k && !seen.has(k) && av.length < 220) { seen.add(k); av.push(k); } });
-    const rule = `\n\n【難度：${T.name}】${T.desc}\n【出題範圍】${src.type === 'pdf' ? tierExtendRule(tier, extend, G) : `source 一律填 "課本"。${extend >= 7 ? '可以多出一些課本以外、和這個主題相關的有趣知識（仍要公認正確）。' : ''}`}
+    const rule = `\n\n【難度：${T.name}】${grade <= 2 && tier > 1 ? '把學過的東西用在生活裡，想一想就答得出來。只要想一步，題目要短、要好懂。' : T.desc}\n【出題範圍】${src.type === 'pdf' ? tierExtendRule(tier, extend, G) : `source 一律填 "課本"。${extend >= 7 ? '可以多出一些課本以外、和這個主題相關的有趣知識（仍要公認正確）。' : ''}`}
 
-【這一批的藍圖】照順序出 ${n} 題，每題用指定的題型；情境不適合這個單元就換一個自然的，不要硬湊。題型不適合這個科目時，換成最接近、同樣需要思考的題型，不可以退回考背誦：
-${plan(tier, n)}
+【題型方向】給你參考，讓題目有變化。不適合這個單元的，就換成你覺得更好的問法：
+${plan(tier, n, grade)}
 
-【讓題目新鮮】
-- 這一批裡，每題考不同的知識點；同一個名詞最多當一次正確答案。題目的開頭和問法要有變化，「下列何者正確」這類問法整批最多 1 題。
-- 先想「學生最容易想錯的地方」，把它做成錯誤選項。三個錯誤選項都要像真的會有人選，長度和正確選項差不多，不能一看就知道是錯的。整批題目裡，正確選項是四個裡面最長的，不要超過四分之一。
-- 題目不可以直接把答案講出來，也不可以從選項的長短、用字猜到答案。
+【好題目的樣子】
+1. 考理解，不考死背：用學過的概念想得出答案。不考課文裡的特定數字、年份、人名；要用到的數據直接寫在題目裡。
+2. 加深加廣是「想得更深」，不是字變多、句子變難。可以生活化、有素養題的味道，但情境要自然；直接問比較清楚的，就直接問。
+3. 用${G}年級學生平常說話的方式寫，句子短，念一次就懂。${GRADE_GUIDE[grade]}
+4. 問句只有一種讀法，答案只有一個。三個錯誤選項是學生真的會想錯的，長短和正確選項差不多。
+5. 每題考不同的重點，問法有變化。
 
-【考思考，不考死背】
-- 每題都要能用學過的概念「想出來」。不考課文、實驗、圖表裡的特定數字、年份、人名、地名，也不考課本某個例子的細節。
-- 需要數字時，把數據直接寫進題目，讓學生算或推。
-  ✗「實驗中小車滑行了幾公分？」 ✓「小明把斜坡墊高後，小車滑得更遠。他想讓小車再更遠，最該試哪個方法？」
-  ✗「蒸發是什麼意思？」 ✓「同樣一杯水，倒進盤子比留在杯子裡更快不見，最可能的原因是？」
+【比較看看】
+✗「小華於冷飲店觀察到盛裝冰飲的杯壁外側有水珠附著，試問該現象最可能的成因為何？」（拗口）
+✓「冰飲料放在桌上，杯子外面出現小水珠。這些水是從哪裡來的？」
+✗「實驗中小車滑行了幾公分？」（背數字）
+✓「小明把斜坡墊高，小車滑得更遠。想讓它再更遠，可以怎麼做？」
+✗「牆上貼著『半途而廢』，哪種行為最符合？」（有兩種讀法）
+✓「哪一個人的做法是半途而廢？」
 
-【品質要求】
-- 繁體中文、台灣用語，用字符合${G}年級程度。年級程度：${GRADE_GUIDE[grade]}${tier > 1 ? `\n- 需要交代情境或數據時，題目可以比上面的字數長一些，但不要超過 ${[0, 35, 45, 55, 70, 80, 90][grade]} 字，每句話都要短。` : ''}
-- 不考${G}年級還沒學過的概念或專有名詞（教材內文有寫到的除外）。
-- 只有一個正確答案，不可以有兩個都算對。避免「以上皆是」「以上皆非」和否定句問法。
-- 計算題自己先驗算一次，確定答案在選項裡。
-- explanation 用一句話說出「為什麼」，讓答錯的學生看得懂。
-- 每題加一個 "point" 欄位，用 15 字以內寫這題考的知識點。`;
-    const avoid = av.length ? `\n\n【以下知識點已經考過】這份題庫是複習用的，所以 ${n} 題裡大約 ${Math.round(n / 3)} 題，請從下面挑這個單元最重要的概念再考一次，但題型、情境、問法和正確選項的寫法都要換新，讓只背過答案的學生也得重新想；其他題目考還沒考過的知識點。不可以只是換句話說：\n${av.join('、')}` : '';
+【格式】繁體中文、台灣用語。explanation 用一句話說為什麼。每題加 "point"，15 字以內寫這題考的重點。`;
+    const avoid = av.length ? `\n\n【已經考過的重點】這是複習題庫，大約三分之一可以從下面挑重要的再考一次，但題型、情境和問法要換新，不要只是換句話說；其他題目考還沒考過的：\n${av.join('、')}` : '';
     if (src.type === 'pdf') return extend === 9 ? `以下是課本某個單元的內文。請先整理出這個單元的主題和重要概念（不用輸出），再依照這些主題，為${who}出 ${n} 道四選一的「課外延伸」選擇題。\n\n【課本單元內文（只用來確定主題範圍）】\n${src.text}${rule}${avoid}\n\n${JSON_FORMAT}` : `你是很會出題的國小老師，出的題目讓學生覺得有趣、需要動腦。請根據以下教材內文，為${who}出 ${n} 道四選一選擇題。\n\n【教材內文】\n${src.text}${focus(src)}${rule}${avoid}\n\n${JSON_FORMAT}`;
     return `你是很會出題的國小老師，出的題目讓學生覺得有趣、需要動腦。請針對主題「${src.topic}」，為${who}設計 ${n} 道四選一單選題。${rule}${avoid}\n\n${JSON_FORMAT}`;
   };
   // ---------- 審題：兩個不同的模型各做一次，兩邊都答對才留下 ----------
+  const hard = new WeakSet();
   verifyQuestions = async function (questions, quiet, tier = 1) {
     const { grade } = getQuizSettings(), G = GRADE_NAMES[grade];
     const askV = async (perm, r) => {
@@ -6643,16 +6672,17 @@ ${plan(tier, n)}
 對每一題回報（請先想清楚再回答）：
 - why：用一句話寫出你的解題理由（30 字內）
 - best：你認為唯一正確的選項索引（0~3）
-- ok：true 代表事實正確、只有一個正確答案、沒有爭議；只要有任何疑慮（事實可能錯誤、兩個以上選項都說得通、題意不清、數字或單位有誤、超出${G}年級程度、用字太難）就填 false
+- ok：true 代表事實正確、只有一個正確答案、沒有爭議；只要有任何疑慮（事實可能錯誤、兩個以上選項都說得通、題意不清、問句可以有兩種讀法而選到不同答案、數字或單位有誤、超出${G}年級程度、用字太難）就填 false
 - rote：true 代表這題只能靠「背課本的特定細節」才答得出來（課文或實驗裡的數字、年份、名稱），用學過的概念和題目給的資訊想不出來；能用道理推出來的，填 false
+- read：1 代表${G}年級學生念一次就懂；0 代表拗口、句子太長、一次講太多事、情境硬湊，或用詞超過${G}年級
 - think：1 代表看過就會、不用想；2 代表要理解後想一步；3 代表要讀資料或經過兩步推理
-- fix：只有在題目或選項有錯字、簡體字、標點錯誤、語句不通順時才給，格式 {"q":"修正後的題目","options":["…","…","…","…"]}，選項順序和意思都不能改；你選的 best 如果明顯比其他三個選項長（一看長短就猜得到），也要給 fix，把它改短成和其他選項差不多；沒有問題就不要給
+- fix：題目或選項有錯字、簡體字、標點錯誤、語句不通順，或 read 是 0 時才給。read 是 0 就把題目改寫得短一點、口語一點，題目問的事和正確答案都不能變，格式 {"q":"修正後的題目","options":["…","…","…","…"]}，選項順序和意思都不能改；你選的 best 如果明顯比其他三個選項長（一看長短就猜得到），也要給 fix，把它改短成和其他選項差不多；沒有問題就不要給
 - 年級程度參考：${GRADE_GUIDE[grade]}
 
 題目：
 ${JSON.stringify(list)}
 
-請嚴格以 JSON 格式輸出：{"results":[{"id":0,"why":"……","best":1,"ok":true,"rote":false,"think":2}]}`;
+請嚴格以 JSON 格式輸出：{"results":[{"id":0,"why":"……","best":1,"ok":true,"rote":false,"read":1,"think":2}]}`;
       role = r; const parsed = parseJsonLoose(await callGeminiRaw(prompt, 3, quiet, true));
       const results = (Array.isArray(parsed) ? parsed : (parsed.results || Object.values(parsed).find(Array.isArray) || [])).filter(x => x && x.id !== undefined && x.best !== undefined); if (results.length < questions.length / 2) throw new Error('審題結果格式不符'); return new Map(results.map(x => [Number(x.id), x]));
     };
@@ -6661,7 +6691,8 @@ ${JSON.stringify(list)}
     questions.forEach((q, i) => {
       const r = a.get(i); if (!r || r.ok !== true || r.rote === true || Number(r.best) !== q.answer) return; let r2 = null; if (b) { r2 = b.get(i); if (!r2 || r2.ok !== true || r2.rote === true || mix[i][Number(r2.best)] !== q.answer) return; }
       if (tier > 1 && Number(r.think) === 1 && (!r2 || Number(r2.think) === 1)) return;   // 不用想就會的，不放進 ★★ 和 ★★★
-      let out = q; const f = r.fix; if (f && typeof f.q === 'string' && f.q.trim() && NLB.sim(f.q, q.q) > .6) { const op = Array.isArray(f.options) && f.options.length === 4 && f.options.every((o, k) => typeof o === 'string' && o.trim() && NLB.sim(o, q.options[k]) > .4) ? f.options : q.options; out = NLB.clean(Object.assign({}, q, { q: f.q, options: op })); }
+      let out = q; const f = r.fix; if (f && typeof f.q === 'string' && f.q.trim() && NLB.sim(f.q, q.q) > (r.read === 0 ? .4 : .6)) { const op = Array.isArray(f.options) && f.options.length === 4 && f.options.every((o, k) => typeof o === 'string' && o.trim() && NLB.sim(o, q.options[k]) > .4) ? f.options : q.options; out = NLB.clean(Object.assign({}, q, { q: f.q, options: op })); }
+      if (r.read === 0 && (!r2 || r2.read === 0) && out === q) hard.add(out);   // 兩個都說難讀，又沒有改好
       kept.push(out);
     });
     return { kept, removed: questions.length - kept.length };
@@ -6678,7 +6709,7 @@ ${JSON.stringify(list)}
   makeTier = async function (src, tier, n, report, quiet) {
     role = 'make'; lv = tier === 1 ? 'low' : 'medium'; const got = NLB.dedupe(normalizeQuestions(parseJsonLoose(await callGeminiRaw(buildTierPrompt(src, tier, n), 3, quiet))), typeof bankAll !== 'undefined' ? bankAll : null), raw = got.filter(q => !again(src, q) && !/same|all|told/.test(flaw(q)));
     if (!raw.length) return { qs: [], removed: 0, checked: true }; previousQs.push(...raw.map(q => q.q)); remember(src, raw); report(tier, '審題中');
-    try { const { kept, removed } = await verifyQuestions(raw, quiet, tier), fair = kept.filter(q => !flaw(q)), qs = fair.length >= Math.min(5, kept.length) ? fair : kept; return { qs, removed: removed + kept.length - qs.length, checked: true }; } catch (e) { console.warn('審題失敗，保留原題', e); return { qs: raw, removed: 0, checked: false }; }
+    try { const { kept, removed } = await verifyQuestions(raw, quiet, tier), gr = getQuizSettings().grade, fair = kept.filter(q => !flaw(q) && !hard.has(q) && !wordy(q, gr)), qs = fair.length >= Math.min(5, kept.length) ? fair : kept; return { qs, removed: removed + kept.length - qs.length, checked: true }; } catch (e) { console.warn('審題失敗，保留原題', e); return { qs: raw, removed: 0, checked: false }; }
   };
   // ---------- 背景補題 ----------
   const demoNow = () => typeof isDemoBank !== 'undefined' && isDemoBank, unT = t => (bank[t] || []).filter(q => !NLB.seen(q)).length;
@@ -6694,7 +6725,7 @@ ${JSON.stringify(list)}
     } finally { busy = false; tell(); }
   };
   const tell = () => { try { if (typeof NLX !== 'undefined') NLX.render(); } catch (e) { } };
-  window.NLAI = { flaw, get busy() { return busy; }, used: () => NAME[used] || used, lite: () => lite(used), ROLE, coolOf, histOf, plan };
+  window.NLAI = { flaw, wordy, get busy() { return busy; }, used: () => NAME[used] || used, lite: () => lite(used), ROLE, coolOf, histOf, plan };
   // 需要思考的題目多給一點時間
   if (typeof timeFor === 'function') timeFor = v => QUESTION_TIME + (v === 3 ? 10 : v === 2 ? 5 : 0);
   // ---------- 畫面：用哪個模型出的、全部換新題、進來就補 ----------
