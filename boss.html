@@ -277,6 +277,9 @@ div:has(>#timePanel){position:relative}#timePanel:not(.hidden){position:absolute
 #lbG{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:repeat(var(--k),minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}.lbt{border:4px solid;padding:8px 12px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow:hidden;color:#fff;box-shadow:inset 0 0 0 200px #0000004d}.lbt.in{box-shadow:inset 0 0 0 3px #ffffff55}.lbt .h{display:flex;align-items:center;gap:8px;font-size:23px;white-space:nowrap}.lbt .s{font-size:19px;font-weight:900;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start}.lbt .s i{font-style:normal;background:#fff8e6;color:#2b1d14;min-width:36px;text-align:center;padding:1px 5px;border:3px solid #0d0912}
 #lbGo{height:72px;font-size:30px}#lvChip.hidden{display:none!important}
 .lbt .s button{font:inherit;font-weight:900;background:#fff8e6;color:#2b1d14;min-width:36px;padding:1px 5px;border:3px solid #0d0912;cursor:pointer}
+#lbS{display:inline-flex;align-items:center;gap:6px;font-size:20px;color:#ffe3a3;white-space:nowrap}#lobby #lbS button{width:46px;padding:0;font-size:24px}#lbS b{width:44px;text-align:center;font-size:26px}
+#lbS{flex:none}#lbN{white-space:nowrap;flex:none}.lbh .kbtn{flex:none}
+#rsRoom{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 0;max-width:48rem}#rsRoom.hidden{display:none}#rsRoom>span{flex:1;font-size:17px;font-weight:900;text-align:left;color:#ffe3a3!important}#rsRoom #rsX{background:#c9412f!important;color:#fff!important;box-shadow:inset -4px -4px 0 #872618,inset 4px 4px 0 #ff9483!important}#rsRoom .kbtn{width:200px;height:52px;font-size:18px;flex:none}
 #roundInfo{background:#0d0912;color:#ffe3a3;padding:4px 14px;font-size:15px;font-weight:900;margin-left:6px}
 #groupNames .grid{grid-template-columns:repeat(7,1fr)!important}#groupNames .grid button{padding:2px 0!important;font-size:13px!important}#groupNames img{height:38px!important;width:auto!important}
 #orderBar{flex:none;height:54px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#1a1220}
@@ -339,7 +342,7 @@ div:has(>#timePanel){position:relative}#timePanel:not(.hidden){position:absolute
     <div id="rulesModal" class="hidden fixed inset-0 z-[70] bg-slate-950/90 backdrop-blur flex items-center justify-center p-4" onclick="closeRules()">
         <div class="max-w-2xl w-full bg-slate-800 border border-slate-600 rounded-2xl p-6 text-left space-y-3 text-base md:text-lg max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
             <h3 class="text-2xl font-black text-amber-300">📖 遊戲規則</h3>
-            <div class="krules"><p><b>1.</b> 1～4 位勇者組隊打魔王，照上面的順序<b>輪流作答</b>，每個人答自己的題目。</p><p><b>2.</b> 輪到你先選招式，再答題。<b>★ 越多招式越強、題目越難</b>。答對招式才會成功，答得快還會 +1。</p><p><b>3.</b> 每個職業有 <b>8 招</b>，手上會有 5 招。<b>用過的招式會換成一招新的</b>，每次輪到都有不同選擇。</p><p><b>4.</b> <b>站位</b>：越靠近魔王是第 1 排。有些招式要站前排或後排才能用，每次輪到可以免費移動一排。</p><p><b>5.</b> <b>恐懼值</b>滿 100 時，可能勇氣覺醒（攻擊 +2），也可能嚇壞（只剩 2 個選項，但效果減半）。</p><p><b>6.</b> 沒輪到的人可以按<b>打氣</b>：恐懼 −15，答題時按還能讓傷害 +1。</p><p><b>7.</b> 能量滿 100 就能放<b>大招</b>，不用答題，兩種大招輪流出現。全隊連續答對 4 題會發動<b>合體技</b>。</p><p><b>8.</b> 魔王每 4 次行動會蓄力攻擊全隊，記得補血、開護盾，或用冰封打斷。</p><p><b>9.</b> 倒地的人答對一題就能站起來。全隊都倒下就輸了。</p><p><b>10.</b> <b>道具</b>放在右上角背包，大家共用，輪到勇者行動時點一下就能用。</p><p><b>11.</b> 答錯的題目過幾題會回來，答對傷害 +3。每隻魔王都有自己的特性。</p><p><b>12.</b> <b>平板作答</b>：設定選「一位勇者一台」或「每人一台」，掃 QR code 進來，招式和題目都在自己的平板上。名字和職業由學生自己選。每人一台時，輪流由一位隊員選招式和作答。</p><p><b>13.</b> <b>助攻</b>：平板作答時，輪到的人一選答案就馬上出招。其他人要<b>比他更快答對</b>，才算助攻，傷害 +1；其他隊都助攻成功 +2。</p><div class="kii" id="ruleItems"></div></div>
+            <div class="krules"><p><b>1.</b> 1～4 位勇者組隊打魔王，照上面的順序<b>輪流作答</b>，每個人答自己的題目。</p><p><b>2.</b> 輪到你先選招式，再答題。<b>★ 越多招式越強、題目越難</b>。答對招式才會成功，答得快還會 +1。</p><p><b>3.</b> 每個職業有 <b>8 招</b>，手上會有 5 招。<b>用過的招式會換成一招新的</b>，每次輪到都有不同選擇。</p><p><b>4.</b> <b>站位</b>：越靠近魔王是第 1 排。有些招式要站前排或後排才能用，每次輪到可以免費移動一排。</p><p><b>5.</b> <b>恐懼值</b>滿 100 時，可能勇氣覺醒（攻擊 +2），也可能嚇壞（只剩 2 個選項，但效果減半）。</p><p><b>6.</b> 沒輪到的人可以按<b>打氣</b>：恐懼 −15，答題時按還能讓傷害 +1。</p><p><b>7.</b> 能量滿 100 就能放<b>大招</b>，不用答題，兩種大招輪流出現。全隊連續答對 4 題會發動<b>合體技</b>。</p><p><b>8.</b> 魔王每 4 次行動會蓄力攻擊全隊，記得補血、開護盾，或用冰封打斷。</p><p><b>9.</b> 倒地的人答對一題就能站起來。全隊都倒下就輸了。</p><p><b>10.</b> <b>道具</b>放在右上角背包，大家共用，輪到勇者行動時點一下就能用。</p><p><b>11.</b> 答錯的題目過幾題會回來，答對傷害 +3。每隻魔王都有自己的特性。</p><p><b>12.</b> <b>平板作答</b>：設定選「一位勇者一台」或「每人一台」，掃 QR code 進來，招式和題目都在自己的平板上。名字和職業由學生自己選。每人一台時，職業、招式和答案都由<b>全隊投票</b>，最多人選的算數；每回合輪一位隊員管道具。</p><p><b>13.</b> <b>助攻</b>：平板作答時，輪到的隊一答完就馬上出招。其他人要<b>比他更快答對</b>，才算助攻，傷害 +1；其他隊都助攻成功 +2。</p><div class="kii" id="ruleItems"></div></div>
             <div class="text-right"><button onclick="closeRules()" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-slate-900 font-black">知道了</button></div>
         </div>
     </div>
@@ -6381,15 +6384,16 @@ function liveRoom(O) {   // O：{ key 記房號用的名字, state 要送的畫�
 // =====================================================================
 //  知識魔王戰：平板作答
 //  ‧一位勇者一台：平板上選招式、看題目、答題、用道具、打氣
-//  ‧每人一台：每次輪一位隊員選招式、作答
-//  ‧輪到的人一選答案就馬上出招，不等別人；其他人要比他更快答對才算「助攻」，傷害 +1（其他隊都助攻 +2）
+//  ‧每人一台：職業、招式、答案都由全隊投票，最多人選的算數；每回合輪一位隊員管道具和移動
+//  ‧投票收得快：全隊投完馬上算；過半的人投了，再等 5 秒就算
+//  ‧輪到的隊一答完就出招；其他隊要更快答對才算「助攻」，傷害 +1（其他隊都助攻 +2）
 //  ‧名字和職業由學生進來以後自己選。名字拆成一個字一個數字送，不用改 Firebase 規則，關房間就一起刪掉
 // =====================================================================
 (() => {
   const MODES = [['big', '大螢幕作答', '在大螢幕上按，不用平板'], ['team', '平板：一位勇者一台', '每一組一台，題目在平板上看'], ['solo', '平板：每人一台', '用座號加入，分成幾隊一起答']], CO = ['warrior', 'mage', 'knight', 'healer', 'archer', 'ninja', 'summoner'], EXTRA = 4;
-  let mode = localStorage.getItem('boss_ans') || 'big', auto = localStorage.getItem('race_auto') !== '0', seats = Math.min(36, Math.max(1, +localStorage.getItem('race_seats') || 29)), who = {}, asg = {}, seq = 0, ph = 'lobby', vis = false, pend = 'fresh', going = false, cp = '', cpT = 0, turns = [0, 0, 0, 0], tal = {}, acted = {}, finT = 0, finK = '', lastTurn = -1, lastQ = null, info = null, main = '', pName = [], pCls = [], own = [], rej = {}, dying = null, endAt = 0;
+  let mode = localStorage.getItem('boss_ans') || 'big', auto = localStorage.getItem('race_auto') !== '0', seats = Math.min(36, Math.max(1, +localStorage.getItem('race_seats') || 29)), who = {}, asg = {}, seq = 0, ph = 'lobby', vis = false, pend = 'fresh', going = false, cp = '', cpT = 0, turns = [0, 0, 0, 0], tal = {}, acted = {}, finT = 0, finK = '', lastTurn = -1, lastQ = null, info = null, main = '', pName = [], pCls = [], own = [], rej = {}, cv = {}, sv = {}, vT = 0, vE = 0, pT = 0, dying = null, endAt = 0;
   if (!MODES.some(m => m[0] === mode)) mode = 'big';
-  const RM = liveRoom({ key: 'boss_room', state: () => state(), data: () => data(), hot: () => ['lobby', 'choose', 'q', 'show'].includes(ph), reset: () => { seq = 0; who = {}; asg = {}; acted = {}; ph = 'lobby'; pName = []; pCls = []; own = []; rej = {}; } });
+  const RM = liveRoom({ key: 'boss_room', state: () => state(), data: () => data(), hot: () => ['lobby', 'choose', 'q', 'show'].includes(ph), reset: () => { seq = 0; who = {}; asg = {}; acted = {}; ph = 'lobby'; pName = []; pCls = []; own = []; rej = {}; cv = {}; sv = {}; } });
   const on = () => mode !== 'big' && !!RM.code, J = () => (RM.R && RM.R.j) || {}, seat = p => (J()[p] || {}).n || 0, mem = g => Object.keys(who).filter(p => who[p] === g).sort((a, b) => seat(a) - seat(b) || (a < b ? -1 : 1)), Q = k => (RM.R && RM.R.a && RM.R.a['q' + k]) || {}, unit = () => mode === 'solo' ? '人' : '隊';
   const inGame = () => game && !game.over && ph !== 'lobby', cnt = () => inGame() ? game.n : groupCount;
   function assign() {
@@ -6410,17 +6414,32 @@ function liveRoom(O) {   // O：{ key 記房號用的名字, state 要送的畫�
     }
     if (ch) { syncEmoji(); if (inGame()) renderAll(); } return ch;
   }
+  // ---------- 全隊投票 ----------
+  const solo = () => mode === 'solo', later = () => { if (!pT) pT = setTimeout(() => { pT = 0; RM.push(); }, 450); };   // 票數變化很密，合併起來送
+  // V：{ 平板: 選了什麼 }。回傳最多人選的、票數、投了幾人、是不是已經可以算了
+  function poll(V, M) {
+    const C = new Map(); M.forEach(p => { if (V[p] !== undefined && V[p] !== '') C.set(V[p], (C.get(V[p]) || 0) + 1); }); const L = [...C].sort((a, b) => b[1] - a[1]), n = L.reduce((s, x) => s + x[1], 0), left = M.length - n, top = L[0] ? L[0][1] : 0;
+    return { tie: L.filter(x => x[1] === top).map(x => x[0]), top, n, all: M.length, C, done: n > 0 && left <= 0 };
+  }
+  const settle = (P, f) => {   // 可以算了就馬上算；過半的人投了再等 5 秒，至少有人投就最多等 12 秒
+    if (P.done) { clearTimeout(vT); vT = 0; return f(); } if (!P.n) return; const w = P.n * 2 >= P.all ? 5000 : 12000, e = performance.now() + w; if (vT && vE <= e) return; clearTimeout(vT); vE = e; const k = seq; vT = setTimeout(() => { vT = 0; if (on() && seq === k) f(); }, w); if (w === 5000) later();
+  };
+  const pickOne = T => T[Math.floor(Math.random() * T.length)];
+  function classes() { if (!solo() || inGame()) return false; let ch = false; for (let g = 0; g < cnt(); g++) { const P = poll(cv, mem(g)); if (!P.n) continue; const c = P.tie.includes(pCls[g]) ? pCls[g] : P.tie[0]; if (c !== pCls[g]) { pCls[g] = c; ch = true; } } if (ch) syncEmoji(); return ch; }
+  function moveVote() {   // 招式投票
+    const g = game.active, S = skills(g).filter(s => s[4]).map(s => s[6]), V = {}; mem(g).forEach(p => { if (S.includes(sv[p])) V[p] = sv[p]; }); const P = poll(V, mem(g)); prog(); settle(P, () => { if (ph === 'choose' && game.active === g) chooseSkill(g, pickOne(poll(V, mem(g)).tie)); });
+  }
   // ---------- 送畫面給平板 ----------
   const plain = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return d.textContent.slice(0, 70); }, ic = s => s.replace(/\uFE0F/g, '');
   const SD = { potion: '血最少的人 +8', tea: '恐懼 −40', hourglass: '多 10 秒', lens: '刪掉一個錯的', bomb: '炸魔王 8 點', feather: '倒下自動救起', clover: '答對傷害 +4', change: '換一題', jelly: '大招能量 +50', sticker: '護盾 +6', bento: '全隊 +5 血', storm: '打魔王 14 點', icebomb: '魔王停一次', dice: '打魔王 1～18', call: '打魔王 10 點', pie: '魔王變弱' };
   const skills = i => { const h = game.heroes[i]; if (h.down) return [[ic(RISE.icon), RISE.name, RISE.desc, RISE.tier, 1, 0, 'rise']]; const u = ultOf(h); return handOf(h).map(k => { const ok = canUse(k, i); return [ic(k.icon), k.name, ok ? k.desc : `要站${reqText(k.req)}才能用`, k.tier, ok ? 1 : 0, 0, k.id]; }).concat([[ic(u.icon), '大招・' + u.name, h.energy >= 100 ? u.desc + '（免答題）' : `能量 ${h.energy} / 100`, 0, h.energy >= 100 ? 1 : 0, 1, 'ult']]); };
   function state() {
-    const n = cnt(), s = { G: 'boss', k: seq, ph, m: mode, n, au: auto ? 1 : 0, nm: Array.from({ length: n }, (_, i) => String(teamName(i)).slice(0, 8)), cl: Array.from({ length: n }, (_, i) => inGame() || ph === 'end' && game ? game.heroes[i].cls : heroClass(i)), w: who, ac: -1 }; if (ph === 'lobby') { s.ld = Array.from({ length: n }, (_, i) => lead(i)); s.ln = s.ld.map(p => p ? seat(p) : 0); s.rj = s.ld.map(p => p && p in rej ? 1 : 0); }
+    const n = cnt(), s = { G: 'boss', k: seq, ph, m: mode, n, au: auto ? 1 : 0, nm: Array.from({ length: n }, (_, i) => String(teamName(i)).slice(0, 8)), cl: Array.from({ length: n }, (_, i) => inGame() || ph === 'end' && game ? game.heroes[i].cls : heroClass(i)), w: who, ac: -1 }; if (ph === 'lobby') { s.ld = Array.from({ length: n }, (_, i) => lead(i)); s.ln = s.ld.map(p => p ? seat(p) : 0); s.rj = s.ld.map(p => p && p in rej ? 1 : 0); if (solo()) s.cv = Array.from({ length: n }, (_, g) => { const C = poll(cv, mem(g)).C; return CO.map(c => C.get(c) || 0); }); }
     if (mode === 'solo') { s.hi = seats; s.st = Object.keys(who).map(seat); } if (!game || ph === 'lobby') return JSON.stringify(s);
     s.ac = game.active; s.hp = game.heroes.map(h => [h.hp, h.maxHp, h.stress, h.energy]); if (n > 1) s.ch = game.heroes.map(h => h.cheers); const c = game.cur, bag = () => { s.bag = game.bag.map(k => [ic(ITEMS[k].icon), ITEMS[k].name, SD[k] || ITEMS[k].desc, k === 'feather' ? '-' : ['lens', 'change', 'clover'].includes(k) ? 'q' : '']); };
-    if (ph === 'choose') { s.cp = cp; s.cn = seat(cp); s.sk = skills(game.active); const h = game.heroes[game.active], r = rankOf(game.active); if (n > 1 && !h.down) s.mv = [h.moved || r >= n ? 0 : 1, h.moved || r <= 1 ? 0 : 1, r]; bag(); }
+    if (ph === 'choose') { s.cp = cp; s.cn = seat(cp); s.sk = skills(game.active); if (solo()) { const M = mem(game.active), P = poll(sv, M); s.sv = s.sk.map(k => P.C.get(k[6]) || 0); s.vn = [P.n, P.all]; } const h = game.heroes[game.active], r = rankOf(game.active); if (n > 1 && !h.down) s.mv = [h.moved || r >= n ? 0 : 1, h.moved || r <= 1 ? 0 : 1, r]; bag(); }
     else if ((ph === 'q' || ph === 'show') && c) {
-      s.cp = main; s.cn = seat(main); s.sn = c.sk.name; s.q = c.q.q; s.o = c.q.options; s.rm = [...c.removed]; s.sec = c.limit; s.e = Math.round(c.t0 + c.limit * 1000 + c.clk); if (c.fogUntil && performance.now() < c.fogUntil) s.fg = 1;
+      s.cp = main; s.cn = seat(main); if (solo()) { s.vq = 1; if (ph === 'q' && vT && vE - performance.now() <= 5000) s.vf = 1; } s.sn = c.sk.name; s.q = c.q.q; s.o = c.q.options; s.rm = [...c.removed]; s.sec = c.limit; s.e = Math.round(c.t0 + c.limit * 1000 + c.clk); if (c.fogUntil && performance.now() < c.fogUntil) s.fg = 1;
       if (ph === 'show') { s.an = c.q.answer; s.ex = String(c.q.explanation || '').slice(0, 160); s.rt = info ? info.t : ''; if (!c.ok) s.nx = 1; } else bag();
     } else if (ph === 'end') { s.win = (game.over ? game.win : game.bossHp <= 0) ? 1 : 0; s.cr = tal; if (endAt) s.at = endAt; } else s.say = game.phase === 'intro' ? `${game.boss.n} 擋住去路！老師按「開始戰鬥」就出發` : plain(game.say);
     return JSON.stringify(s);
@@ -6432,54 +6451,57 @@ function liveRoom(O) {   // O：{ key 記房號用的名字, state 要送的畫�
     if (ph === 'q' && game.cur.q !== lastQ) { const c = game.cur; lastQ = c.q; if (!c.pad) { c.pad = 1; c.limit += EXTRA; } c.clk = RM.now() - performance.now(); main = mem(game.active).includes(cp) ? cp : mem(game.active)[0] || ''; next(); }
     RM.push(); prog();
   }
-  const next = () => { seq++; acted = {}; clearTimeout(finT); finK = ''; };
-  function captain() {   // 每人一台：每次換一位隊員選招式；15 秒沒選，全隊都可以選
+  const next = () => { seq++; acted = {}; sv = {}; clearTimeout(finT); clearTimeout(vT); vT = 0; finK = ''; };
+  function captain() {   // 每人一台：每次換一位隊員管道具和移動；15 秒後全隊都可以按
     const g = game.active, M = mem(g); clearTimeout(cpT); cp = M.length ? M[turns[g]++ % M.length] : ''; const k = seq; if (M.length > 1) cpT = setTimeout(() => { if (on() && ph === 'choose' && seq === k) { cp = '*'; RM.push(); } }, 15000);
   }
   function data() {
-    if (!on() || !RM.R) return; const w0 = JSON.stringify(who); assign(); const nw = names(); if (vis) draw(); if (nw) RM.push(); if (JSON.stringify(who) !== w0) { if (inGame() && game.active >= 0) { const M = mem(game.active); if (cp !== '*' && who[cp] !== game.active) cp = M[0] || ''; if (ph === 'q' && who[main] !== game.active) main = M[0] || ''; } RM.push(); }
+    if (!on() || !RM.R) return; const w0 = JSON.stringify(who); assign(); const nw = [names(), classes()].some(Boolean); if (vis) draw(); if (nw) RM.push(); if (JSON.stringify(who) !== w0) { if (inGame() && game.active >= 0) { const M = mem(game.active); if (cp !== '*' && who[cp] !== game.active) cp = M[0] || ''; if (ph === 'q' && who[main] !== game.active) main = M[0] || ''; } RM.push(); }
     const V = Q(seq + 500); for (const p in who) { const v = V[p]; if (!v || acted[p] === v.t) continue; acted[p] = v.t; try { handle(p, who[p], v.t % 100); } catch (e) { console.warn(e); } }
     collect();
   }
   function handle(p, g, c) {
-    if (ph === 'lobby') { if (c >= 60 && c < 67 && p === lead(g)) { pCls[g] = CO[c - 60]; syncEmoji(); if (vis) draw(); RM.push(); } return; }
+    if (ph === 'lobby') { if (c >= 60 && c < 67 && solo()) { cv[p] = CO[c - 60]; classes(); if (vis) draw(); later(); } else if (c >= 60 && c < 67 && p === lead(g)) { pCls[g] = CO[c - 60]; syncEmoji(); if (vis) draw(); RM.push(); } return; }
     if (!inGame()) return; const mine = g === game.active, cap = mine && (cp === p || cp === '*');
-    if (c === 90) { if (!mine) cheer(g); return; } if (!cap) return;
+    if (c === 90) { if (!mine) cheer(g); return; }
+    if (mine && solo() && ph === 'choose' && c >= 10 && c < 17) { const s = skills(g)[c - 10]; if (s && s[4]) { sv[p] = s[6]; later(); moveVote(); } return; }
+    if (mine && c === 80 && ph === 'show' && !game.cur.ok) return proceed(); if (!cap) return;
     if (ph === 'choose' && c >= 10 && c < 17) { const s = skills(g)[c - 10]; if (s && s[4]) { cp = p; chooseSkill(g, s[6]); } }
-    else if (ph === 'choose' && (c === 20 || c === 21)) stepMove(g, c === 20 ? 1 : -1); else if (c >= 40 && c < 46 && (ph === 'choose' || ph === 'q')) askItem(c - 40); else if (c === 80 && ph === 'show' && !game.cur.ok) proceed();
+    else if (ph === 'choose' && (c === 20 || c === 21)) stepMove(g, c === 20 ? 1 : -1); else if (c >= 40 && c < 46 && (ph === 'choose' || ph === 'q')) askItem(c - 40);
   }
-  // ---------- 收答案：輪到的人一選就出招 ----------
+  // ---------- 收答案：一位勇者一台，一選就出招；每人一台，全隊投票 ----------
+  const teamV = () => { const a = Q(seq), V = {}; mem(game.active).forEach(p => { const v = a[p]; if (v && !game.cur.removed.has(v.p)) V[p] = v.p; }); return V; };
   function collect() {
-    if (ph !== 'q' || !game.cur || game.cur.done) return; prog(); const v = Q(seq)[main]; if (!v || game.cur.removed.has(v.p) || finK === seq) return;
-    finK = seq; const s = seq; finT = setTimeout(() => { if (on() && seq === s && ph === 'q' && !game.cur.done) answerQ(game.active, -1); }, 0);
+    if (ph !== 'q' || !game.cur || game.cur.done) return; prog(); if (finK === seq) return; const s = seq, fire = () => { finK = s; finT = setTimeout(() => { if (on() && seq === s && ph === 'q' && !game.cur.done) answerQ(game.active, -1); }, 0); };
+    if (solo()) return settle(poll(teamV(), mem(game.active)), fire); const v = Q(seq)[main]; if (v && !game.cur.removed.has(v.p)) fire();
   }
-  const rate = (g, a, an) => { const M = mem(g), d = M.filter(p => a[p] && p !== main), r = d.filter(p => a[p].p === an); return { M, d, r, ok: d.length > 0 && r.length / d.length >= .5 }; };   // 只看搶先答的人
+  const rate = (g, a, an) => { const d = mem(g).filter(p => a[p]), r = d.filter(p => a[p].p === an); return { d, r, ok: d.length > 0 && r.length / d.length >= .5 }; };   // 助攻：只看搶先答的人
   const ans0 = answerQ; answerQ = function (i, opt) {
     const c = game && game.cur; if (!on() || !c || c.done || game.phase !== 'question' || opt >= 0 && c.removed.has(opt)) return ans0(i, opt);
-    const a = Q(seq), an = c.q.answer, R = rate(i, a, an); clearTimeout(finT);
-    const mv = a[main], byPad = opt < 0;
-    if (byPad && mv && !c.removed.has(mv.p)) { opt = mv.p; c.t0 = performance.now() - Math.min(mv.t, performance.now() - c.t0); }
-    else if (byPad && R.d.length) {   // 輪到的人一直沒答，時間到了：看隊友的答案
-      if (R.ok) { opt = an; c.t0 = performance.now() - R.r.reduce((s, p) => s + a[p].t, 0) / R.r.length; }
-      else { const wr = R.d.filter(p => a[p].p !== an && !c.removed.has(a[p].p)).map(p => a[p].p); opt = wr.length ? wr.sort((x, y) => wr.filter(v => v === y).length - wr.filter(v => v === x).length)[0] : -1; }
-    }
-    const mate = byPad && !mv ? 0 : R.ok ? 1 : 0, oth = game.heroes.map((_, g) => g).filter(g => g !== i && mem(g).length), help = oth.filter(g => rate(g, a, an).ok), N = [0, 0, 0, 0]; let tot = 0, right = 0;
-    Object.keys(who).forEach(p => { const v = a[p]; if (v) { N[v.p]++; tot++; if (v.p === an) right++; } if (v || p === main) { const t = tal[p] || (tal[p] = [0, 0]); t[1]++; if (v && v.p === an) t[0]++; } });
-    info = { N, t: `${tot} ${unit()}作答，${right} ${unit()}答對` };
-    const plus = help.length ? help.length === oth.length && oth.length > 1 ? 2 : 1 : mate; if (plus && opt === an) { c.cheer += plus; setTimeout(() => toast(`🤝 ${help.map(teamName).concat(mate ? ['隊友'] : []).join('、')} 助攻成功！傷害 +${plus}`, '#b8ffb0'), 250); }
+    const a = Q(seq), an = c.q.answer, now = performance.now(); clearTimeout(finT); clearTimeout(vT); vT = 0; let tv = null;
+    if (opt < 0 && solo()) { const V = teamV(), P = tv = poll(V, mem(i)); if (P.n) { opt = P.tie.length === 1 ? P.tie[0] : P.tie.includes(V[main]) ? V[main] : pickOne(P.tie); const W = Object.keys(V).filter(p => V[p] === opt); c.t0 = now - Math.min(now - c.t0, W.reduce((s, p) => s + a[p].t, 0) / W.length); } }
+    else if (opt < 0) { const mv = a[main]; if (mv && !c.removed.has(mv.p)) { opt = mv.p; c.t0 = now - Math.min(mv.t, now - c.t0); } }
+    const oth = game.heroes.map((_, g) => g).filter(g => g !== i && mem(g).length), help = oth.filter(g => rate(g, a, an).ok), N = [0, 0, 0, 0]; let tot = 0, right = 0;
+    Object.keys(who).forEach(p => { const v = a[p]; if (v) { N[v.p]++; tot++; if (v.p === an) right++; } if (v || !solo() && p === main) { const t = tal[p] || (tal[p] = [0, 0]); t[1]++; if (v && v.p === an) t[0]++; } });
+    info = { N, t: tv && tv.n ? `全隊 ${tv.n} 人投票，${tv.C.get(opt)} 人選 ${opt + 1}` : `${tot} ${unit()}作答，${right} ${unit()}答對` };
+    const plus = help.length ? help.length === oth.length && oth.length > 1 ? 2 : 1 : 0; if (plus && opt === an) { c.cheer += plus; setTimeout(() => toast(`🤝 ${help.map(teamName).join('、')} 助攻成功！傷害 +${plus}`, '#b8ffb0'), 250); }
     ans0(i, opt);
   };
   // ---------- 大螢幕上多的資訊 ----------
-  function prog() { const e = document.getElementById('lvp'); if (!e) return; const a = Q(seq), P = Object.keys(who); e.textContent = ph === 'q' ? `📲 ${main ? mode === 'solo' ? `等 ${seat(main)} 號` : '等平板作答' : '請在這裡答'}　搶答 ${P.filter(p => a[p] && p !== main).length} ${unit()}` : ph === 'show' && info ? info.t : ''; }
+  function prog() {
+    const e = document.getElementById('lvp'); if (!e || !game) return; const a = Q(seq), P = Object.keys(who), g = game.active, M = g >= 0 ? mem(g) : [], O = P.filter(p => a[p] && who[p] !== g).length;
+    e.textContent = ph === 'q' ? solo() ? M.length ? `📲 全隊投票 ${M.filter(p => a[p]).length} / ${M.length}　助攻 ${O} 人` : '📲 請在這裡答' : `📲 ${main ? '等平板作答' : '請在這裡答'}　搶答 ${O} 隊` : ph === 'show' && info ? info.t : '';
+    const v = document.getElementById('lvv'); if (v) v.textContent = `${M.filter(p => sv[p]).length} / ${M.length}`;
+  }
   const stage0 = renderStage; renderStage = function () {
     stage0(); if (!on()) return; const h = document.querySelector('#stage .qh'); if (h) { const b = h.querySelector('.bb'); b.insertAdjacentHTML('afterend', '<span id="lvp"></span>'); if (game.phase === 'result' && info) document.querySelectorAll('#stage .ans-btn').forEach((e, k) => e.insertAdjacentHTML('beforeend', `<em class="lvc">${info.N[k]} ${unit()}</em>`)); } sync();
   };
-  const turn0 = startHeroTurn; startHeroTurn = function (i) { turn0(i); if (!on()) return; game.say += mem(i).length ? mode === 'solo' && cp ? `　<small>📲 由 ${seat(cp)} 號選招式和作答</small>` : '　<small>📲 在平板上選</small>' : '　<small>這一隊沒有平板，請在這裡選</small>'; renderStage(); };
+  const turn0 = startHeroTurn; startHeroTurn = function (i) { turn0(i); if (!on()) return; game.say += mem(i).length ? mode === 'solo' && cp ? `　<small>📲 全隊投票選招式 <b id="lvv">0 / ${mem(i).length}</b>　${seat(cp)} 號管道具</small>` : '　<small>📲 在平板上選</small>' : '　<small>這一隊沒有平板，請在這裡選</small>'; renderStage(); };
   // 結算和大螢幕同一時間出現：分出勝負就先送結果，約好幾秒後一起顯示
   const soon = ms => { if (on() && game && !game.over && dying !== game) { dying = game; endAt = Math.round(RM.now() + (FAST() ? 0 : ms)); } };
   const die0 = bossDefeated; bossDefeated = function () { if (game && !game.over && game.phase !== 'dying') soon(1500); die0(); };
   const chk0 = checkEnd; checkEnd = function () { const r = chk0(); if (r && on() && !game.over) { soon(1200); sync(); } return r; };
-  const end0 = endGame; endGame = function (w, r) { if (dying !== game) endAt = 0; end0(w, r); sync(); };
+  const end0 = endGame; endGame = function (w, r) { if (dying !== game) endAt = 0; end0(w, r); sync(); rsShow(); };
   const setup0 = showSetup; showSetup = function () { setup0(); if (on()) { ph = 'lobby'; RM.push(); } };
   // ---------- 房間 ----------
   const el = document.createElement('div'); el.id = 'lobby'; el.className = 'hidden'; document.body.append(el);
@@ -6496,6 +6518,9 @@ function liveRoom(O) {   // O：{ key 記房號用的名字, state 要送的畫�
     el.querySelectorAll('#lbS button').forEach(b => { let t = 0; b.onclick = () => { seats = Math.min(36, Math.max(1, seats + +b.dataset.d)); localStorage.setItem('race_seats', seats); draw(); clearTimeout(t); t = setTimeout(() => RM.push(), 250); }; }); el.querySelector('#lbFull').onclick = () => projFull(); el.querySelector('#lbGo').onclick = begin; const a = el.querySelector('#lbA'); if (a) a.onclick = () => { auto = !auto; localStorage.setItem('race_auto', auto ? '1' : '0'); asg = {}; assign(); draw(); RM.push(); };
     KFIT.stage(el); draw(); KFIT.run();
   }
+  // 結算頁：換一間新房間、關閉房間（上面的「再一局」會沿用同一間）
+  const rb = document.createElement('div'); rb.id = 'rsRoom'; rb.className = 'hidden'; rb.innerHTML = '<span></span><button type="button" class="kbtn b" id="rsN">📲 開新房間再玩</button><button type="button" class="kbtn r" id="rsX">關閉房間</button>'; $('resultPanel').append(rb);
+  const rsShow = () => { rb.classList.toggle('hidden', !on()); rb.firstChild.textContent = `房號 ${RM.code}　上面兩個「再玩」會沿用這間房`; }; rb.querySelector('#rsN').onclick = () => { close(); rsShow(); startGame('new'); }; rb.querySelector('#rsX').onclick = () => { close(); rsShow(); toast('房間關閉了', '#a8e4ff'); };
   const hide = () => { vis = false; el.className = 'hidden'; }, close = () => { RM.close(); who = {}; hide(); chip(); };
   function begin() { hide(); if (inGame()) return; going = true; const g0 = game; startGame(pend); going = false; if (game === g0) show(); }
   const bar = document.createElement('button'); bar.id = 'lvChip'; bar.className = 'hidden'; bar.onclick = show; $('roundInfo').after(bar); const chip = () => { bar.classList.toggle('hidden', !on()); bar.innerHTML = `📲 房號 ${RM.code}`; };
