@@ -576,7 +576,7 @@ function pxCanvas(name) {
 }
 const pxKey = e => e.replace(/️/g, '');
 // 節慶村用的圖示
-Object.assign(PXDEF, {
+Object.assign(PXDEF, { tablet: ['kkkkkkkkkk', 'keeeeeeeek', 'kbbbbbbbbk', 'kbwbbbbybk', 'kbbwbbbbbk', 'kbbbbwwwbk', 'kbbbbbbbbk', 'kgggggggGk', 'keeewweeek', 'kkkkkkkkkk'], bear: ['.nn....nn.', 'nNnnnnnnNn', 'nnnnnnnnnn', '.nnnnnnnn.', '.nknnnnkn.', '.nnnssnnn.', '.nnskkssn.', '.nnssssnn.', '..nnssnn..', '...nnnn...'],
   pumpkin: ['....GG....', '.....G....', '.oooOoooo.', 'oooOoOoooo', 'oyyoOoyyoo', 'oooooooooo', 'ooyyyyyyoo', 'oooyoyoyoo', '.oooooooo.', '..oooooo..'],
   xtree: ['....y.....', '....G.....', '...GGG....', '..GrGGG...', '...GGG....', '..GGGyG...', '.GGGGGGG..', 'GGrGGGGyG.', '....nn....', '....nn....'],
   firework: ['....y.....', '.m..y..b..', '..m.y.b...', '...myb....', 'yyyy.yyyy.', '...byr....', '..b.y.r...', '.b..y..r..', '....y.....', '..........'],
@@ -611,7 +611,7 @@ Object.assign(PXDEF, {
   gift: ['.rr....rr.', '..rr..rr..', 'PPPPrrPPPP', 'PPPPrrPPPP', '.WWWrrWWW.', '.WWWrrWWW.', '.rrrrrrrr.', '.WWWrrWWW.', '.WWWrrWWW.', '.WWWrrWWW.']
 });
 if (!PXMAP['🎁']) PXMAP['🎁'] = 'gift'; if (!PXMAP['📬']) PXMAP['📬'] = 'mailbox'; if (!PXMAP['📮']) PXMAP['📮'] = 'mailbox'; if (!PXMAP['📒']) PXMAP['📒'] = PXMAP['📖'];
-Object.assign(PXMAP, { '🐼': 'panda', '💽': 'disk', '⏏': 'eject', '📶': 'wifi', '🗜': 'zip', '🎧': 'phones', '🔆': PXMAP['💡'], '🎪': PXMAP['🎈'] || PXMAP['🎉'], '📧': PXMAP['✉'] || PXMAP['💌'] || PXMAP['📩'], '🐾': 'paw', '🗼': 'tower', '💗': 'heart', '⬆': 'arrup', '🪶': 'feather', '🔔': 'bell', '🌩': 'storm', '🍮': 'jelly', '🍘': 'onigiri', '🍀': 'clover', '🏮': 'lantern', '🎃': 'pumpkin', '🎄': 'xtree', '🎆': 'firework', '🎇': 'firework', '💐': 'bouquet', '🍙': 'zongzi', '🥮': 'mooncake', '💌': 'letter', '✉': 'letter' });
+Object.assign(PXMAP, { '📲': 'tablet', '🐻': 'bear', '🐼': 'panda', '💽': 'disk', '⏏': 'eject', '📶': 'wifi', '🗜': 'zip', '🎧': 'phones', '🔆': PXMAP['💡'], '🎪': PXMAP['🎈'] || PXMAP['🎉'], '📧': PXMAP['✉'] || PXMAP['💌'] || PXMAP['📩'], '🐾': 'paw', '🗼': 'tower', '💗': 'heart', '⬆': 'arrup', '🪶': 'feather', '🔔': 'bell', '🌩': 'storm', '🍮': 'jelly', '🍘': 'onigiri', '🍀': 'clover', '🏮': 'lantern', '🎃': 'pumpkin', '🎄': 'xtree', '🎆': 'firework', '🎇': 'firework', '💐': 'bouquet', '🍙': 'zongzi', '🥮': 'mooncake', '💌': 'letter', '✉': 'letter' });
 Object.assign(PXDEF, { redpack: ['rrrrrrrr', 'rRRRRRRr', 'rrRyyRrr', 'rrryyrrr', 'rrryyrrr', 'rrrrrrrr', 'rrrrrrrr', 'rrrrrrrr', 'rrrrrrrr'], cracker: ['......y.', '.....y..', '..rr.n..', '..rrnrr.', '.nrrnrr.', '.rrnnrr.', '.rrn....', '..yn....'], drum: ['n........n', '.n......n.', '..nwwwwn..', '.wwwwwwww.', 'rwwwwwwwwr', 'ryrryrryrr', 'rrrrrrrrrr', 'ryrryrryrr', '.rrrrrrrr.'] });
 Object.assign(PXMAP, { '🧧': 'redpack', '🧨': 'cracker', '🥁': 'drum' });
 // ---------- 課堂遊戲新增的圖示（同一套調色盤）----------
