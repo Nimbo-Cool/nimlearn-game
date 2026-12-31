@@ -5851,7 +5851,8 @@ window.SLOTMAX = 8; window.SLOTUNIT = "\u7d44";
     const hedge = () => { clearTimeout(tick); tick = setTimeout(() => { if (!over && next()) hedge(); }, HEDGE); };
     const go = async m => {
       const ac = new AbortController(); live.set(m, ac); if (R === 'make') note(st.id, [...live.keys()].map(x => '正在用 ' + (NAME[x] || x)));
-      const res = await ask(m, text, lite(m) ? 'low' : level, ac); if (over) return; live.delete(m);
+      const res = await ask(m, text, level === 'think' ? 'medium' : lite(m) ? 'low' : level, ac);   // ★★★ 的審題要多想一下
+      if (over) return; live.delete(m);
       if (res.ok && res.text) { workingModel = m; if (R === 'make') used = m; return end(ok, res.text); }
       if (res.ok) st.last = 'AI 沒有回傳內容（可能被安全過濾擋下），請換個主題或教材再試。';
       else {
@@ -5890,6 +5891,11 @@ window.SLOTMAX = 8; window.SLOTUNIT = "\u7d44";
   const histOf = s => (RD(HK, {})[labOf(s)] || { L: [] }).L;
   const remember = (s, qs) => { const H = RD(HK, {}), k = labOf(s), o = H[k] || { L: [] }; o.at = Date.now(); o.L.push(...qs.map(q => [String(q.q).slice(0, 60), String(q.options[q.answer] || '').slice(0, 20), String(q.point || '').slice(0, 20)])); o.L = o.L.slice(-400); H[k] = o; const K = Object.keys(H); if (K.length > 10) K.sort((a, b) => H[a].at - H[b].at).slice(0, K.length - 10).forEach(x => delete H[x]); WR(HK, H); };
   const again = (s, q) => histOf(s).some(h => { const m = NLB.sim(h[0], q.q); return m > .78 || m > .5 && NLB.sim(h[1] + '答', String(q.options[q.answer]) + '答') > .7; });
+  // 先寫解說、再填答案：以前是先填答案，寫解說時才發現想錯，答案已經改不了
+  const FMT = `請嚴格以 JSON 格式輸出陣列。每一題先想清楚、寫好 explanation，最後才填 answer（正確選項的索引 0~3），answer 一定要是 explanation 說的那個選項；如果寫到一半發現題目或答案怪怪的，就整題換掉。正確答案的位置請平均分散；source 標示題目來源："課本" 或 "延伸"：
+[
+  { "q": "題目敘述", "options": ["第一個", "第二個", "第三個", "第四個"], "explanation": "一句話解析", "answer": 0, "source": "課本", "point": "考的重點" }
+]`;
   // ---------- 題型和情境 ----------
   const KIND = {
     1: ['給一個生活情境，選出它用到哪個概念', '給三條線索，猜出是什麼', '四個例子裡，哪一個才是真的符合這個概念', '四個說法裡，哪一個是對的', '四個裡面哪一個和其他三個不同類', '看圖說故事般描述一個畫面，問接下來最可能發生什麼', '把課本概念換成學生自己的話，選出意思一樣的', '某個東西或做法的用途，為什麼需要它'],
@@ -5906,7 +5912,7 @@ window.SLOTMAX = 8; window.SLOTUNIT = "\u7d44";
   // 各年級：題目最多幾個字、一句話最多幾個字、選項最多幾個字（標點不算，英文單字和數字算一個字）
   const LQ = [0, 24, 30, 36, 46, 56, 66], LS = [0, 12, 14, 16, 20, 23, 26], LO = [0, 8, 10, 12, 15, 18, 20];
   const wl = x => String(x || '').replace(/[A-Za-z']+/g, 'x').replace(/[0-9.,%]+/g, 'n').replace(/[^\p{L}\p{N}]/gu, '').length;
-  const STIFF = /何者|試問|下列敘述|該現象|該物|之成因|不得不|不是不|並非不|不可能不|無法不|沒有不/;
+  const STIFF = /除非|若非|何者|試問|下列敘述|該現象|該物|之成因|不得不|不是不|並非不|不可能不|無法不|沒有不/;
   const wordy = (q, g) => wl(q.q) > LQ[g] * 1.35 ? 'len' : Math.max(...String(q.q).split(/[，。、；：？！,;?!\n]/).map(wl)) > LS[g] * 1.6 ? 'sent' : (q.options || []).some(o => wl(o) > LO[g] * 1.5) ? 'opt' : STIFF.test(q.q) ? 'stiff' : '';
   const plan = (t, n, g = 4) => { const low = g <= 2 && KLOW[t], K = deal('k' + (low ? 'l' : '') + t, low || KIND[t], n), P = deal(g <= 2 ? 'pl' : 'p', g <= 2 ? PLACE.filter(x => !FAR.test(x)) : PLACE, n); return [...new Set(K)].map(k => '- ' + k).join('\n') + `\n- 生活情境可以從這些挑，也可以自己想：${P.slice(0, 5).join('、')}`; };
   // 教材切段：挑最少用過的幾段，三種難度、每一批都從不同地方出題
@@ -5925,7 +5931,7 @@ ${plan(tier, n, grade)}
 1. 考理解，不考死背：用學過的概念想得出答案。不考課文裡的特定數字、年份、人名；要用到的數據直接寫在題目裡。
 2. 加深加廣是「想得更深」，不是字變多、句子變難。可以生活化、有素養題的味道，但情境要自然；直接問比較清楚的，就直接問。
 3. 用${G}年級學生平常說話的方式寫，句子短，念一次就懂。${GRADE_GUIDE[grade]}
-4. 問句只有一種讀法，答案只有一個。三個錯誤選項是學生真的會想錯的，但老師說得出錯在哪裡；長短和正確選項差不多。考成語、詞語時，意思相近的不要放進同一題。
+4. 問句只有一種讀法，答案只有一個，不用「除非」這種容易讀反的句子。三個錯誤選項是學生真的會想錯的，但老師說得出錯在哪裡；長短和正確選項差不多。考成語、詞語時，意思相近的不要放進同一題。
 5. 每題考不同的重點，問法有變化。
 
 【比較看看】
@@ -5938,20 +5944,27 @@ ${plan(tier, n, grade)}
 
 【格式】繁體中文、台灣用語。explanation 用一句話說為什麼，不要寫「選項 1」這種編號（遊戲會打亂順序）。每題加 "point"，15 字以內寫這題考的重點。`;
     const avoid = av.length ? `\n\n【已經考過的重點】這是複習題庫，大約三分之一可以從下面挑重要的再考一次，但題型、情境和問法要換新，不要只是換句話說；其他題目考還沒考過的：\n${av.join('、')}` : '';
-    if (src.type === 'pdf') return extend === 9 ? `以下是課本某個單元的內文。請先整理出這個單元的主題和重要概念（不用輸出），再依照這些主題，為${who}出 ${n} 道四選一的「課外延伸」選擇題。\n\n【課本單元內文（只用來確定主題範圍）】\n${src.text}${rule}${avoid}\n\n${JSON_FORMAT}` : `你是很會出題的國小老師，出的題目讓學生覺得有趣、需要動腦。請根據以下教材內文，為${who}出 ${n} 道四選一選擇題。\n\n【教材內文】\n${src.text}${focus(src)}${rule}${avoid}\n\n${JSON_FORMAT}`;
-    return `你是很會出題的國小老師，出的題目讓學生覺得有趣、需要動腦。請針對主題「${src.topic}」，為${who}設計 ${n} 道四選一單選題。${rule}${avoid}\n\n${JSON_FORMAT}`;
+    if (src.type === 'pdf') return extend === 9 ? `以下是課本某個單元的內文。請先整理出這個單元的主題和重要概念（不用輸出），再依照這些主題，為${who}出 ${n} 道四選一的「課外延伸」選擇題。\n\n【課本單元內文（只用來確定主題範圍）】\n${src.text}${rule}${avoid}\n\n${FMT}` : `你是很會出題的國小老師，出的題目讓學生覺得有趣、需要動腦。請根據以下教材內文，為${who}出 ${n} 道四選一選擇題。\n\n【教材內文】\n${src.text}${focus(src)}${rule}${avoid}\n\n${FMT}`;
+    return `你是很會出題的國小老師，出的題目讓學生覺得有趣、需要動腦。請針對主題「${src.topic}」，為${who}設計 ${n} 道四選一單選題。${rule}${avoid}\n\n${FMT}`;
   };
   // ---------- 審題：兩個不同的模型各做一次，兩邊都答對才留下 ----------
   // 解說裡的「選項0」：遊戲會打亂順序，編號對不上，把那半句拿掉（舊題庫也一起清）
   const NUM = /選項\s*(?:[0-9０-９A-Da-d]|[一二三四甲乙丙丁](?=[是才最的為符正錯不，。、）)]|$))|第\s*[1-4一二三四]\s*個選項|[（(][A-D][）)]/;
   const fixExp = e => { e = String(e || ''); if (!NUM.test(e)) return e; const L = e.split(/(?<=[，。；！？、])/).filter(x => !NUM.test(x)).join('').replace(/[，；、\s]+$/, ''); return L.replace(/[^\p{L}\p{N}]/gu, '').length < 4 ? '' : /[。！？]$/.test(L) ? L : L + '。'; };
+  // 解說寫到一半改口，或解說說要選的不是標的那個答案：這種題目答案多半標錯，直接不要（老師自己貼的題目不動）
+  const SELF = /(?:…|\.{2,}|[。？！?!])\s*(?:等等|等一下|不對|喔不|噢不|啊不)|^\s*(?:等等|不對)[，,]|抱歉|更正[：:，]|重新(?:思考|推導|審視|檢查題目)|讓我|再想一下|正確(?:的)?(?:邏輯)?推導|題目有誤|答案(?:應該?)?(?:要)?(?:改成|改為|修正)|我(?:選|算|寫|標)錯/;
+  const PICK = /(?<!不能|不可|不要|不該|不應|不會|如果|要是|若|誤|別|不)(?:應該選|應選|要選|選擇|故選|選|答案應該是|答案應為|答案是|答案為|正解是|正解為)\s*[「『"“]([^」』"”]+)[」』"”]\s*(?=[）)。！，,]|$|才|最)/g;
+  const split = q => { const e = String(q && q.explanation || ''); if (!e || !Array.isArray(q.options)) return false; if (SELF.test(e)) return true; const z = x => String(x || '').replace(/[^\p{L}\p{N}]/gu, ''), a = z(q.options[q.answer]), P = [...e.matchAll(PICK)].map(m => z(m[1])); return P.some(x => x !== a && q.options.some(o => z(o) === x)) && !P.includes(a); };
+  const ownNow = () => { try { return !!(lastSource && lastSource.own); } catch (e) { return false; } }, sane = L => (L || []).filter(q => !split(q));
   const fixAll = L => { (L || []).forEach(q => { if (q && q.explanation) q.explanation = fixExp(q.explanation); }); return L; };
-  { const c0 = NLB.clean, f0 = NLB.fresh; NLB.clean = q => { const r = c0(q); fixAll([r]); return r; }; NLB.fresh = L => fixAll(f0(L)); [1, 2, 3].forEach(t => { try { fixAll(bank[t]); } catch (e) { } try { fixAll(bankAll[t]); } catch (e) { } }); const n0 = normalizeQuestions; normalizeQuestions = p => fixAll(n0(p)); }
+  { const c0 = NLB.clean, f0 = NLB.fresh; NLB.clean = q => { const r = c0(q); fixAll([r]); return r; }; NLB.fresh = L => fixAll(ownNow() ? f0(L) : sane(f0(L)));
+    const l0 = NLB.load; NLB.load = () => { const r = l0(); if (r && !r.src.own) { [1, 2, 3].forEach(t => { r.all[t] = sane(r.all[t]); }); r.n = [1, 2, 3].reduce((n, t) => n + r.all[t].length, 0); if (r.n < 4) return null; } return r; };   // 以前存的題庫也一起清
+    [1, 2, 3].forEach(t => { try { if (!ownNow()) bank[t] = sane(bank[t]); fixAll(bank[t]); } catch (e) { } try { if (!ownNow()) bankAll[t] = sane(bankAll[t]); fixAll(bankAll[t]); } catch (e) { } }); const n0 = normalizeQuestions; normalizeQuestions = p => fixAll(sane(n0(p))); }
   const hard = new WeakSet();
   verifyQuestions = async function (questions, quiet, tier = 1) {
     const { grade } = getQuizSettings(), G = GRADE_NAMES[grade];
     const askV = async (perm, r) => {
-      const list = questions.map((q, i) => ({ id: i, q: q.q, options: perm[i].map(k => q.options[k]) }));
+      const list = questions.map((q, i) => ({ id: i, q: q.q, options: perm[i].map(k => q.options[k]), ...(r === 'check2' && q.explanation ? { exp: q.explanation } : {}) }));
       const prompt = `你是嚴謹的國小${G}年級審題老師。請獨立作答下列四選一題目（依公認正確、教科書等級的知識判斷，不要猜出題者的意思），並逐題檢查品質。
 對每一題回報（請先想清楚再回答）：
 - why：用一句話寫出你的解題理由（30 字內）
@@ -5962,19 +5975,22 @@ ${plan(tier, n, grade)}
 - read：1 代表${G}年級學生念一次就懂；0 代表拗口、句子太長、一次講太多事、情境硬湊，或用詞超過${G}年級
 - think：1 代表看過就會、不用想；2 代表要理解後想一步；3 代表要讀資料或經過兩步推理
 - fix：題目或選項有錯字、簡體字、標點錯誤、語句不通順，或 read 是 0 時才給。read 是 0 就把題目改寫得短一點、口語一點，題目問的事和正確答案都不能變，格式 {"q":"修正後的題目","options":["…","…","…","…"]}，選項順序和意思都不能改；你選的 best 如果明顯比其他三個選項長（一看長短就猜得到），也要給 fix，把它改短成和其他選項差不多；沒有問題就不要給
-- 年級程度參考：${GRADE_GUIDE[grade]}
+${r === 'check2' ? `- match：題目裡的 exp 是出題者寫的解說，可能寫錯。先自己作答，再看 exp。exp 前後矛盾、中途改口，或 exp 說對的不是你選的 best，就填 false；沒問題填 true\n` : ''}- 年級程度參考：${GRADE_GUIDE[grade]}
 
 題目：
 ${JSON.stringify(list)}
 
-請嚴格以 JSON 格式輸出：{"results":[{"id":0,"why":"……","best":1,"alt":-1,"ok":true,"rote":false,"read":1,"think":2}]}`;
-      role = r; const parsed = parseJsonLoose(await callGeminiRaw(prompt, 3, quiet, true));
+請嚴格以 JSON 格式輸出：{"results":[{"id":0,"why":"……","best":1,"alt":-1,"ok":true,"rote":false,"read":1,"think":2${r === 'check2' ? ',"match":true' : ''}}]}`;
+      role = r; if (tier === 3) lv = 'think'; const parsed = parseJsonLoose(await callGeminiRaw(prompt, 3, quiet, true));
       const results = (Array.isArray(parsed) ? parsed : (parsed.results || Object.values(parsed).find(Array.isArray) || [])).filter(x => x && x.id !== undefined && x.best !== undefined); if (results.length < questions.length / 2) throw new Error('審題結果格式不符'); return new Map(results.map(x => [Number(x.id), x]));
     };
     const id4 = questions.map(() => [0, 1, 2, 3]), mix = questions.map(() => [0, 1, 2, 3].sort(() => Math.random() - .5));
-    const pa = askV(id4, 'check'), pb = askV(mix, 'check2').catch(e => { console.warn('第二次審題失敗，只用第一次的結果', e); return null; }), [a, b] = await Promise.all([pa, pb]), kept = [], doubt = [];
+    let err = null; const no = e => { console.warn('有一次審題失敗，用另一次的結果', e); err = e; return null; }, [a0, b0] = await Promise.all([askV(id4, 'check').catch(no), askV(mix, 'check2').catch(no)]), kept = [], doubt = [];
+    if (!a0 && !b0) throw err;
+    // 只有第二位審完：把它當第一位用，選項順序換回來
+    const a = a0 || new Map([...b0].map(([i, x]) => { const m = k => { k = Number(k); return k >= 0 && k < 4 && mix[i] ? mix[i][k] : -1; }; return [i, Object.assign({}, x, { best: m(x.best), alt: Number.isInteger(x.alt) ? m(x.alt) : -1, fix: null })]; })), b = a0 ? b0 : null;
     questions.forEach((q, i) => {
-      const r = a.get(i); if (!r || r.ok !== true || r.rote === true || Number(r.best) !== q.answer) return; let r2 = null; if (b) { r2 = b.get(i); if (!r2 || r2.ok !== true || r2.rote === true || mix[i][Number(r2.best)] !== q.answer) return; }
+      const r = a.get(i); if (!r || r.ok !== true || r.rote === true || r.match === false || Number(r.best) !== q.answer) return; let r2 = null; if (b) { r2 = b.get(i); if (!r2 || r2.ok !== true || r2.rote === true || r2.match === false || mix[i][Number(r2.best)] !== q.answer) return; }
       const al = [[r, k => k], [r2, k => mix[i][k]]].filter(([x, m]) => x && Number.isInteger(x.alt) && x.alt >= 0 && x.alt < 4 && m(x.alt) !== q.answer).length; if (al) { if (al === 1) doubt.push(q); return; }   // 另一個選項也說得通
       if (tier > 1 && Number(r.think) === 1 && (!r2 || Number(r2.think) === 1)) return;   // 不用想就會的，不放進 ★★ 和 ★★★
       let out = q; const f = r.fix; if (f && typeof f.q === 'string' && f.q.trim() && NLB.sim(f.q, q.q) > (r.read === 0 ? .4 : .6)) { const op = Array.isArray(f.options) && f.options.length === 4 && f.options.every((o, k) => typeof o === 'string' && o.trim() && NLB.sim(o, q.options[k]) > .4) ? f.options : q.options; out = NLB.clean(Object.assign({}, q, { q: f.q, options: op })); }
@@ -5988,13 +6004,13 @@ ${JSON.stringify(list)}
   const nz = x => String(x || '').replace(/[\s，。、；：？！「」『』（）()."'．·…-]/g, '').toLowerCase();
   const flaw = q => {
     const o = (q.options || []).map(nz), a = o[q.answer] || '', d = o.filter((_, i) => i !== q.answer), m = Math.max(...d.map(x => x.length)), s = nz(q.q);
-    if (o.length !== 4 || o.some(x => !x) && !q.options.every(x => String(x).trim()) || new Set(q.options.map(x => String(x).replace(/\s/g, ''))).size < 4) return 'same';
+    if (split(q)) return 'split'; if (o.length !== 4 || o.some(x => !x) && !q.options.every(x => String(x).trim()) || new Set(q.options.map(x => String(x).replace(/\s/g, ''))).size < 4) return 'same';
     if (q.options.some(x => /以上(皆|都|全)|(皆|都)(是|非|對|錯)$|以上選項/.test(String(x)))) return 'all';
     if (a.length >= 4 && !/\d/.test(a) && s.includes(a) && !d.some(x => x.length > 1 && s.includes(x))) return 'told';
     return a.length - m >= 4 && a.length >= m * 1.4 || a.length - m >= 9 ? 'long' : '';
   };
   makeTier = async function (src, tier, n, report, quiet) {
-    role = 'make'; lv = tier === 1 ? 'low' : 'medium'; const got = NLB.dedupe(normalizeQuestions(parseJsonLoose(await callGeminiRaw(buildTierPrompt(src, tier, n), 3, quiet))), typeof bankAll !== 'undefined' ? bankAll : null), raw = got.filter(q => !again(src, q) && !/same|all|told/.test(flaw(q)));
+    role = 'make'; lv = tier === 1 ? 'low' : 'medium'; const got = NLB.dedupe(normalizeQuestions(parseJsonLoose(await callGeminiRaw(buildTierPrompt(src, tier, n), 3, quiet))), typeof bankAll !== 'undefined' ? bankAll : null), raw = got.filter(q => !again(src, q) && !/same|all|told|split/.test(flaw(q)));
     if (!raw.length) return { qs: [], removed: 0, checked: true }; previousQs.push(...raw.map(q => q.q)); remember(src, raw); report(tier, '審題中');
     try { const { kept, removed } = await verifyQuestions(raw, quiet, tier), gr = getQuizSettings().grade, fair = kept.filter(q => !flaw(q) && !hard.has(q) && !wordy(q, gr)), qs = fair.length >= 3 ? fair : [...fair, ...kept.filter(q => !fair.includes(q))].slice(0, 3); return { qs, removed: removed + kept.length - qs.length, checked: true }; } catch (e) { console.warn('審題失敗，保留原題', e); return { qs: raw, removed: 0, checked: false }; }
   };
@@ -6012,7 +6028,7 @@ ${JSON.stringify(list)}
     } finally { busy = false; tell(); }
   };
   const tell = () => { try { if (typeof NLX !== 'undefined') NLX.render(); } catch (e) { } };
-  window.NLAI = { fixExp, flaw, wordy, get busy() { return busy; }, used: () => NAME[used] || used, lite: () => lite(used), ROLE, coolOf, histOf, plan };
+  window.NLAI = { fixExp, split, flaw, wordy, get busy() { return busy; }, used: () => NAME[used] || used, lite: () => lite(used), ROLE, coolOf, histOf, plan };
   // 需要思考的題目多給一點時間
   if (typeof timeFor === 'function') timeFor = v => QUESTION_TIME + (v === 3 ? 10 : v === 2 ? 5 : 0);
   // ---------- 畫面：用哪個模型出的、全部換新題、進來就補 ----------
